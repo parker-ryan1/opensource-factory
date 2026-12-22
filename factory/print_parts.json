@@ -1,0 +1,244 @@
+{
+ "Q01": {
+  "name": "lower_shell",
+  "vol_cm3": 106.6,
+  "size": [
+   130.0,
+   116.7,
+   20.0
+  ],
+  "overhang": 108,
+  "bed": 12381
+ },
+ "Q02": {
+  "name": "upper_shell",
+  "vol_cm3": 93.4,
+  "size": [
+   130.0,
+   116.7,
+   18.0
+  ],
+  "overhang": 346,
+  "bed": 12012
+ },
+ "Q03": {
+  "name": "motor_pod_x4",
+  "vol_cm3": 26.1,
+  "size": [
+   63.8,
+   63.8,
+   63.0
+  ],
+  "overhang": 638,
+  "bed": 2029
+ },
+ "Q04": {
+  "name": "camera_mount",
+  "vol_cm3": 5.7,
+  "size": [
+   25.0,
+   40.0,
+   25.0
+  ],
+  "overhang": 10,
+  "bed": 540
+ },
+ "Q05": {
+  "name": "gps_mast",
+  "vol_cm3": 5.7,
+  "size": [
+   43.0,
+   26.0,
+   26.0
+  ],
+  "overhang": 580,
+  "bed": 156
+ },
+ "H00": {
+  "name": "robot_side_coupler",
+  "vol_cm3": 56.6,
+  "size": [
+   64.0,
+   64.0,
+   20.0
+  ],
+  "overhang": 529,
+  "bed": 2514
+ },
+ "H01": {
+  "name": "tool_plate",
+  "vol_cm3": 24.5,
+  "size": [
+   64.0,
+   64.0,
+   10.0
+  ],
+  "overhang": 420,
+  "bed": 2650
+ },
+ "H02": {
+  "name": "jaw_housing",
+  "vol_cm3": 62.0,
+  "size": [
+   104.0,
+   68.0,
+   32.2
+  ],
+  "overhang": 86,
+  "bed": 7022
+ },
+ "H03": {
+  "name": "rail_deck",
+  "vol_cm3": 35.2,
+  "size": [
+   104.0,
+   68.0,
+   5.8
+  ],
+  "overhang": 0,
+  "bed": 6072
+ },
+ "H04": {
+  "name": "pinion_20T",
+  "vol_cm3": 2.0,
+  "size": [
+   22.0,
+   22.0,
+   7.0
+  ],
+  "overhang": 0,
+  "bed": 288
+ },
+ "H05": {
+  "name": "carriage_rack_x2",
+  "vol_cm3": 6.1,
+  "size": [
+   60.0,
+   23.9,
+   9.9
+  ],
+  "overhang": 271,
+  "bed": 534
+ },
+ "H11": {
+  "name": "finger_motor_x2",
+  "vol_cm3": 14.9,
+  "size": [
+   25.0,
+   45.0,
+   42.0
+  ],
+  "overhang": 49,
+  "bed": 1032
+ },
+ "H12": {
+  "name": "finger_tube_x2",
+  "vol_cm3": 17.8,
+  "size": [
+   25.0,
+   48.0,
+   42.0
+  ],
+  "overhang": 72,
+  "bed": 1032
+ },
+ "H13": {
+  "name": "finger_battery_x2",
+  "vol_cm3": 29.1,
+  "size": [
+   45.0,
+   61.0,
+   57.0
+  ],
+  "overhang": 116,
+  "bed": 1739
+ },
+ "H14": {
+  "name": "finger_soft_TPU_x2",
+  "vol_cm3": 14.4,
+  "size": [
+   25.0,
+   71.5,
+   42.0
+  ],
+  "overhang": 45,
+  "bed": 617
+ },
+ "H15": {
+  "name": "finger_electronics_x2",
+  "vol_cm3": 8.7,
+  "size": [
+   25.0,
+   42.0,
+   54.0
+  ],
+  "overhang": 0,
+  "bed": 1032
+ },
+ "H16": {
+  "name": "finger_connector_x2",
+  "vol_cm3": 12.4,
+  "size": [
+   25.0,
+   42.0,
+   54.0
+  ],
+  "overhang": 0,
+  "bed": 1032
+ },
+ "H20": {
+  "name": "vacuum_bar",
+  "vol_cm3": 25.1,
+  "size": [
+   90.0,
+   54.0,
+   13.0
+  ],
+  "overhang": 553,
+  "bed": 2220
+ },
+ "H30": {
+  "name": "screwdriver_body",
+  "vol_cm3": 54.6,
+  "size": [
+   54.0,
+   54.0,
+   83.0
+  ],
+  "overhang": 1037,
+  "bed": 2239
+ },
+ "H40": {
+  "name": "camera_housing",
+  "vol_cm3": 25.5,
+  "size": [
+   54.0,
+   54.0,
+   33.0
+  ],
+  "overhang": 152,
+  "bed": 2239
+ },
+ "H41": {
+  "name": "camera_lid",
+  "vol_cm3": 5.2,
+  "size": [
+   44.0,
+   44.0,
+   3.0
+  ],
+  "overhang": 0,
+  "bed": 1735
+ },
+ "H50": {
+  "name": "docking_fork",
+  "vol_cm3": 31.3,
+  "size": [
+   90.0,
+   80.0,
+   49.5
+  ],
+  "overhang": 34,
+  "bed": 3772
+ }
+}

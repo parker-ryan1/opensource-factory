@@ -1,0 +1,1441 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 16051.275390572227,
+      "bbox": {
+        "max": [
+          375.00000000000006,
+          268.0,
+          67.0
+        ],
+        "min": [
+          364.9999999999999,
+          160.0,
+          8.0
+        ]
+      },
+      "center_of_mass": [
+        370.040185970006,
+        216.51008771384812,
+        39.636701059578584
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 57,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 19
+      },
+      "faces": 24,
+      "kernel": {
+        "edges": 57,
+        "faces": 24,
+        "shells": 1,
+        "vertices": 38
+      },
+      "mass_g": 68.93695439111859,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S01_D_far",
+      "notes": [],
+      "vertices": 38,
+      "volume_mm3": 53439.4995279989
+    },
+    {
+      "area_mm2": 1319.4689145077157,
+      "bbox": {
+        "max": [
+          372.00000000000006,
+          246.00000000000006,
+          55.00000000000001
+        ],
+        "min": [
+          365.0,
+          224.0,
+          33.0
+        ]
+      },
+      "center_of_mass": [
+        368.5,
+        235.0,
+        44.00000000000001
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 6,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 2
+      },
+      "faces": 4,
+      "kernel": {
+        "edges": 6,
+        "faces": 4,
+        "shells": 1,
+        "vertices": 4
+      },
+      "mass_g": 2.9787010745011706,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BRG_D_far",
+      "notes": [],
+      "vertices": 4,
+      "volume_mm3": 2309.0706003885043
+    },
+    {
+      "area_mm2": 16051.275390572227,
+      "bbox": {
+        "max": [
+          195.0,
+          268.0,
+          67.0
+        ],
+        "min": [
+          185.0,
+          160.0,
+          8.0
+        ]
+      },
+      "center_of_mass": [
+        189.959814029994,
+        216.51008771384812,
+        39.63670105957859
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 57,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 19
+      },
+      "faces": 24,
+      "kernel": {
+        "edges": 57,
+        "faces": 24,
+        "shells": 1,
+        "vertices": 38
+      },
+      "mass_g": 68.93695439111859,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S01_D_near",
+      "notes": [],
+      "vertices": 38,
+      "volume_mm3": 53439.4995279989
+    },
+    {
+      "area_mm2": 1319.468914507715,
+      "bbox": {
+        "max": [
+          195.00000000000006,
+          246.00000000000006,
+          55.00000000000001
+        ],
+        "min": [
+          187.99999999999997,
+          223.99999999999997,
+          32.99999999999999
+        ]
+      },
+      "center_of_mass": [
+        191.5,
+        235.00000000000003,
+        43.99999999999999
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 6,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 2
+      },
+      "faces": 4,
+      "kernel": {
+        "edges": 6,
+        "faces": 4,
+        "shells": 1,
+        "vertices": 4
+      },
+      "mass_g": 2.9787010745011666,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BRG_D_near",
+      "notes": [],
+      "vertices": 4,
+      "volume_mm3": 2309.070600388501
+    },
+    {
+      "area_mm2": 16051.27539057224,
+      "bbox": {
+        "max": [
+          375.00000000000006,
+          -160.0,
+          67.0
+        ],
+        "min": [
+          364.9999999999999,
+          -268.0,
+          8.0
+        ]
+      },
+      "center_of_mass": [
+        370.040185970006,
+        -216.51008771384812,
+        39.636701059578584
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 57,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 19
+      },
+      "faces": 24,
+      "kernel": {
+        "edges": 57,
+        "faces": 24,
+        "shells": 1,
+        "vertices": 38
+      },
+      "mass_g": 68.93695439111859,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S01_I_far",
+      "notes": [],
+      "vertices": 38,
+      "volume_mm3": 53439.4995279989
+    },
+    {
+      "area_mm2": 1319.468914507712,
+      "bbox": {
+        "max": [
+          372.00000000000006,
+          -223.99999999999997,
+          55.00000000000001
+        ],
+        "min": [
+          365.0,
+          -246.00000000000006,
+          33.0
+        ]
+      },
+      "center_of_mass": [
+        368.5,
+        -235.0,
+        44.00000000000001
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 6,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 2
+      },
+      "faces": 4,
+      "kernel": {
+        "edges": 6,
+        "faces": 4,
+        "shells": 1,
+        "vertices": 4
+      },
+      "mass_g": 2.9787010745011626,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BRG_I_far",
+      "notes": [],
+      "vertices": 4,
+      "volume_mm3": 2309.070600388498
+    },
+    {
+      "area_mm2": 16051.275390572238,
+      "bbox": {
+        "max": [
+          195.0,
+          -160.0,
+          67.0
+        ],
+        "min": [
+          185.0,
+          -268.0,
+          8.0
+        ]
+      },
+      "center_of_mass": [
+        189.959814029994,
+        -216.51008771384812,
+        39.636701059578584
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 57,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 19
+      },
+      "faces": 24,
+      "kernel": {
+        "edges": 57,
+        "faces": 24,
+        "shells": 1,
+        "vertices": 38
+      },
+      "mass_g": 68.93695439111859,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S01_I_near",
+      "notes": [],
+      "vertices": 38,
+      "volume_mm3": 53439.4995279989
+    },
+    {
+      "area_mm2": 1319.4689145077111,
+      "bbox": {
+        "max": [
+          195.00000000000006,
+          -223.99999999999997,
+          55.00000000000001
+        ],
+        "min": [
+          188.0,
+          -246.00000000000006,
+          33.0
+        ]
+      },
+      "center_of_mass": [
+        191.5,
+        -234.99999999999997,
+        44.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 6,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 2
+      },
+      "faces": 4,
+      "kernel": {
+        "edges": 6,
+        "faces": 4,
+        "shells": 1,
+        "vertices": 4
+      },
+      "mass_g": 2.9787010745011675,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BRG_I_near",
+      "notes": [],
+      "vertices": 4,
+      "volume_mm3": 2309.070600388502
+    },
+    {
+      "area_mm2": 15638.1864690118,
+      "bbox": {
+        "max": [
+          338.0,
+          250.5,
+          59.50000000000001
+        ],
+        "min": [
+          221.99999999999997,
+          219.5,
+          28.5
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        235.0,
+        43.97723286299391
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 28,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 4,
+        "plane": 2
+      },
+      "faces": 8,
+      "kernel": {
+        "edges": 28,
+        "faces": 8,
+        "shells": 1,
+        "vertices": 18
+      },
+      "mass_g": 102.62578680303089,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S02_D",
+      "notes": [],
+      "vertices": 18,
+      "volume_mm3": 79554.87349072161
+    },
+    {
+      "area_mm2": 5202.47743434469,
+      "bbox": {
+        "max": [
+          392.00000000000006,
+          239.00000000000006,
+          48.0
+        ],
+        "min": [
+          188.99999999999997,
+          231.0,
+          40.0
+        ]
+      },
+      "center_of_mass": [
+        290.5,
+        235.0,
+        44.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 13.16302189112891,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "SHAFT_D",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 10203.89293885962
+    },
+    {
+      "area_mm2": 15638.186469011802,
+      "bbox": {
+        "max": [
+          338.0,
+          -219.5,
+          59.50000000000001
+        ],
+        "min": [
+          221.99999999999997,
+          -250.5,
+          28.5
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        -235.0,
+        43.97723286299391
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 28,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 4,
+        "plane": 2
+      },
+      "faces": 8,
+      "kernel": {
+        "edges": 28,
+        "faces": 8,
+        "shells": 1,
+        "vertices": 18
+      },
+      "mass_g": 102.62578680303092,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S02_I",
+      "notes": [],
+      "vertices": 18,
+      "volume_mm3": 79554.87349072164
+    },
+    {
+      "area_mm2": 5026.548245743663,
+      "bbox": {
+        "max": [
+          385.00000000000006,
+          -230.99999999999997,
+          48.0
+        ],
+        "min": [
+          188.99999999999997,
+          -239.00000000000006,
+          40.0
+        ]
+      },
+      "center_of_mass": [
+        287.0,
+        -235.0,
+        44.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 12.70912458453827,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "SHAFT_I",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 9852.034561657572
+    },
+    {
+      "area_mm2": 51712.00000000002,
+      "bbox": {
+        "max": [
+          365.0,
+          200.0,
+          45.0
+        ],
+        "min": [
+          345.0,
+          -200.0,
+          25.0
+        ]
+      },
+      "center_of_mass": [
+        355.0,
+        -1.0653722238293512e-14,
+        35.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 60,
+      "face_types": {
+        "plane": 22
+      },
+      "faces": 22,
+      "kernel": {
+        "edges": 60,
+        "faces": 22,
+        "shells": 1,
+        "vertices": 40
+      },
+      "mass_g": 132.096,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "RAIL_far",
+      "notes": [],
+      "vertices": 40,
+      "volume_mm3": 102400.0
+    },
+    {
+      "area_mm2": 51712.0,
+      "bbox": {
+        "max": [
+          215.0,
+          200.0,
+          45.0
+        ],
+        "min": [
+          195.0,
+          -200.0,
+          25.0
+        ]
+      },
+      "center_of_mass": [
+        205.0,
+        -1.0088116080474539e-14,
+        35.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 60,
+      "face_types": {
+        "plane": 22
+      },
+      "faces": 22,
+      "kernel": {
+        "edges": 60,
+        "faces": 22,
+        "shells": 1,
+        "vertices": 40
+      },
+      "mass_g": 132.096,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "RAIL_near",
+      "notes": [],
+      "vertices": 40,
+      "volume_mm3": 102400.0
+    },
+    {
+      "area_mm2": 90850.93530019425,
+      "bbox": {
+        "max": [
+          365.0,
+          212.0,
+          59.30000000000001
+        ],
+        "min": [
+          195.0,
+          0.0,
+          44.99999999999999
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        105.84857353309975,
+        54.02358419022025
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 84,
+      "face_types": {
+        "cylinder": 8,
+        "plane": 26
+      },
+      "faces": 34,
+      "kernel": {
+        "edges": 84,
+        "faces": 34,
+        "shells": 1,
+        "vertices": 56
+      },
+      "mass_g": 379.3742052558298,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S03_D",
+      "notes": [],
+      "vertices": 56,
+      "volume_mm3": 294088.5312060696
+    },
+    {
+      "area_mm2": 90850.93530019424,
+      "bbox": {
+        "max": [
+          365.0,
+          0.0,
+          59.30000000000001
+        ],
+        "min": [
+          195.0,
+          -212.0,
+          44.99999999999999
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        -105.84857353309975,
+        54.02358419022025
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 84,
+      "face_types": {
+        "cylinder": 8,
+        "plane": 26
+      },
+      "faces": 34,
+      "kernel": {
+        "edges": 84,
+        "faces": 34,
+        "shells": 1,
+        "vertices": 56
+      },
+      "mass_g": 379.3742052558298,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S03_I",
+      "notes": [],
+      "vertices": 56,
+      "volume_mm3": 294088.5312060696
+    },
+    {
+      "area_mm2": 23652.145897788614,
+      "bbox": {
+        "max": [
+          387.0,
+          135.0,
+          25.000000000000004
+        ],
+        "min": [
+          173.0,
+          105.0,
+          -8.881784197001254e-16
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        120.0,
+        9.023420930075982
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 54,
+      "face_types": {
+        "cylinder": 6,
+        "plane": 16
+      },
+      "faces": 22,
+      "kernel": {
+        "edges": 54,
+        "faces": 22,
+        "shells": 1,
+        "vertices": 36
+      },
+      "mass_g": 137.6684007470292,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S04_D",
+      "notes": [],
+      "vertices": 36,
+      "volume_mm3": 106719.69050157303
+    },
+    {
+      "area_mm2": 23652.14589778861,
+      "bbox": {
+        "max": [
+          387.0,
+          -105.0,
+          25.000000000000007
+        ],
+        "min": [
+          173.0,
+          -135.0,
+          -8.881784197001311e-16
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        -120.0,
+        9.02342093007598
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 54,
+      "face_types": {
+        "cylinder": 6,
+        "plane": 16
+      },
+      "faces": 22,
+      "kernel": {
+        "edges": 54,
+        "faces": 22,
+        "shells": 1,
+        "vertices": 36
+      },
+      "mass_g": 137.6684007470292,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S04_I",
+      "notes": [],
+      "vertices": 36,
+      "volume_mm3": 106719.69050157302
+    },
+    {
+      "area_mm2": 15841.088752787315,
+      "bbox": {
+        "max": [
+          417.0000000000001,
+          267.0,
+          66.0
+        ],
+        "min": [
+          374.99999999999994,
+          203.0,
+          22.0
+        ]
+      },
+      "center_of_mass": [
+        396.09390424701365,
+        235.0,
+        42.81065585822629
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 72,
+      "face_types": {
+        "cylinder": 8,
+        "plane": 23
+      },
+      "faces": 31,
+      "kernel": {
+        "edges": 72,
+        "faces": 31,
+        "shells": 1,
+        "vertices": 48
+      },
+      "mass_g": 56.34443189845905,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S05",
+      "notes": [],
+      "vertices": 48,
+      "volume_mm3": 43677.854184851974
+    },
+    {
+      "area_mm2": 10721.123853630623,
+      "bbox": {
+        "max": [
+          457.0,
+          256.0,
+          65.0
+        ],
+        "min": [
+          393.0,
+          214.0,
+          23.0
+        ]
+      },
+      "center_of_mass": [
+        436.6004252724798,
+        235.0,
+        44.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 18,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 8
+      },
+      "faces": 10,
+      "kernel": {
+        "edges": 18,
+        "faces": 10,
+        "shells": 1,
+        "vertices": 12
+      },
+      "mass_g": 92.46737397022228,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "MOTOR",
+      "notes": [],
+      "vertices": 12,
+      "volume_mm3": 71680.13486063742
+    },
+    {
+      "area_mm2": 8402.767383896417,
+      "bbox": {
+        "max": [
+          389.0,
+          -203.0,
+          66.0
+        ],
+        "min": [
+          374.99999999999994,
+          -267.0,
+          22.0
+        ]
+      },
+      "center_of_mass": [
+        382.4098794251717,
+        -235.0,
+        43.99999999999999
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 60,
+      "face_types": {
+        "cylinder": 8,
+        "plane": 15
+      },
+      "faces": 23,
+      "kernel": {
+        "edges": 60,
+        "faces": 23,
+        "shells": 1,
+        "vertices": 40
+      },
+      "mass_g": 24.51757496054987,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S06",
+      "notes": [],
+      "vertices": 40,
+      "volume_mm3": 19005.87206244176
+    },
+    {
+      "area_mm2": 2706.0331777710894,
+      "bbox": {
+        "max": [
+          184.5,
+          301.0,
+          21.0
+        ],
+        "min": [
+          179.0,
+          238.0,
+          7.0
+        ]
+      },
+      "center_of_mass": [
+        181.75,
+        269.4715293388384,
+        14.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 18,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 6
+      },
+      "faces": 8,
+      "kernel": {
+        "edges": 18,
+        "faces": 8,
+        "shells": 1,
+        "vertices": 12
+      },
+      "mass_g": 5.920659801857055,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S07",
+      "notes": [],
+      "vertices": 12,
+      "volume_mm3": 4589.6587611295
+    },
+    {
+      "area_mm2": 28800.0,
+      "bbox": {
+        "max": [
+          385.0,
+          -100.0,
+          375.0
+        ],
+        "min": [
+          365.0,
+          -120.0,
+          25.0
+        ]
+      },
+      "center_of_mass": [
+        375.0,
+        -110.0,
+        200.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 180.6,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "MAST",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 140000.0
+    },
+    {
+      "area_mm2": 6494.304184832982,
+      "bbox": {
+        "max": [
+          385.0,
+          -62.0,
+          105.0
+        ],
+        "min": [
+          365.0,
+          -100.0,
+          25.0
+        ]
+      },
+      "center_of_mass": [
+        373.19633928227864,
+        -91.26646021969692,
+        56.45427355360597
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 30,
+      "face_types": {
+        "cylinder": 3,
+        "plane": 9
+      },
+      "faces": 12,
+      "kernel": {
+        "edges": 30,
+        "faces": 12,
+        "shells": 1,
+        "vertices": 20
+      },
+      "mass_g": 19.40298780354528,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S08_a",
+      "notes": [],
+      "vertices": 20,
+      "volume_mm3": 15041.075816701767
+    },
+    {
+      "area_mm2": 6494.304184832983,
+      "bbox": {
+        "max": [
+          385.0,
+          -119.99999999999997,
+          105.0
+        ],
+        "min": [
+          365.0,
+          -158.0,
+          25.0
+        ]
+      },
+      "center_of_mass": [
+        373.19633928227864,
+        -128.73353978030306,
+        56.45427355360597
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 30,
+      "face_types": {
+        "cylinder": 3,
+        "plane": 9
+      },
+      "faces": 12,
+      "kernel": {
+        "edges": 30,
+        "faces": 12,
+        "shells": 1,
+        "vertices": 20
+      },
+      "mass_g": 19.402987803545287,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S08_b",
+      "notes": [],
+      "vertices": 20,
+      "volume_mm3": 15041.07581670177
+    },
+    {
+      "area_mm2": 15166.029658468047,
+      "bbox": {
+        "max": [
+          365.0000000000001,
+          -85.0,
+          367.0
+        ],
+        "min": [
+          255.0,
+          -135.0,
+          318.0
+        ]
+      },
+      "center_of_mass": [
+        326.2919782086483,
+        -110.0,
+        353.5591899970592
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 72,
+      "face_types": {
+        "cylinder": 7,
+        "plane": 21
+      },
+      "faces": 28,
+      "kernel": {
+        "edges": 72,
+        "faces": 28,
+        "shells": 1,
+        "vertices": 48
+      },
+      "mass_g": 52.87623806698207,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S09",
+      "notes": [],
+      "vertices": 48,
+      "volume_mm3": 40989.33183486982
+    },
+    {
+      "area_mm2": 105140.0,
+      "bbox": {
+        "max": [
+          335.0,
+          235.0,
+          61.0
+        ],
+        "min": [
+          225.0,
+          -235.0,
+          59.5
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        0.0,
+        60.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 100.0395,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BELT_TOP",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 77550.0
+    },
+    {
+      "area_mm2": 105140.0,
+      "bbox": {
+        "max": [
+          335.0,
+          235.0,
+          28.5
+        ],
+        "min": [
+          225.0,
+          -235.0,
+          27.0
+        ]
+      },
+      "center_of_mass": [
+        280.0,
+        0.0,
+        27.75
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 100.0395,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BELT_LOW",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 77550.0
+    },
+    {
+      "area_mm2": 67770.88000000006,
+      "bbox": {
+        "max": [
+          168.57106644485134,
+          346.6774647280027,
+          50.000000000000014
+        ],
+        "min": [
+          29.800616684036584,
+          198.3442553278241,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        99.1858415644441,
+        272.51086002791357,
+        16.844071699996167
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 24,
+      "face_types": {
+        "plane": 11
+      },
+      "faces": 11,
+      "kernel": {
+        "edges": 24,
+        "faces": 11,
+        "shells": 1,
+        "vertices": 16
+      },
+      "mass_g": 103.24491264000024,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S10_1",
+      "notes": [],
+      "vertices": 16,
+      "volume_mm3": 80034.81600000018
+    },
+    {
+      "area_mm2": 67770.87999999999,
+      "bbox": {
+        "max": [
+          43.941438763417764,
+          351.60156328521356,
+          50.0
+        ],
+        "min": [
+          -64.18314685086831,
+          228.04511638586195,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        -10.120854043725265,
+        289.8233398355377,
+        16.84407169999617
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 24,
+      "face_types": {
+        "plane": 11
+      },
+      "faces": 11,
+      "kernel": {
+        "edges": 24,
+        "faces": 11,
+        "shells": 1,
+        "vertices": 16
+      },
+      "mass_g": 103.24491264000001,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S10_2",
+      "notes": [],
+      "vertices": 16,
+      "volume_mm3": 80034.816
+    },
+    {
+      "area_mm2": 67770.87999999999,
+      "bbox": {
+        "max": [
+          -46.045064110018814,
+          340.8912156148519,
+          50.0
+        ],
+        "min": [
+          -189.86218887394534,
+          188.96514981785657,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        -117.95362649198202,
+        264.92818271635434,
+        16.844071699996142
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 24,
+      "face_types": {
+        "plane": 11
+      },
+      "faces": 11,
+      "kernel": {
+        "edges": 24,
+        "faces": 11,
+        "shells": 1,
+        "vertices": 16
+      },
+      "mass_g": 103.24491263999981,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S10_3",
+      "notes": [],
+      "vertices": 16,
+      "volume_mm3": 80034.81599999985
+    },
+    {
+      "area_mm2": 67770.88000000002,
+      "bbox": {
+        "max": [
+          340.0,
+          387.0,
+          50.0
+        ],
+        "min": [
+          220.0,
+          283.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        279.99999999999983,
+        335.00000000000006,
+        16.844071699996125
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 24,
+      "face_types": {
+        "plane": 11
+      },
+      "faces": 11,
+      "kernel": {
+        "edges": 24,
+        "faces": 11,
+        "shells": 1,
+        "vertices": 16
+      },
+      "mass_g": 103.24491263999957,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S10_4",
+      "notes": [],
+      "vertices": 16,
+      "volume_mm3": 80034.81599999967
+    },
+    {
+      "area_mm2": 8255.654726676476,
+      "bbox": {
+        "max": [
+          561.9787,
+          21.9787,
+          20.0
+        ],
+        "min": [
+          518.0213,
+          -21.9787,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        540.0,
+        -7.034233748714962e-16,
+        10.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 243,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 82
+      },
+      "faces": 83,
+      "kernel": {
+        "edges": 243,
+        "faces": 83,
+        "shells": 1,
+        "vertices": 162
+      },
+      "mass_g": 28.897425710646164,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S11",
+      "notes": [],
+      "vertices": 162,
+      "volume_mm3": 22401.105202051287
+    },
+    {
+      "area_mm2": 5584.0,
+      "bbox": {
+        "max": [
+          565.0,
+          85.0,
+          20.0
+        ],
+        "min": [
+          515.0,
+          55.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        540.0,
+        66.02127659574468,
+        10.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 24,
+      "face_types": {
+        "plane": 10
+      },
+      "faces": 10,
+      "kernel": {
+        "edges": 24,
+        "faces": 10,
+        "shells": 1,
+        "vertices": 16
+      },
+      "mass_g": 19.401600000000002,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S12",
+      "notes": [],
+      "vertices": 16,
+      "volume_mm3": 15040.0
+    },
+    {
+      "area_mm2": 4919.73409552161,
+      "bbox": {
+        "max": [
+          557.9999999999999,
+          158.0,
+          20.0
+        ],
+        "min": [
+          522.0,
+          122.00000000000003,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        540.0,
+        140.00000000000003,
+        10.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 6,
+      "face_types": {
+        "cylinder": 2,
+        "plane": 2
+      },
+      "faces": 4,
+      "kernel": {
+        "edges": 6,
+        "faces": 4,
+        "shells": 1,
+        "vertices": 4
+      },
+      "mass_g": 19.69590098241575,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "S13",
+      "notes": [],
+      "vertices": 4,
+      "volume_mm3": 15268.140296446318
+    }
+  ],
+  "body_count": 35,
+  "total": {
+    "area_mm2": 1038167.0982528151,
+    "edges": 1415,
+    "faces": 573,
+    "mass_g": 2949.6493855081485,
+    "open_bodies_skipped": 0,
+    "vertices": 942,
+    "volume_mm3": 2286549.9112466266
+  }
+}

@@ -1,0 +1,32 @@
+P/N,Description,Qty,Spec,Source
+S01-A,End plate A,2,Printed PETG 40% infill; print outer face down,sorter/stl
+S01-B,End plate B,2,Printed PETG 40% infill; print outer face down,sorter/stl
+S02,Crowned roller 31 mm,2,Printed PETG 100% near the bore; stand on end,sorter/stl
+S03,Slider bed half,2,Printed PETG; needs a 220 mm bed,sorter/stl
+S04,Foot,2,Printed PETG,sorter/stl
+S05,Motor box,1,Printed PETG,sorter/stl
+S06,Encoder box,1,Printed PETG,sorter/stl
+S07,Link plate (only to join a second module),1,Printed PETG,sorter/stl
+S08,Mast clamp A and B,1 each,Printed PETG,sorter/stl
+S09,Camera arm,1,Printed PETG with supports,sorter/stl
+S10,Bin 120 x 104 x 50,4,Printed PLA or PETG,sorter/stl
+S11-S13,Test gear / bracket / bushing,5 each,Printed PLA,sorter/stl
+B01,Aluminium extrusion 2020,2,400 mm,Buy
+B02,Aluminium extrusion 2020 (camera mast),1,350 mm,Buy
+B03,Bearing 608-2RS,4,8 x 22 x 7 mm,Buy
+B04,Steel shaft 8 mm h6 (drive),1,203 mm,Buy
+B05,Steel shaft 8 mm h6 (idler),1,196 mm,Buy
+B06,Endless flat belt PU or PVC,1,"110 mm wide, 1.5 mm thick, about 1042 mm round; mid-grey or dark, matt",Buy; measure the built frame before ordering
+B07,Stepper NEMA17,1,"40 mm long, 0.4 N m, 1.5 A or less per phase, 5 mm shaft",Buy
+B08,Flexible coupling 5 to 8 mm,1,"19 mm diameter, 25 mm long",Buy
+B09,Stepper driver TMC2209 module,1,STEP/DIR mode at 16 microsteps,Buy
+B10,ESP32 DevKit V1,1,Separate from the arm's own,Buy
+B11,AS5600 encoder board + 6 x 2.5 mm magnet,1,Magnet must be magnetised across its diameter,Buy
+B12,USB camera board 38 x 38 mm,1,"1080p, fixed focus set to about 300 mm, picture at least 160 mm tall at 294 mm",Buy; check its hole spacing is 28 mm
+B13,Inline blade fuse 2 A + holder,1,In the 12V_SW feed to the belt driver,Buy
+B14,Capacitor 100 uF 35 V,1,Across the driver's motor supply pins,Buy
+B15,Resistor 10 k,1,Driver EN to 3.3 V so the motor is off at start-up,Buy
+B16,Screws M5 x 10 + T-nuts,28,Frame and mast and clamps,Buy
+B17,Screws M3 x 8,8,Motor and pod to end plate,Buy
+B18,M3 heat-set inserts,4,In the 4.0 mm holes of the far end plates,Buy
+B19,Set screws M4 x 10,8,Rollers to shafts; tap the 3.3 mm holes,Buy

@@ -1,0 +1,7 @@
+PASS nothing broken: keeps running | RUN []
+PASS E-stop pressed: arm and belt stop, cell halts | HALT [(25.04, 'HALT arm: E-STOP latched. Servo rails off. Release the button, support the arm at park, send RESET, press the RESET button.')]
+PASS belt jams: motor off, cell halts | HALT [(25.08, 'HALT belt: FAULT belt slipping or jammed')]
+PASS encoder unplugged: belt stops, cell halts | HALT [(25.04, 'HALT belt: FAULT encoder does not answer')]
+PASS camera dies: cell halts | HALT [(26.02, 'HALT camera stopped sending pictures')]
+PASS arm USB unplugged: belt stops, cell halts | HALT [(27.84, 'HALT arm controller does not answer')]
+PASS PC crashes while the belt runs: belt stops itself | HALT [(5.0, 'HALT belt controller does not answer')]

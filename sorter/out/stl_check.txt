@@ -1,0 +1,15 @@
+S01_end_plate_A_x2           size [ 59. 108.  10.] vol    53.4cm3 bed    5498mm2 overhang>45:     25mm2 open_edges 0
+S01_end_plate_B_x2           size [ 59. 108.  10.] vol    53.4cm3 bed    5498mm2 overhang>45:     25mm2 open_edges 0
+S02_roller_x2                size [ 31.  31. 116.] vol    79.5cm3 bed     655mm2 overhang>45:     60mm2 open_edges 0
+S03_slider_bed_x2            size [170.  212.   14.3] vol   294.1cm3 bed   35728mm2 overhang>45:    218mm2 open_edges 0
+S04_foot_x2                  size [214.  30.  25.] vol   106.7cm3 bed    6201mm2 overhang>45:    125mm2 open_edges 0
+S05_motor_box                size [44. 64. 42.] vol    43.7cm3 bed    1499mm2 overhang>45:    523mm2 open_edges 0
+S06_encoder_box              size [44. 64. 14.] vol    19.0cm3 bed    1800mm2 overhang>45:    382mm2 open_edges 0
+S07_link_plate               size [14.  63.   5.5] vol     4.6cm3 bed     835mm2 overhang>45:      0mm2 open_edges 0
+S08_mast_clamp_A             size [20. 80. 38.] vol    15.0cm3 bed    1553mm2 overhang>45:     30mm2 open_edges 0
+S08_mast_clamp_B             size [20. 80. 38.] vol    15.0cm3 bed    1553mm2 overhang>45:     30mm2 open_edges 0
+S09_camera_arm               size [110.  50.  49.] vol    41.0cm3 bed    1506mm2 overhang>45:   2216mm2 open_edges 0
+S10_bin_x4                   size [120. 104.  50.] vol    80.0cm3 bed   12480mm2 overhang>45:      0mm2 open_edges 0
+S11_test_gear                size [44. 44. 20.] vol    22.4cm3 bed    1120mm2 overhang>45:      0mm2 open_edges 0
+S12_test_bracket             size [50. 30. 20.] vol    15.0cm3 bed     752mm2 overhang>45:      0mm2 open_edges 0
+S13_test_bushing             size [36. 36. 20.] vol    15.3cm3 bed     763mm2 overhang>45:      0mm2 open_edges 0

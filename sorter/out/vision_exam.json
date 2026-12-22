@@ -1,0 +1,44 @@
+{
+ "same kind of pictures": {
+  "pictures": 2000,
+  "good_parts": 1642,
+  "right": 0.9920828258221681,
+  "good_called_reject": 0.007917174177831911,
+  "wrong_kind": 0.0,
+  "missed": 19,
+  "bad_parts": 936,
+  "bad_accepted": 0.0,
+  "ghosts": 6,
+  "pos_err_median": 0.25145127724640315,
+  "pos_err_99": 1.1523876777513566,
+  "angle_err_99_deg": 2.83443439513249
+ },
+ "worse light, blur and noise": {
+  "pictures": 2000,
+  "good_parts": 1653,
+  "right": 0.9274047186932849,
+  "good_called_reject": 0.06715063520871144,
+  "wrong_kind": 0.0,
+  "missed": 27,
+  "bad_parts": 971,
+  "bad_accepted": 0.003089598352214212,
+  "ghosts": 7,
+  "pos_err_median": 0.2693246629666456,
+  "pos_err_99": 1.4854639225370698,
+  "angle_err_99_deg": 3.0399795376903938
+ },
+ "reject shapes it never saw": {
+  "pictures": 2000,
+  "good_parts": 1614,
+  "right": 0.990086741016109,
+  "good_called_reject": 0.009913258983890954,
+  "wrong_kind": 0.0,
+  "missed": 61,
+  "bad_parts": 921,
+  "bad_accepted": 0.0,
+  "ghosts": 4,
+  "pos_err_median": 0.23458464480012453,
+  "pos_err_99": 1.1253841797028727,
+  "angle_err_99_deg": 2.6704671422171504
+ }
+}

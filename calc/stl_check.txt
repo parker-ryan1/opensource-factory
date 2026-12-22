@@ -1,0 +1,32 @@
+P01_base_plate               size [226. 226.   8.] vol   293.4cm3 bed   36669mm2 overhang>45:      0mm2 open_edges 0
+P02_base_housing             size [226. 226. 104.] vol   662.9cm3 bed   20790mm2 overhang>45:   1387mm2 open_edges 0
+P03_J1_servo_shelf           size [120.  80.   6.] vol    43.7cm3 bed    7284mm2 overhang>45:      0mm2 open_edges 0
+P04_bearing_cap              size [60. 60. 33.] vol    61.5cm3 bed    2417mm2 overhang>45:      0mm2 open_edges 0
+P05_output_coupler           size [30. 30. 18.] vol     4.8cm3 bed     687mm2 overhang>45:      5mm2 open_edges 0
+P06_roller_pin               size [21.9 21.9  8. ] vol     1.2cm3 bed       5mm2 overhang>45:     66mm2 open_edges 0
+P07_track_disc               size [150. 150.   8.] vol   138.8cm3 bed   17352mm2 overhang>45:      0mm2 open_edges 0
+P08_turret_hub               size [100. 100.  23.] vol   152.0cm3 bed    6608mm2 overhang>45:      0mm2 open_edges 0
+P09_turret_deck              size [176. 176.   8.] vol   190.3cm3 bed   23781mm2 overhang>45:      0mm2 open_edges 0
+P10R_shoulder_housing_R      size [ 80.  39. 108.] vol   151.1cm3 bed    2992mm2 overhang>45:    859mm2 open_edges 0
+P10L_shoulder_housing_L      size [ 80.  39. 108.] vol   151.1cm3 bed    2992mm2 overhang>45:    860mm2 open_edges 0
+P11R_shoulder_yoke_plate     size [172.4   6.   60.5] vol    48.4cm3 bed     360mm2 overhang>45:    926mm2 open_edges 0
+P12R_upperarm_spacer         size [52. 27. 55.] vol    51.7cm3 bed     986mm2 overhang>45:    463mm2 open_edges 0
+P13_upperarm_web             size [52. 86. 55.] vol   148.3cm3 bed    2844mm2 overhang>45:   1479mm2 open_edges 0
+P14_elbow_plate_drive        size [171.   6.  52.] vol    44.5cm3 bed     870mm2 overhang>45:    498mm2 open_edges 0
+P15_elbow_plate_idler        size [171.   6.  52.] vol    44.2cm3 bed     870mm2 overhang>45:    534mm2 open_edges 0
+P16_idler_stub               size [24. 17. 24.] vol     2.0cm3 bed       2mm2 overhang>45:    151mm2 open_edges 0
+P17_forearm_plate_drive      size [235.   6.  60.] vol    48.7cm3 bed    1050mm2 overhang>45:   1550mm2 open_edges 0
+P18_forearm_plate_idler      size [235.   60.    9.5] vol    89.6cm3 bed    9367mm2 overhang>45:    256mm2 open_edges 0
+P19_forearm_spacer           size [60.  35.5 47. ] vol    51.4cm3 bed    1142mm2 overhang>45:    501mm2 open_edges 0
+P20_wrist_yoke               size [44.  98.  90.2] vol    62.0cm3 bed    3360mm2 overhang>45:    140mm2 open_edges 0
+P21_roll_bearing_cap         size [54. 54. 29.] vol    43.5cm3 bed    1509mm2 overhang>45:    434mm2 open_edges 0
+P22_J1_stop_post             size [10. 10. 28.] vol     2.2cm3 bed      78mm2 overhang>45:      0mm2 open_edges 0
+P23_tool_flange              size [ 6. 44. 44.] vol     8.4cm3 bed       3mm2 overhang>45:    328mm2 open_edges 0
+P24_gripper_body             size [39.5 66.  44. ] vol    39.1cm3 bed    1966mm2 overhang>45:    693mm2 open_edges 0
+P25_gripper_cover            size [42. 48. 18.] vol    22.3cm3 bed    1867mm2 overhang>45:      0mm2 open_edges 0
+P26_pinion_24T_m1            size [25.8 25.8 15.6] vol     3.6cm3 bed     405mm2 overhang>45:      0mm2 open_edges 0
+P27_jaw_R                    size [60.5 80.5 40. ] vol    17.3cm3 bed    1280mm2 overhang>45:      0mm2 open_edges 0
+P28_jaw_L                    size [33.  80.5 40. ] vol    16.0cm3 bed    1115mm2 overhang>45:      0mm2 open_edges 0
+P29_electronics_box          size [220. 160.  65.] vol   256.4cm3 bed   35200mm2 overhang>45:    350mm2 open_edges 0
+P30_electronics_lid          size [220. 160.   3.] vol   103.5cm3 bed   34515mm2 overhang>45:      0mm2 open_edges 0
+P31_cable_saddle             size [24. 10. 11.] vol     1.4cm3 bed     231mm2 overhang>45:     15mm2 open_edges 0

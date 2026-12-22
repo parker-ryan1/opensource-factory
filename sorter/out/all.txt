@@ -1,0 +1,26 @@
+normal 10 {'picked': 17, 'sorted right': 17, 'good part to end bin': 1}  gap belt 3.2 camera 43 bin 10.9 too close 1
+     (200.2, 'good part to end bin', 8, 'bracket', 'end bin')
+normal 11 {'picked': 16, 'sorted right': 16, 'reject to end bin': 3}  gap belt 2.9 camera 43 bin 15.2 too close 0
+normal 12 {'picked': 18, 'sorted right': 18, 'reject to end bin': 6}  gap belt 3.9 camera 44 bin 7.2 too close 0
+normal 13 {'picked': 17, 'sorted right': 17, 'reject to end bin': 1}  gap belt 2.2 camera 43 bin 16.5 too close 0
+normal 14 {'picked': 16, 'reject to end bin': 9, 'sorted right': 16, 'good part to end bin': 1}  gap belt 3.5 camera 44 bin 14.3 too close 1
+     (385.2, 'good part to end bin', 18, 'bracket', 'end bin')
+normal 15 {'picked': 17, 'sorted right': 16, 'reject to end bin': 1}  gap belt 3.3 camera 43 bin 18.8 too close 0
+crowded belt 20 {'picked': 18, 'sorted right': 18, 'good part to end bin': 2, 'reject to end bin': 1}  gap belt 3.7 camera 43 bin 12.4 too close 2
+     (44.32, 'good part to end bin', 23, 'bracket', 'end bin')
+     (206.56, 'good part to end bin', 28, 'bracket', 'end bin')
+crowded belt 21 {'picked': 18, 'sorted right': 18, 'reject to end bin': 2, 'finger hits a part': 1, 'good part to end bin': 1}  gap belt 3.5 camera 42 bin 10.4 too close 1
+     (350.86, 'finger hits a part', 31)
+     (379.14, 'good part to end bin', 31, 'bracket', 'end bin')
+arm twice as sloppy 22 {'picked': 16, 'sorted right': 16, 'reject to end bin': 3}  gap belt 3.7 camera 43 bin 14.7 too close 0
+arm twice as sloppy 23 {'picked': 16, 'sorted right': 16, 'reject to end bin': 2}  gap belt 3.0 camera 43 bin 12.1 too close 0
+mostly rejects 24 {'reject to end bin': 44, 'picked': 14, 'sorted right': 14}  gap belt 3.6 camera 43 bin 17.4 too close 0
+mostly rejects 25 {'reject to end bin': 31, 'picked': 14, 'sorted right': 14, 'good part to end bin': 1}  gap belt 4.6 camera 43 bin 20.4 too close 1
+     (34.12, 'good part to end bin', 41, 'bracket', 'end bin')
+   normal 10 (200.2, 'good part to end bin', 8, 'bracket', 'end bin') [(186.8, 'part 8 bracket bracket 0.91')]
+   normal 14 (385.2, 'good part to end bin', 18, 'bracket', 'end bin') [(373.7, 'part 18 bracket bracket 0.92')]
+   crowded belt 20 (44.32, 'good part to end bin', 23, 'bracket', 'end bin') [(10.7, 'part 23 bracket bracket 0.94')]
+   crowded belt 20 (206.56, 'good part to end bin', 28, 'bracket', 'end bin') [(35.96, 'part 28 gear gear 0.95')]
+   crowded belt 21 (350.86, 'finger hits a part', 31) [(209.6, 'part 31 bracket bracket 0.85')]
+   crowded belt 21 (379.14, 'good part to end bin', 31, 'bracket', 'end bin') [(209.6, 'part 31 bracket bracket 0.85')]
+   mostly rejects 25 (34.12, 'good part to end bin', 41, 'bracket', 'end bin') [(24.62, 'part 41 reject reject 0.99')]

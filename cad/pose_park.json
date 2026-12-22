@@ -1,0 +1,1 @@
+{"commands": [{"command": "joint.drive", "params": {"joint": "J2", "value": 115, "quiet": true}}, {"command": "joint.drive", "params": {"joint": "J3", "value": -110, "quiet": true}}, {"command": "joint.drive", "params": {"joint": "J4", "value": -90, "quiet": true}}]}

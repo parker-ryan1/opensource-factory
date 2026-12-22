@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.exe
+*.pdb
+*.lock
+.~*
+firmware/host_test/test
+sorter/out/train.txt
+sorter/out/train_set.npz
+sorter/out/check.json
+sorter/out/fit_result.json
+sorter/out/one.txt
