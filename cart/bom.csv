@@ -1,0 +1,54 @@
+P/N,Description,Qty,Spec,Source
+C01,Drive pod left and right,1 each,"Printed PETG 40% infill, supports",cart/stl
+C02,Wheel,2,Printed PETG,cart/stl
+C03,Tyre,2,Printed TPU 95A,cart/stl
+C04,Tray,2,Printed PETG,cart/stl
+C05,Line sensor holder,1,Printed PETG,cart/stl
+C06,Lift deck,1,"Printed PETG 40% infill, supports, 256 mm printer",cart/stl
+C07,Caster spacer,2,Printed PETG,cart/stl
+C08,Lift plate,1,"Printed PETG 30% infill, 256 mm printer",cart/stl
+C09,End plate front and back,1 each,Printed PETG,cart/stl
+C10,Bumper half,4,Printed PETG,cart/stl
+C11,Distance sensor holder,3,Printed PETG,cart/stl
+C12,Shell front left and back right,1 each,Printed PLA or PETG,cart/stl
+C13,Shell front right and back left,1 each,Printed PLA or PETG,cart/stl
+C14,Electronics plate,1,Printed PETG,cart/stl
+C15,Shelf lifting pad,1 per shelf,"Printed PETG 40% infill, 256 mm printer",cart/stl
+C16,Shelf foot,4 per shelf,Printed TPU or PETG,cart/stl
+C17,Guide tube,1,Printed PETG; grease it,cart/stl
+C18,Centring cone,4,Printed PETG 100% infill,cart/stl
+D01,Gearmotor 37 mm with encoder,2,"12 V, 70:1, 150 rpm, 64 CPR encoder, 6 mm shaft, about 1 N m continuous",Buy; confirm the maker's torque figures
+D02,Motor driver Cytron MDD10A,1,2 x 10 A,Buy
+D03,Jaw coupling 6 to 8 mm,2,20 mm diameter x 30 mm,Buy
+D04,Steel axle 8 mm h6,2,72 mm,Buy
+D05,Flange hub 8 mm,2,"22 mm flange, 4 x M3 on 16 mm circle",Buy
+D06,Bearing 608-2RS,8,8 x 22 x 7 mm,Buy
+D07,Swivel caster 50 mm,2,"66 mm tall, plate up to 62 x 50, holes 45 x 32",Buy; measure and adjust the spacer
+D08,Extrusion 2020,2,480 mm (rails),Buy
+D09,Extrusion 2020,2,214 mm (cross bars),Buy
+D10,Stepper NEMA17,1,"48 mm long, 0.59 N m, 5 mm shaft",Buy
+D11,Stepper driver TMC2209,1,STEP/DIR mode at 8 microsteps,Buy
+D12,Lead screw T8 x 2 mm single start,4,60 mm,Buy; must be 2 mm lead
+D13,Brass nut T8 flanged,4,22 mm flange,Buy
+D14,GT2 pulley 20 tooth 6 mm belt,5,4 with 8 mm bore and 1 with 5 mm bore,Buy
+D15,GT2 closed belt 6 mm,1,600 mm; the path is about 601 mm and the motor slides,Buy; measure round the built pulleys first
+D16,ESP32 DevKit V1,1,,Buy
+D17,Line sensor 8 channel analogue,1,"8 mm spacing, works at 10 to 15 mm height, 3.3 V",Buy; check its holes are 56 mm apart
+D18,ADC MCP3008,1,,Buy
+D19,Distance sensor VL53L1X board,3,,Buy
+D20,I/O expander PCF8574 board,1,Address 0x20,Buy
+D21,Limit switch with lever,5,20 x 10 x 6 mm,Buy
+D22,E-stop button 22 mm,1,1 normally closed contact,Buy
+D23,Automotive relay 12 V 30 A with socket,1,Diode across the coil,Buy
+D24,Battery LiFePO4 12.8 V 6 Ah,1,"151 x 65 x 94 mm with built-in protection, 15 A or more",Buy with a matching LiFePO4 charger
+D25,Regulator 12 V to 5 V 3 A,1,,Buy
+D26,Fuse 15 A with holder,1,,Buy
+D27,Power switch 12 mm and charge socket 16 mm,1 each,,Buy
+D28,Rubber pad 20 mm,8,2.5 mm thick,Buy
+D29,Springs for M4 bumper bolts,4,10 mm long,Buy
+D30,Dark matt floor tape 19 mm,1,Enough for the grid,Buy
+D31,"Resistors, capacitors, diodes",1 set,See the wiring table,Buy
+D32,"Screws M3, M4, M5; T-nuts; corner brackets",1 set,,Buy
+E01,Extrusion 2020 (shelf legs),4 per shelf,392 mm,Buy
+E02,Extrusion 2020 (shelf frame),10 per shelf,440 mm,Buy
+E03,Plywood 6 mm,2 per shelf,480 x 480 mm with 21 mm corner notches,Buy

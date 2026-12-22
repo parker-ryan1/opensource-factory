@@ -1,0 +1,37 @@
+__HEAD__
+<style>
+:root{--bg:#f3f5f6;--ink:#1d2126;--mut:#5c6570;--floor:#e3e6e8;--tape:#2a2e33}@media(prefers-color-scheme:dark){:root{--bg:#15191d;--ink:#eceff2;--mut:#a3adb8;--floor:#5a646e;--tape:#101316}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:1160px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px}header{grid-column:1/-1}h1{font-size:26px;margin:0 0 4px}header p{margin:0;color:var(--mut);max-width:65ch}
+canvas{width:100%;border-radius:10px;display:block;touch-action:manipulation;cursor:crosshair}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}.bar button{font:inherit;min-height:42px;padding:0 14px;border-radius:8px;border:1px solid #8a939c;background:transparent;color:inherit;cursor:pointer}.bar button[aria-pressed=true]{background:#b3261e;color:#fff;border-color:#b3261e}.note{color:var(--mut);margin:0;max-width:65ch}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<header><h1>Shelf robot simulator</h1><p>The robot here runs the same control code written for the real one. Pick a blue shelf on the floor plan, press Fetch shelf, then pick an empty cell and press Put shelf here.</p></header>
+<section><canvas id="cv" width="1120" height="920" aria-label="Workshop seen from above. Click to add or remove a person."></canvas>
+<div class="bar"><button id="es" aria-pressed="false">Press E-stop</button><button id="sp">Speed 1x</button><button id="nw">Start again</button><span id="bump" role="status"></span></div>
+<p class="note">Click the floor to put a person in the way, and click them to remove them. After an E-stop or a bump, press Reset, then pick the robot's cell and facing and press Robot is here.</p></section>
+<aside>
+<script>
+const ready=(async()=>{const b=Uint8Array.from(atob("__WASM__"),c=>c.charCodeAt(0)),z=()=>0;const m=await WebAssembly.compile(b),imp={};for(const i of WebAssembly.Module.imports(m))(imp[i.module]??={})[i.name]=z;const e=(await WebAssembly.instantiate(m,imp)).exports;e._initialize?.();return e})();
+let E;const td=new TextDecoder,te=new TextEncoder;function raw(c){const p=E.w_buf(),u=new Uint8Array(E.memory.buffer);const b=te.encode(c);u.set(b,p);u[p+b.length]=0;const r=E.w_cmd(),v=new Uint8Array(E.memory.buffer);let n=r;while(v[n])n++;return td.decode(v.slice(r,n))}
+window.ROBOT_SEND=async c=>{E??=await ready;if(!begun)begin();return raw(c)};
+let begun=false,speed=1,seed=1;function begin(){begun=true;E.w_init(seed);raw('LIFT DOWN');E.w_step(200);raw('HOME 0 0 0')}
+</script>
+__UI__
+</aside></main>
+<script>
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),S=265,ox=.62,oy=.62,X=x=>(x+ox)*S,Y=y=>920-(y+oy)*S;
+function rr(w,h,r){g.beginPath();g.roundRect(-w*S/2,-h*S/2,w*S,h*S,r*S)}
+function at(x,y,t,f){g.save();g.translate(X(x),Y(y));g.rotate(-t);f();g.restore()}
+function shelf(x,y,t,up){at(x,y,t,()=>{g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=up?22:6;rr(.48,.48,.01);g.fillStyle='rgba(217,195,154,.55)';g.fill();g.shadowBlur=0;g.strokeStyle='#8b949d';g.lineWidth=5;g.stroke();g.fillStyle='rgba(47,95,158,.75)';for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)g.fillRect((i*.128-.058)*S,(j*.112-.05)*S,.116*S,.1*S)})}
+function draw(){const c=getComputedStyle(document.documentElement),v=n=>c.getPropertyValue(n).trim(),q=i=>E.w_get(i);g.fillStyle=v('--floor');g.fillRect(0,0,1120,920);g.strokeStyle=v('--tape');g.lineWidth=.019*S;g.beginPath();for(let i=0;i<5;i++){g.moveTo(X(i*.7),Y(-.15));g.lineTo(X(i*.7),Y(2.25))}for(let j=0;j<4;j++){g.moveTo(X(-.15),Y(j*.7));g.lineTo(X(2.95),Y(j*.7))}g.stroke();
+ const x=q(0),y=q(1),t=q(2),held=q(5);
+ at(x,y,t,()=>{[[8,.105,.1745],[9,0,0],[10,-.105,-.1745]].forEach(([k,l,a])=>{const d=Math.min(q(k),.9);g.fillStyle=d<.35?'rgba(214,60,40,.28)':'rgba(224,123,26,.16)';g.beginPath();g.moveTo(.24*S,-l*S);g.arc(.24*S,-l*S,d*S,-a-.2356,-a+.2356);g.fill()});
+  rr(.548,.37,.045);g.fillStyle='#3b4048';g.fill();rr(.498,.37,.045);g.fillStyle='#e07b1a';g.fill();g.beginPath();g.arc(0,0,.125*S,0,7);g.fillStyle='#3b4048';g.fill();g.fillStyle='#c9ced3';for(let k=0;k<4;k++){g.beginPath();g.arc(.09*S*Math.cos(k*Math.PI/2),.09*S*Math.sin(k*Math.PI/2),.022*S,0,7);g.fill()}g.fillStyle='#fff';g.fillRect(.236*S,-.06*S,.01*S,.12*S);g.fillStyle='#c8281e';g.beginPath();g.arc(-.262*S,0,.018*S,0,7);g.fill()});
+ for(let i=0;i<q(4);i++)if(i!=held)shelf(q(100+4*i),q(101+4*i),q(102+4*i),false);if(held>=0)shelf(q(100+4*held),q(101+4*held),q(102+4*held),true);
+ for(let i=0;i<q(7);i++){const px=X(q(300+4*i)),py=Y(q(301+4*i));g.fillStyle='#6a3fa0';g.beginPath();g.ellipse(px,py,46,27,0,0,7);g.fill();g.fillStyle='#e9c9a8';g.beginPath();g.arc(px,py,19,0,7);g.fill()}
+ const b=q(6);document.getElementById('bump').textContent=b?`Bumps: ${b}`:''}
+let last=0,left=0;function frame(n){if(E&&begun){left+=Math.min(100,n-last)*speed/5;const k=Math.floor(left);left-=k;E.w_step(k);draw()}last=n;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+cv.onclick=e=>{const r=cv.getBoundingClientRect();E.w_person((e.clientX-r.left)/r.width*1120/S-ox,(920-(e.clientY-r.top)/r.height*920)/S-oy)};
+let on=true;const es=document.getElementById('es');es.onclick=()=>{on=!on;E.w_power(on?1:0);es.textContent=on?'Press E-stop':'Release E-stop';es.setAttribute('aria-pressed',!on)};
+document.getElementById('sp').onclick=e=>{speed=speed==1?3:speed==3?8:1;e.target.textContent=`Speed ${speed}x`};document.getElementById('nw').onclick=()=>{seed++;begin();on=true;es.textContent='Press E-stop';es.setAttribute('aria-pressed',false)};
+</script></body></html>

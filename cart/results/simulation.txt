@@ -1,0 +1,148 @@
+     40 robots, 320 shelf moves, 35 s each, worst placing error 4.4 mm, tightest gap to a shelf leg 11.6 mm, touches 0, bad pick-ups 0, failed jobs 0
+ok   shelf moves all finish
+ok   nothing is ever touched
+ok   shelves land within 10 mm
+ok   every pick-up is within the cone's reach
+ok   refuses to move before it knows where it is
+ok   refuses a cell outside the grid
+ok   refuses to fetch a shelf that is not there
+ok   refuses nonsense
+ok   refuses when shelves block every way
+ok   refuses to put a shelf on a shelf
+ok   lifts a parked shelf to turn under it, then puts it back
+ok   stops for a person without touching, then carries on
+ok   bumper stops it dead and it stays stopped
+ok   after a bump it can only back away
+ok   E-stop stops it within 60 mm
+ok   no reset while the E-stop is pressed
+ok   does not restart when the E-stop is released
+ok   must be told its position again
+ok   E-stop during a lift: holds, then must be lowered first
+ok   lost phone: stops within 350 mm
+ok   turns by hand
+ok   blocked wheels
+ok   dead wheel sensor
+ok   wheel sensor wired backwards
+ok   missing tape
+ok   short tape gap is crossed
+ok   missing crossing
+ok   put down in the wrong place
+ok   distance sensors silent
+ok   low battery: takes no new job
+ok   empty battery: stops
+ok   stuck lift is noticed going up
+ok   dead lift switch is noticed
+ok   lift that lost steps is noticed
+ok   STOP from the phone
+35 passed, 0 failed
+     40 robots, 320 shelf moves, 33 s each, worst placing error 4.0 mm, tightest gap to a shelf leg 15.3 mm, touches 0, bad pick-ups 0, failed jobs 0
+ok   shelf moves all finish
+ok   nothing is ever touched
+ok   shelves land within 10 mm
+ok   every pick-up is within the cone's reach
+ok   refuses to move before it knows where it is
+ok   refuses a cell outside the grid
+ok   refuses to fetch a shelf that is not there
+ok   refuses nonsense
+ok   refuses when shelves block every way
+ok   refuses to put a shelf on a shelf
+ok   lifts a parked shelf to turn under it, then puts it back
+ok   stops for a person without touching, then carries on
+ok   bumper stops it dead and it stays stopped
+ok   after a bump it can only back away
+ok   E-stop stops it within 60 mm
+ok   no reset while the E-stop is pressed
+ok   does not restart when the E-stop is released
+ok   must be told its position again
+ok   E-stop during a lift: holds, then must be lowered first
+ok   lost phone: stops within 350 mm
+ok   turns by hand
+ok   blocked wheels
+ok   dead wheel sensor
+ok   wheel sensor wired backwards
+ok   missing tape
+ok   short tape gap is crossed
+ok   missing crossing
+ok   put down in the wrong place
+ok   distance sensors silent
+ok   low battery: takes no new job
+ok   empty battery: stops
+ok   stuck lift is noticed going up
+ok   dead lift switch is noticed
+ok   lift that lost steps is noticed
+ok   STOP from the phone
+35 passed, 0 failed
+     40 robots, 320 shelf moves, 34 s each, worst placing error 4.4 mm, tightest gap to a shelf leg 15.5 mm, touches 0, bad pick-ups 0, failed jobs 0
+ok   shelf moves all finish
+ok   nothing is ever touched
+ok   shelves land within 10 mm
+ok   every pick-up is within the cone's reach
+ok   refuses to move before it knows where it is
+ok   refuses a cell outside the grid
+ok   refuses to fetch a shelf that is not there
+ok   refuses nonsense
+ok   refuses when shelves block every way
+ok   refuses to put a shelf on a shelf
+ok   lifts a parked shelf to turn under it, then puts it back
+ok   stops for a person without touching, then carries on
+ok   bumper stops it dead and it stays stopped
+ok   after a bump it can only back away
+ok   E-stop stops it within 60 mm
+ok   no reset while the E-stop is pressed
+ok   does not restart when the E-stop is released
+ok   must be told its position again
+ok   E-stop during a lift: holds, then must be lowered first
+ok   lost phone: stops within 350 mm
+ok   turns by hand
+ok   blocked wheels
+ok   dead wheel sensor
+ok   wheel sensor wired backwards
+ok   missing tape
+ok   short tape gap is crossed
+ok   missing crossing
+ok   put down in the wrong place
+ok   distance sensors silent
+ok   low battery: takes no new job
+ok   empty battery: stops
+ok   stuck lift is noticed going up
+ok   dead lift switch is noticed
+ok   lift that lost steps is noticed
+ok   STOP from the phone
+35 passed, 0 failed
+     40 robots, 320 shelf moves, 33 s each, worst placing error 4.3 mm, tightest gap to a shelf leg 15.6 mm, touches 0, bad pick-ups 0, failed jobs 0
+ok   shelf moves all finish
+ok   nothing is ever touched
+ok   shelves land within 10 mm
+ok   every pick-up is within the cone's reach
+ok   refuses to move before it knows where it is
+ok   refuses a cell outside the grid
+ok   refuses to fetch a shelf that is not there
+ok   refuses nonsense
+ok   refuses when shelves block every way
+ok   refuses to put a shelf on a shelf
+ok   lifts a parked shelf to turn under it, then puts it back
+ok   stops for a person without touching, then carries on
+ok   bumper stops it dead and it stays stopped
+ok   after a bump it can only back away
+ok   E-stop stops it within 60 mm
+ok   no reset while the E-stop is pressed
+ok   does not restart when the E-stop is released
+ok   must be told its position again
+ok   E-stop during a lift: holds, then must be lowered first
+ok   lost phone: stops within 350 mm
+ok   turns by hand
+ok   blocked wheels
+ok   dead wheel sensor
+ok   wheel sensor wired backwards
+ok   missing tape
+ok   short tape gap is crossed
+ok   missing crossing
+ok   put down in the wrong place
+ok   distance sensors silent
+ok   low battery: takes no new job
+ok   empty battery: stops
+ok   stuck lift is noticed going up
+ok   dead lift switch is noticed
+ok   lift that lost steps is noticed
+ok   STOP from the phone
+35 passed, 0 failed

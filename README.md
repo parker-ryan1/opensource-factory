@@ -1,6 +1,6 @@
 # Open source factory
 
-Designs, code and simulations for small-shop automation: a robot arm, a sorting cell with a camera AI, swappable robot hands and a small-factory simulation.
+Designs, code and simulations for small-shop automation: a robot arm, a sorting cell with a camera AI, a robot that carries shelves, swappable robot hands and a small-factory simulation.
 
 ![Sorting cell with the robot arm](sorter/images/cell.png)
 
@@ -12,6 +12,7 @@ Designs, code and simulations for small-shop automation: a robot arm, a sorting 
 |---|---|---|
 | Robot arm | 5-DOF arm: CAD, print files, wiring, parts list, firmware | [Spec](docs/01_spec.md), [assembly](docs/04_assembly.md), [risks](docs/05_risks.md) |
 | Sorting cell | Conveyor, camera AI and control program that work with the arm | [Guide](sorter/README.md) |
+| Shelf robot | Low mobile robot that lifts a shelf and carries it around a floor grid, controlled from a phone. Has a [browser simulator](cart/drive.html) | [Guide](cart/README.md) |
 | Robot hands | Quick-change coupling and nine hand types | [Guide](hands/HANDS.md) |
 | Factory simulation | Printers, belts, people and three robot cells building a camera quad | [Overview](factory/FACTORY.md) |
 | Camera quad | Printed parts used as the factory's example product. No flight software | `quad/` |
@@ -28,7 +29,7 @@ Needs Python 3 with numpy, plus g++ or zig. The sorting cell also needs PyTorch 
     python factory/sim.py             # factory output
     cd firmware/host_test && g++ -std=c++17 -I. test.cpp -o test && ./test
 
-The sorting cell's tests are in [its guide](sorter/README.md#test-it-yourself).
+Other tests: [sorting cell](sorter/README.md#test-it-yourself), [shelf robot](cart/README.md#test-it-yourself).
 
 ## Known limits
 

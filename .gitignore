@@ -10,3 +10,8 @@ sorter/out/train_set.npz
 sorter/out/check.json
 sorter/out/fit_result.json
 sorter/out/one.txt
+cart/out/
+.claude/
+*.o
+*.wasm
+*.sc.bak

@@ -1,0 +1,23 @@
+moving mass 24.5 kg; push 25.4 N = rolling 7.2 + 2 deg slope 8.4 + speeding up 9.8
+ok   torque per drive motor, all at once                            0.63 <= 0.98 N m
+ok   speed the motor can hold at that torque                        0.60 >= 0.4 m/s
+ok   grip needed at the drive wheels                                0.13 <= 0.4 (rubber on concrete about 0.5+)
+ok   hours on a 12.8 V 6 Ah pack, driving half the time             6.40 >= 4 h
+ok   axle bending stress, load doubled for bumps                  133.88 <= 200 MPa
+ok   outer bearing force, load doubled                            509.53 <= 1370 N
+ok   lift motor torque, 30 % off centre and belt loss               0.26 <= 0.295 N m (half of a 0.59 N m motor)
+ok   screws hold with the power off: greased friction angle         5.71 >= 5.19651 deg (thin margin; if it slips the shelf settles onto its feet)
+ok   push on one lift screw bearing, load off centre               78.48 <= 600 N
+ok   time to lift                                                   2.50 <= 4 s
+ok   full load on the top shelf, stopping at 1 m/s2                23.77 <= 168 mm
+ok   full load on the top shelf, stopping at 3 m/s2                71.30 <= 168 mm
+ok   all goods at one end of the top shelf, 1 m/s2                 84.99 <= 168 mm
+ok   all goods on one side, turning                                72.88 <= 159 mm
+ok   goods off centre stay over the lift plate                    100.00 <= 110 mm
+ok   stopping distance from 0.4 m/s at 0.6 m/s2 plus 0.1 s delay   173.33 <= 300 mm
+ok   energy in a bump at 0.4 m/s, loaded                            1.96 <= 4 J
+ok   space under the shelf before lifting                           5.00 >= 4 mm above the cone
+ok   shelf lifts off the floor by                                   8.00 >= 8 mm
+ok   gap from robot side to shelf leg                              35.00 >= 30 mm
+ok   gap to a parked shelf next door while turning                120.59 >= 100 mm
+all sums pass

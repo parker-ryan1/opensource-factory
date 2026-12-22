@@ -1,7 +1,7 @@
 """Checks every print file: closed surface, consistent facing, positive volume, fits the printer. python calc/check_prints.py"""
 import glob,sys,numpy as np
 BED=(256,256,256); bad=0; tot=0
-for d in('stl','hands/stl','quad/stl'):
+for d in('stl','hands/stl','quad/stl','sorter/stl','cart/stl'):
     for f in sorted(glob.glob(d+'/*.stl')):
         b=open(f,'rb').read(); n=int.from_bytes(b[80:84],'little'); assert len(b)==84+50*n,f
         t=np.frombuffer(b[84:],np.dtype([('n','<f4',3),('v','<f4',(3,3)),('a','<u2')]))['v'].astype(float)
