@@ -14,15 +14,15 @@ static bool faultIs(World&w,const char*s){ return w.c.mode==FAULT&&strstr(w.c.wh
 int main(int n,char**v){
   int seeds=n>1?atoi(v[1]):40, first=n>2?atoi(v[2]):1;
   // long mixed shifts in differently built robots and floors
-  int jobs=0,fails=0,crash=0,mis=0; float place=0,gap=9,node=0; double secs=0;
+  int jobs=0,fails=0,wrongWay=0; float twist=0; int spare_=0,crash=0,mis=0; float place=0,gap=9,node=0; double secs=0;
   for(int s=first;s<first+seeds;s++){ P w=make(s); w->batt=12.4f+.8f*w->rng.u(); int cx[4]={2,4,1,3},cy[4]={1,2,3,3}; for(int i=0;i<4;i++) w->add(cx[i],cy[i]); home(*w);
     for(int k=0;k<8;k++){ int i=(int)(w->rng.u()*4)&3,a,b; do{ a=(int)(w->rng.u()*5); b=(int)(w->rng.u()*4); }while(w->c.shelf[a][b]||(a==0&&b==0)); char q[40]; uint32_t t0=w->t;
       sprintf(q,"FETCH %d %d",cx[i],cy[i]); if(no(*w,"STATUS")) fails++; if(w->c.route(cx[i],cy[i])<0&&!(w->c.x==cx[i]&&w->c.y==cy[i])) continue; jobs++; if(!run(*w,q)){ fails++; break; } if(w->held<0){ printf("     nothing on the lift\n"); fails++; break; }
-      if(w->c.route(a,b)<0){ a=cx[i]; b=cy[i]; } sprintf(q,"PUT %d %d",a,b); if(!run(*w,q)){ fails++; break; } if(w->c.x!=a||w->c.y!=b||w->held>=0||!w->c.shelf[a][b]) fails++; cx[i]=a; cy[i]=b; secs+=(w->t-t0)/1000.;
-      float e=hypotf(w->x-a*PITCH,w->y-b*PITCH); if(e>node) node=e; }
+      if(w->c.route(a,b)<0){ a=cx[i]; b=cy[i]; } int f=(int)(w->rng.u()*5)-1; if(f<0) sprintf(q,"PUT %d %d",a,b); else sprintf(q,"PUT %d %d %d",a,b,f); if(!run(*w,q)){ fails++; break; } for(int j=0;j<w->ns;j++){ int X=(int)roundf(w->sh[j].x/PITCH),Y=(int)roundf(w->sh[j].y/PITCH),r=((int)roundf(w->sh[j].th/1.570796f))&3; if(w->c.shelf[X][Y]!=1+r) wrongWay++; } if(f>=0&&w->c.shelf[a][b]!=1+f) wrongWay++; if(w->c.x!=a||w->c.y!=b||w->held>=0||!w->c.shelf[a][b]) fails++; cx[i]=a; cy[i]=b; secs+=(w->t-t0)/1000.;
+      float e=hypotf(w->x-a*PITCH,w->y-b*PITCH); if(e>node) node=e; for(int j=0;j<w->ns;j++) if(hypotf(w->sh[j].x-w->x,w->sh[j].y-w->y)<.1f) twist=fmaxf(twist,fabsf(remainderf(w->sh[j].th,1.570796f))*57.3f); }
     crash+=w->crashes; mis+=w->misdock; place=fmaxf(place,w->worstPlace); gap=fminf(gap,w->minGap); }
   printf("     %d robots, %d shelf moves, %.0f s each, worst placing error %.1f mm, tightest gap to a shelf leg %.1f mm, touches %d, bad pick-ups %d, failed jobs %d\n",seeds,jobs,secs/(jobs?jobs:1),place*1000,gap*1000,crash,mis,fails);
-  CHECK("shelf moves all finish",fails==0&&jobs>seeds*4); CHECK("nothing is ever touched",crash==0); CHECK("shelves land within 10 mm",place<.010f); CHECK("every pick-up is within the cone's reach",mis==0);
+  CHECK("shelf moves all finish",fails==0&&jobs>seeds*4); printf("     most twisted shelf %.1f degrees\n",twist); CHECK("shelves are left within the 3.2 degrees of twist the bin lift is tested for",twist<3.2f); CHECK("nothing is ever touched",crash==0); CHECK("always knows which way each shelf faces",wrongWay==0); CHECK("shelves land within 10 mm",place<.010f); CHECK("every pick-up is within the cone's reach",mis==0);
   { P w=make(1); CHECK("refuses to move before it knows where it is",no(*w,"GO 1 1")); home(*w); CHECK("refuses a cell outside the grid",no(*w,"GO 9 1")&&no(*w,"GO -1 0")); CHECK("refuses to fetch a shelf that is not there",no(*w,"FETCH 1 1")); CHECK("refuses nonsense",no(*w,"DRIVE nan 0")&&no(*w,"DRIVE 9 0")&&no(*w,"HELLO")&&no(*w,"HOME 0 0 7")&&no(*w,"GRID 99 1"));
     w->add(1,0); w->add(0,1); CHECK("refuses when shelves block every way",no(*w,"GO 3 3")); CHECK("refuses to put a shelf on a shelf",run(*w,"FETCH 1 0")&&no(*w,"PUT 0 1")); }
   { P w=make(2); w->add(2,0); w->add(3,0); home(*w); bool a=run(*w,"FETCH 2 0")&&run(*w,"PUT 2 0"); a=a&&run(*w,"GO 2 2"); CHECK("lifts a parked shelf to turn under it, then puts it back",a&&w->crashes==0&&w->c.shelf[2][0]&&!w->c.carrying&&hypotf(w->sh[0].x-1.4f,w->sh[0].y)<.012f); }

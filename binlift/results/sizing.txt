@@ -1,0 +1,12 @@
+ok   lift motor, 0.59 Nm hold, usable 0.35 at 600 rpm: 2.83 x (needs >= 2.00)
+ok   screws hold the load with the power off, friction 0.15: 3.63 deg (needs >= 2.00)
+ok   screw speed at 20 mm/s against whip: 1.56 x (needs >= 1.30)
+ok   screw buckling, both share: 5.18 x (needs >= 3.00)
+ok   beam sag, 2020 profile, 530 mm: 0.24 mm (needs <= 1.00)
+ok   tray twists the beam: overhang moment: 2.01 Nm (needs <= 4.00)
+ok   reach push, 20-tooth gear, 0.4 Nm motor at half: 1.44 x (needs >= 1.30)
+ok   belt push sideways, 0.4 Nm motor at half: 5.28 x (needs >= 2.00)
+     Unbolted it TIPS with a 60 N pull at 800 mm, so the feet must be bolted down.
+ok   pull on each of the two rear floor bolts: 38.32 N (needs <= 500.00)
+ok   travel time, low shelf to bench: 27.10 s (needs <= 30.00)
+all sums pass

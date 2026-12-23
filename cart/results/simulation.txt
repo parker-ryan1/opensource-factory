@@ -1,6 +1,9 @@
-     40 robots, 320 shelf moves, 35 s each, worst placing error 4.4 mm, tightest gap to a shelf leg 11.6 mm, touches 0, bad pick-ups 0, failed jobs 0
+     40 robots, 319 shelf moves, 34 s each, worst placing error 4.5 mm, tightest gap to a shelf leg 17.8 mm, touches 0, bad pick-ups 0, failed jobs 0
 ok   shelf moves all finish
+     most twisted shelf 2.6 degrees
+ok   shelves are left within the 3.2 degrees of twist the bin lift is tested for
 ok   nothing is ever touched
+ok   always knows which way each shelf faces
 ok   shelves land within 10 mm
 ok   every pick-up is within the cone's reach
 ok   refuses to move before it knows where it is
@@ -34,10 +37,13 @@ ok   stuck lift is noticed going up
 ok   dead lift switch is noticed
 ok   lift that lost steps is noticed
 ok   STOP from the phone
-35 passed, 0 failed
-     40 robots, 320 shelf moves, 33 s each, worst placing error 4.0 mm, tightest gap to a shelf leg 15.3 mm, touches 0, bad pick-ups 0, failed jobs 0
+37 passed, 0 failed
+     40 robots, 320 shelf moves, 35 s each, worst placing error 4.1 mm, tightest gap to a shelf leg 16.7 mm, touches 0, bad pick-ups 0, failed jobs 0
 ok   shelf moves all finish
+     most twisted shelf 2.3 degrees
+ok   shelves are left within the 3.2 degrees of twist the bin lift is tested for
 ok   nothing is ever touched
+ok   always knows which way each shelf faces
 ok   shelves land within 10 mm
 ok   every pick-up is within the cone's reach
 ok   refuses to move before it knows where it is
@@ -71,10 +77,13 @@ ok   stuck lift is noticed going up
 ok   dead lift switch is noticed
 ok   lift that lost steps is noticed
 ok   STOP from the phone
-35 passed, 0 failed
-     40 robots, 320 shelf moves, 34 s each, worst placing error 4.4 mm, tightest gap to a shelf leg 15.5 mm, touches 0, bad pick-ups 0, failed jobs 0
+37 passed, 0 failed
+     40 robots, 320 shelf moves, 35 s each, worst placing error 4.4 mm, tightest gap to a shelf leg 14.2 mm, touches 0, bad pick-ups 0, failed jobs 0
 ok   shelf moves all finish
+     most twisted shelf 2.2 degrees
+ok   shelves are left within the 3.2 degrees of twist the bin lift is tested for
 ok   nothing is ever touched
+ok   always knows which way each shelf faces
 ok   shelves land within 10 mm
 ok   every pick-up is within the cone's reach
 ok   refuses to move before it knows where it is
@@ -108,10 +117,13 @@ ok   stuck lift is noticed going up
 ok   dead lift switch is noticed
 ok   lift that lost steps is noticed
 ok   STOP from the phone
-35 passed, 0 failed
-     40 robots, 320 shelf moves, 33 s each, worst placing error 4.3 mm, tightest gap to a shelf leg 15.6 mm, touches 0, bad pick-ups 0, failed jobs 0
+37 passed, 0 failed
+     40 robots, 320 shelf moves, 36 s each, worst placing error 4.4 mm, tightest gap to a shelf leg 14.2 mm, touches 0, bad pick-ups 0, failed jobs 0
 ok   shelf moves all finish
+     most twisted shelf 2.2 degrees
+ok   shelves are left within the 3.2 degrees of twist the bin lift is tested for
 ok   nothing is ever touched
+ok   always knows which way each shelf faces
 ok   shelves land within 10 mm
 ok   every pick-up is within the cone's reach
 ok   refuses to move before it knows where it is
@@ -145,4 +157,4 @@ ok   stuck lift is noticed going up
 ok   dead lift switch is noticed
 ok   lift that lost steps is noticed
 ok   STOP from the phone
-35 passed, 0 failed
+37 passed, 0 failed

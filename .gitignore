@@ -15,3 +15,16 @@ cart/out/
 *.o
 *.wasm
 *.sc.bak
+common/out/
+binlift/out/
+control/out/
+control/factory.db*
+*.dll
+*.lib
+tower/out/
+unloader/out/
+scout/out/
+driver/out/
+inspect/out/
+bagger/out/
+packer/out/

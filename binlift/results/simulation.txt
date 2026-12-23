@@ -1,0 +1,15 @@
+40 shelves, 240 bin moves, 46 s each, worst placing error 3.0 mm, tightest gap: shelf 9.2 mm, other bins 9.0 mm
+collisions: none | failed runs: 0 []
+ok   no shelf parked -> no shelf in place
+ok   empty place is reported, not faulted 
+ok   E-stop while lifting -> MOVE Y0.00 Z752.0: FAULT E-stop pressed
+ok   E-stop while lifting: stays still afterwards 
+ok   carries on after reset and homing, bin still on the tray 
+ok   guard opened while reaching -> MOVE X182.35: FAULT guard opened while moving
+ok   guard opened while reaching: stays still afterwards 
+ok   lift screw jammed -> MOVE Y121.13 Z222.0: FAULT axis is stuck, slipping or its sensor failed
+ok   lift screw jammed: stays still afterwards 
+ok   bin falls or slips off the hook -> the bin did not come onto the tray
+ok   bin falls or slips off the hook: stays still afterwards 
+ok   told to take a second bin -> already holding a bin
+ok   told to put nothing -> no bin to put down

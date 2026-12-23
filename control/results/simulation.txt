@@ -1,0 +1,18 @@
+8 workshops, 16 hours, 69 bins swapped, 0 failed, 2331 parts used, asked for a part that had run out 36 times
+bins not where the database says: 0 [] | collisions: none | stops: []
+furthest a bin sat from its place 4.1 mm, tightest gap tray to shelf 10.1 mm
+ok   robot E-stop while carrying a shelf -> robot: E-stop pressed
+ok   refuses to start again until a person sorts it out -> robot: E-stop pressed
+ok   bin lift E-stop with a bin on the tray -> MOVE Y-123.91 Z352.0: ERR stopped by a fault: fix it, then RESET
+ok   database still knows the bin is on the tray 
+ok   refuses to start with a bin on the tray -> there is a bin on the lift tray: put it back, then correct the list
+ok   carries on after a person puts things right 
+ok   robot stops answering -> robot does not answer
+ok   Stop button while the robot carries a shelf -> stopped by you
+ok   Stop button while the lift holds a bin -> stopped by you
+ok   Pause finishes the job first -> paused by you
+ok   person in the way: waits, then finishes 
+ok   someone took a bin without telling it -> S2/B/0/1 should hold bin 17 but is empty
+ok   database and robot disagree about a shelf -> robot and database disagree about the shelves: [(2, 2), (2, 3)]
+ok   stock can never go below zero 
+ok   power cut in the middle of a job: waits for a person -> it was restarted in the middle of a job. Check where the shelf and bins really are, correct the list, then Start

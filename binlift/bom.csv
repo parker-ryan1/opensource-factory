@@ -1,0 +1,29 @@
+Item,Qty,Notes
+Printed parts L01 to L13,1 set,"PETG, 4 walls, 35% infill; see stl folder (17 files)"
+2040 aluminium profile 980 mm,2,uprights
+2040 aluminium profile 580 mm,2,top and bottom crossbars
+2020 aluminium profile 530 mm,1,moving beam
+2020 aluminium profile 430 mm,2,feet; bolt to the floor
+2020 aluminium profile 564 mm,1,motor bar behind the uprights
+"MGN12 rail 780 mm with MGN12C block",2,lift
+"MGN12 rail 490 mm with 2 MGN12C blocks",1,sideways
+"MGN12 rail 320 mm with MGN12H block",1,reach; the rail moves and the block stays still
+"T8x2 lead screw 900 mm (single start, 2 mm lead) with brass nut",2,"must be 2 mm lead: an 8 mm lead screw would let the load fall with the power off"
+608 bearing,4,screw ends
+"NEMA17 stepper 48 mm, 0.59 Nm",1,lift
+"NEMA17 stepper 34 mm, 0.4 Nm",2,reach and sideways
+"GT2 pulley 20 tooth, 8 mm bore",2,screws
+"GT2 pulley 20 tooth, 5 mm bore",2,lift and sideways motors
+"GT2 idler 20 tooth, 5 mm bore",1,sideways
+"GT2 belt 6 mm, closed loop, about 1200 mm",1,joins both screws and the motor; measure before ordering
+"GT2 belt 6 mm, open, 1.2 m",1,sideways
+Steel pin 4 x 52 mm,1,hook hinge pin
+TMC2209 driver,3,
+ESP32 DevKit V1,1,
+"AS5600 magnetic angle sensor and magnet",1,on the left lead screw; notices missed steps
+"Limit switch, normally closed",3,home positions
+"Touch switch, normally closed",1,behind the touch face
+"Photo sensor, open collector",2,bin on tray and shelf in place
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+"E-stop button, 24 V relay, guard door switch",1 set,E-stop cuts motor power without the program
+Clear guard panels and door,1 set,all open sides

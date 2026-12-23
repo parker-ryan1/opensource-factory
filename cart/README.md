@@ -91,7 +91,7 @@ Disconnect the battery first.
 
 After any stop or fault, press **Reset**, then tell it where it is again.
 
-The same commands work over USB: `HOME x y h`, `GRID w h`, `SHELF x y 0/1`, `GO x y`, `FETCH x y`, `PUT x y`, `LIFT UP/DOWN`, `DRIVE m/s rad/s`, `STOP`, `RESET`, `STATUS`, `MAP`.
+The same commands work over USB: `HOME x y h`, `GRID w h`, `SHELF x y 0/1 [facing]`, `GO x y`, `FETCH x y`, `PUT x y [facing]`, `LIFT UP/DOWN`, `DRIVE m/s rad/s`, `STOP`, `RESET`, `STATUS`, `MAP`.
 
 ## Test it yourself
 

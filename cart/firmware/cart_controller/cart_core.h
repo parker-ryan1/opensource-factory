@@ -1,6 +1,7 @@
 /* The robot's brain: plain C++ with no Arduino calls, so the same code runs on the ESP32, in the PC tests and in the browser version.
  * Floor: a grid of dark tape lines, PITCH apart. Cells are (x,y); heading 0=+x 1=+y 2=-x 3=-y. Call step() every 5 ms.
- * Commands:  HOME x y h | GRID w h | SHELF x y 0/1 | GO x y | FETCH x y | PUT x y | LIFT UP/DOWN | DRIVE m/s rad/s | STOP | RESET | STATUS | MAP
+ * Commands:  HOME x y h | GRID w h | SHELF x y 0/1 [facing] | GO x y | FETCH x y | PUT x y [facing] | LIFT UP/DOWN | DRIVE m/s rad/s | STOP | RESET | STATUS | MAP
+ * A shelf turns with the robot, so each one's facing is remembered: 0..3 like a heading, 0 = as it was first set down. MAP shows 0 for an empty cell, else 1 + facing.
  */
 #pragma once
 #include <cmath>
@@ -15,13 +16,13 @@ const float NEAR_STOP=.20f, NEAR_DOCK=.18f, BATT_LOW=12.0f, BATT_OFF=11.2f; cons
 struct In { int32_t encL=0,encR=0; float line[8]={0}; float tof[3]={4,4,4}; uint32_t tofAt=0; bool bumpF=false,bumpR=false,power=true,liftHome=true; float batt=13.2f; uint32_t ms=0; };   // line: 0 light .. 1 dark, [0] is the left end. power: E-stop released
 struct Out { float pwmL=0,pwmR=0; float liftV=0; };                                       // pwm -1..1; liftV in mm/s, up positive
 enum Mode { IDLE, MANUAL, RUN, FAULT };
-enum Leg { NONE, TURN, ROLL, LIFT };
+enum Leg { NONE, TURN, ROLL, LIFT, SQUARE };
 enum Job { J_NONE, J_GO, J_FETCH, J_PUT };
 struct Core {
   Mode mode=IDLE; Leg leg=NONE; Job job=J_NONE; const char *why=""; In in; Out out; char reply[160]=""; char note[96]=""; bool fresh=true;
-  bool known=false, carrying=false, liftKnown=false, liftUp=false, waiting=false; int x=0,y=0,h=0, tx=0,ty=0, W=5,H=4; uint8_t shelf[NMAX][NMAX]={};
+  bool known=false, carrying=false, liftKnown=false, liftUp=false, waiting=false; int x=0,y=0,h=0, tx=0,ty=0, W=5,H=4; uint8_t shelf[NMAX][NMAX]={}; int carryR=0, wantR=-1;            // shelf: 0 none, else 1 + facing. carryR: facing of the carried shelf seen from the robot
   float v=0,w=0,vG=0,wG=0, odo=0,th=0, mL=0,mR=0,iL=0,iR=0, linePos=0, lostAt=0, liftZ=0, liftGoal=0, liftS=0; int32_t pL=0,pR=0; uint32_t lastMan=0,stuckL=0,stuckR=0,wrongAt=0,clearAt=0,liftAt=0,lowAt=0,lowLog=0,settle=0,halfRun=0;
-  float legOdo=0, legTh=0, crossAt=-1; bool sawLine=false, onCross=false, passed=false, homing=false, repark=false, trusted=false; int turnDir=0; float lastFix=0;
+  float legOdo=0, legTh=0, crossAt=-1; bool sawLine=false, onCross=false, passed=false, homing=false, repark=false, trusted=false; int turnDir=0; float lastFix=0; bool squared=false; float sqAvg=0; uint32_t sqAt=0,sqOk=0;
   bool done=false;
   // ---- small helpers
   static float lim(float a,float m){ return a>m?m:a<-m?-m:a; }
@@ -54,7 +55,7 @@ struct Core {
   const char* cmd_(const char *s){
     int a,b,c; float f,g; char up[8]; static char st[160];
     if(!strcmp(s,"STATUS")){ static const char*M[]={"IDLE","MANUAL","RUN","FAULT"}; snprintf(st,sizeof st,"OK %s %d %d %d V %.2f BATT %.1f LIFT %s%s%s%s NOTE %s",M[mode],known?x:-1,known?y:-1,h,v,in.batt,!liftKnown?"?":liftUp?"UP":"DOWN",carrying?" SHELF":"",waiting?" WAITING":"",in.power?"":" ESTOP",note); return st; }
-    if(!strcmp(s,"MAP")){ int n=snprintf(st,sizeof st,"OK %d %d ",W,H); for(int j=0;j<H;j++)for(int i=0;i<W;i++) st[n++]=shelf[i][j]?'1':'0'; st[n]=0; return st; }
+    if(!strcmp(s,"MAP")){ int n=snprintf(st,sizeof st,"OK %d %d ",W,H); for(int j=0;j<H;j++)for(int i=0;i<W;i++) st[n++]='0'+shelf[i][j]; st[n]=0; return st; }
     if(!strcmp(s,"STOP")){ if(mode==MANUAL){ vG=wG=0; } else if(mode==RUN){ if(leg==LIFT){ liftGoal=liftZ; liftKnown=false; homing=false; } else known=false; leg=NONE; job=J_NONE; waiting=false; mode=MANUAL; vG=wG=0; lastMan=in.ms; say("stopped by you"); } return "OK"; }
     if(!strcmp(s,"RESET")){ if(mode!=FAULT) return "OK"; if(!in.power) return "ERR release the E-stop first"; if(in.batt<BATT_OFF) return "ERR battery empty"; mode=IDLE; why=""; say("ready: set position with HOME"); pL=in.encL; pR=in.encR; mL=mR=0; stuckL=stuckR=wrongAt=0; lowAt=0; return "OK"; }
     if(mode==FAULT) return "ERR stopped by a fault: fix it, then RESET";
@@ -62,19 +63,19 @@ struct Core {
     if(mode==RUN) return "ERR busy: STOP first";
     if(sscanf(s,"HOME %d %d %d",&a,&b,&c)==3){ if(!inGrid(a,b)||c<0||c>3) return "ERR outside the grid"; if(fabsf(v)>.01f||fabsf(w)>.02f) return "ERR still moving"; x=a;y=b;h=c; known=true; mode=IDLE; say("position set"); return "OK"; }
     if(sscanf(s,"GRID %d %d",&a,&b)==2){ if(a<1||b<1||a>NMAX||b>NMAX) return "ERR grid size 1 to 8"; W=a;H=b; known=false; return "OK"; }
-    if(sscanf(s,"SHELF %d %d %d",&a,&b,&c)==3){ if(!inGrid(a,b)) return "ERR outside the grid"; shelf[a][b]=c!=0; return "OK"; }
+    { int r=0; if(sscanf(s,"SHELF %d %d %d %d",&a,&b,&c,&r)>=3){ if(!inGrid(a,b)) return "ERR outside the grid"; if(r<0||r>3) return "ERR facing 0 to 3"; shelf[a][b]=c?1+r:0; return "OK"; } }
     if(sscanf(s,"GO %d %d",&a,&b)==2) return start(J_GO,a,b);
     if(sscanf(s,"FETCH %d %d",&a,&b)==2) return start(J_FETCH,a,b);
-    if(sscanf(s,"PUT %d %d",&a,&b)==2) return start(J_PUT,a,b);
+    { int r=-1, k=sscanf(s,"PUT %d %d %d",&a,&b,&r); if(k>=2){ if(k==3&&(r<0||r>3)) return "ERR facing 0 to 3"; const char*e=start(J_PUT,a,b); if(e[0]=='O') wantR=k==3?r:-1; return e; } }
     if(sscanf(s,"LIFT %7s",up)==1){ bool u=!strcmp(up,"UP"); if(!u&&strcmp(up,"DOWN")) return "ERR LIFT UP or DOWN"; if(fabsf(v)>.01f||fabsf(w)>.02f) return "ERR still moving"; if(u&&!liftKnown) return "ERR LIFT DOWN first";
       if(!u&&carrying&&known&&shelf[x][y]) return "ERR a shelf is parked there"; job=J_NONE; mode=RUN; beginLift(u); return "OK"; }
     return "ERR unknown command"; }
   void beginLift(bool u){ leg=LIFT; liftS=1.5f; liftAt=in.ms; homing=!u; liftGoal=u?LIFT_MM:-2.f; liftUp=u; trusted=liftKnown; if(!u) liftKnown=false; say(u?"lifting":"lowering"); }
   // ---- moves between cells
-  void beginTurn(int n){ int t=(n-h)&3; leg=TURN; turnDir=t==3?-1:1; legTh=th; h=n; sawLine=false; lostAt=t==2?3.14159f:1.5708f; say("turning"); }
-  void beginRoll(){ leg=ROLL; legOdo=odo; crossAt=-1; onCross=darkN()>=7; passed=false; lostAt=odo; clearAt=0; say(carrying?"carrying":"driving"); }
+  void beginTurn(int n){ squared=false; int t=(n-h)&3; leg=TURN; turnDir=t==3?-1:1; legTh=th; h=n; sawLine=false; lostAt=t==2?3.14159f:1.5708f; say("turning"); }
+  void beginRoll(){ squared=false; leg=ROLL; legOdo=odo; crossAt=-1; onCross=darkN()>=7; passed=false; lostAt=odo; clearAt=0; say(carrying?"carrying":"driving"); }
   void next(){
-    if(x==tx&&y==ty){ if(job==J_FETCH&&!liftUp){ beginLift(true); return; } if(job==J_PUT&&liftUp){ beginLift(false); return; } job=J_NONE; mode=IDLE; done=true; say("arrived"); return; }
+    if(x==tx&&y==ty){ if(job==J_FETCH&&!liftUp){ beginLift(true); return; } if(job==J_PUT&&liftUp){ int g=(wantR-carryR)&3; if(wantR>=0&&g!=h){ beginTurn(g); return; } if(!squared){ leg=SQUARE; sqAt=sqOk=in.ms; sqAvg=.004f; say("squaring up"); return; } beginLift(false); return; } job=J_NONE; mode=IDLE; done=true; say("arrived"); return; }
     int n=route(tx,ty); if(n<0){ job=J_NONE; mode=IDLE; say("no clear way"); return; } 
     if(n!=h){ if(shelf[x][y]&&!carrying){ repark=true; beginLift(true); return; } beginTurn(n); return; }     // the legs leave no room to turn under a parked shelf: lift it, turn with it, put it back
     if(repark){ repark=false; beginLift(false); return; } beginRoll(); }
@@ -85,11 +86,14 @@ struct Core {
   void run(){
     if(leg==NONE){ vG=wG=0; if(fabsf(v)<.005f&&fabsf(w)<.01f&&fabsf(mL)<.01f&&fabsf(mR)<.01f){ if(in.ms-settle>250) next(); } else settle=in.ms; return; }
     if(leg==LIFT){ vG=wG=0; float z0=liftZ; liftS=toward(liftS,LIFT_V,20*DT); liftZ=toward(liftZ,liftGoal,liftS*DT); out.liftV=(liftZ-z0)/DT;
-      if(!homing&&liftZ>=LIFT_MM-.01f&&in.ms-liftAt>200){ if(in.liftHome){ liftKnown=false; fault("lift did not move"); return; } leg=NONE; settle=in.ms; if(job==J_FETCH||repark){ carrying=true; if(known) shelf[x][y]=0; } if(job==J_NONE){ mode=IDLE; say("lift is up"); } }
-      if(homing&&in.liftHome){ bool slipped=trusted&&liftZ>1.5f; homing=false; out.liftV=0; liftZ=0; liftGoal=0; liftKnown=true; if(carrying){ if(known) shelf[x][y]=1; carrying=false; } leg=NONE; settle=in.ms; if(job==J_NONE){ mode=IDLE; say("lift is down"); } if(slipped) fault("lift lost steps: check load and grease"); }
+      if(!homing&&liftZ>=LIFT_MM-.01f&&in.ms-liftAt>200){ if(in.liftHome){ liftKnown=false; fault("lift did not move"); return; } leg=NONE; settle=in.ms; if(job==J_FETCH||repark){ carrying=true; if(known){ carryR=((shelf[x][y]?shelf[x][y]-1:0)-h)&3; shelf[x][y]=0; } } if(job==J_NONE){ mode=IDLE; say("lift is up"); } }
+      if(homing&&in.liftHome){ bool slipped=trusted&&liftZ>1.5f; homing=false; out.liftV=0; liftZ=0; liftGoal=0; liftKnown=true; if(carrying){ if(known) shelf[x][y]=1+((carryR+h)&3); carrying=false; } leg=NONE; settle=in.ms; if(job==J_NONE){ mode=IDLE; say("lift is down"); } if(slipped) fault("lift lost steps: check load and grease"); }
       else if(homing&&liftZ<=liftGoal+.01f){ if(liftGoal>-3){ liftGoal=-LIFT_MM-4; } else fault("lift did not reach the bottom"); }
       return; }
     int n=darkN(); float sum=0,sw=0; for(int i=0;i<8;i++){ float d=in.line[i]>.25f?in.line[i]:0; sum+=d; sw+=d*(3.5f-i)*.008f; } if(n>0&&n<7) linePos=sw/sum;    // metres, left positive
+    if(leg==SQUARE){ vG=0; if(n>0&&n<7) sqAvg+=.1f*(linePos-sqAvg); else sqOk=in.ms;                                   // turn on the spot until the line ahead is dead centre, so shelves are not left twisted
+      if(fabsf(sqAvg)>.0008f) sqOk=in.ms; wG=fabsf(sqAvg)>.0005f?lim(sqAvg/SENS_X*3.f+(sqAvg>0?.06f:-.06f),.3f):0;
+      if(in.ms-sqOk>200){ squared=true; leg=NONE; settle=in.ms; wG=0; } else if(in.ms-sqAt>6000) fault("cannot square up on the line"); return; }
     if(leg==TURN){ vG=0; float a=(th-legTh)*turnDir, left=lostAt-a;
       if(a>lostAt-.30f&&n>0&&n<7&&fabsf(linePos)<.006f){ leg=NONE; settle=in.ms; wG=0; w=lim(w,.3f); return; }
       if(left<-.35f){ fault("no line after turning"); return; } float s=sqrtf(2*WACC*.5f*(left>0?left:0)); s=s>W_TURN?W_TURN:s; if(s<.35f) s=.35f; wG=turnDir*s; return; }
