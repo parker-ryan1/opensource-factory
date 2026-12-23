@@ -1,1 +1,1 @@
-40 parts + 2 surroundings, 2 poses, 938 pairs, 25 close, 0 clashes, 0 meant, 7 s
+47 parts + 2 surroundings, 2 poses, 1380 pairs, 31 close, 0 clashes, 0 meant, 2 s

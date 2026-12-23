@@ -37,7 +37,8 @@ class Do:
     def moved(s,bin,place): s.still(); s.need(bin); s.place(place); s.db.move(int(bin),place)
     def slot(s,slot,item):
         s.still()
-        if int(slot) not in(0,1,2) or not s.db.one('SELECT 1 FROM item WHERE id=?',item): raise ValueError('no such slot or item')
+        item=str(item or '').strip() or None                    # nothing: keep this place free
+        if int(slot) not in(0,1,2) or item and not s.db.one('SELECT 1 FROM item WHERE id=?',item): raise ValueError('no such slot or item')
         s.db.q('INSERT INTO slot VALUES(?,?) ON CONFLICT(id) DO UPDATE SET item=excluded.item',int(slot),item)
     def shelf(s,id,cell):
         s.still(); x,y=map(int,str(cell).split(',')); s.db.q('INSERT INTO shelf VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET home=excluded.home,at=excluded.at',int(id),f'{x},{y}',f'{x},{y}')

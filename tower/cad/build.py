@@ -38,6 +38,7 @@ for i,z in enumerate(LEV):
 for s,m in((1,'L'),(-1,'R')):
     for x,q in((X0,'B'),(X1-20,'F')):
         b=f'T03_{q}{m}'; D.b(b,x,x+60,s*412,s*432,20,25); D.b(b,x,x+20,s*372,s*432,20,25); [D.c(b,(u,s*v,20),'+z',5.4,-1,6,"cut") for u,v in((x+10,382),(x+10,422),(x+50,422))]
+_b=[c['params'] for c in D.C if c['command']=='solid.cylinder' and c['params'].get('body_name')=='YIDLER'][0]; D.c('YIDLER',tuple(_b['base']),'+z',5,-9,20)
 # bins
 BINS=[]
 for i,z in enumerate(LEV):

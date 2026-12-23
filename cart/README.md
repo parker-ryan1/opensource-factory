@@ -54,7 +54,7 @@ Each test robot had slightly different wheels, motors, drag, sensor noise and ba
 3. **Frame:** join the 480 mm rails and 214 mm cross bars with corner brackets. Bolt the pods under the rails at the middle, and the casters on their spacers under the cross bars. **The casters must hang 2 mm off the floor.** Measure yours and change `CASTER_H` if needed.
 4. **Lift:** drop four 608 bearings into the deck from above. Fit the screws, clamp a pulley on each so it rests on the inner ring, and run the belt round all five pulleys. Slide the motor back until the belt is snug.
 5. Screw the four nuts into the lift plate from below, bolt on the guide tube and cones, and stick on the rubber pads. Turn all four screws by hand until the plate is level, then tighten the pulleys.
-6. **Lift switch:** fix it so the plate opens it in the last 0.5 mm of travel down. There is no printed mount for it yet.
+6. **Lift switch:** screw it to its mount (C19) at the right-hand edge of the deck. Slide it up or down in its slots until the plate opens it in the last 0.5 mm of travel down.
 7. Fit the trays, battery strap, electronics plate, end plates, distance sensors and bumpers. Add the shell last.
 8. Lay the tape. Lines must run 150 mm past the outer crossings.
 

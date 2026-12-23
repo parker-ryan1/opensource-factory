@@ -16,6 +16,7 @@ class Machine:
         return e
     def set(s,n,v): s.do(f'SET {n} {int(v)}')
     def inputs(s): r=s.do('STATUS').split(); return [x=='1' for x in r[r.index('IN')+1]]          # probe, aux0..aux3
+    def count(s): r=s.do('STATUS').split(); return int(next(x[1:] for x in r if x[0]=='N'))                     # times the probe input has come on
 class Usb(Machine):
     def __init__(s,port):
         import serial; s.p=serial.Serial(port,115200,timeout=.1); s.ev=[]

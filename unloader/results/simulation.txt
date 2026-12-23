@@ -1,0 +1,14 @@
+96 sheets swapped, 4.2 minutes each, slowest 5.9
+problems: none
+ok   rack of finished sheets is full -> no room for a finished sheet: empty the rack
+ok   no clean sheets -> no clean sheets left: refill the rack
+ok   and it leaves the print alone 
+ok   jaw slips off the tab -> no sheet came out: the jaw slipped or the place was empty
+ok   a clean sheet is missing -> no sheet came out: the jaw slipped or the place was empty
+ok   refuses to move up with the jaw out 
+ok   E-stop while holding a sheet -> MOVE Z240.00: FAULT E-stop pressed
+ok   E-stop while holding a sheet: stays still, jaw signal off 
+ok   guard opened -> MOVE Z240.00: FAULT guard opened while moving
+ok   guard opened: stays still, jaw signal off 
+ok   lift belt or worm slips -> MOVE Z240.00: FAULT axis is stuck, slipping or its sensor failed
+ok   lift belt or worm slips: stays still, jaw signal off 

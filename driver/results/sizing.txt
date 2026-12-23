@@ -1,0 +1,10 @@
+ok   z motor, 0.4 Nm at half, screw 8x2: 2.55 x (needs >= 2.00)
+ok   gantry bend down, 2040 on edge, 480 mm: 0.04 mm (needs <= 0.10)
+ok   gantry twist moves the bit (box 20x40 closed estimate): 0.38 mm (needs <= 0.50)
+ok   x rail block tipping load, two MGN12 blocks at 13 Nm each: 4.90 Nm (needs <= 8.00)
+ok   driver spring rate for 30 N at 6 mm, each of two: 5.00 N/mm (needs <= 6.00)
+ok   table motor, 0.4 Nm at half, 2.5 kg at 1 m/s2: 4.49 x (needs >= 2.00)
+ok   driving torque for M3 into a brass insert, limit set at 0.6 Nm: M3 8.8 steel limit 1.2: 2.00 x (needs >= 1.80)
+ok   part must be held: twist on a 60 mm part: 20.00 N (needs <= 30.00)
+ok   screw held by suction: 60 kPa under a 5.5 mm head less the 2.5 mm hex, 0.6 g screw: 57.64 x (needs >= 5.00)
+all sums pass

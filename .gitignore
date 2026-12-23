@@ -28,3 +28,8 @@ driver/out/
 inspect/out/
 bagger/out/
 packer/out/
+tower/stock.json*
+unloader/rack.json
+inspect/station.json
+inspect/crop.json
+labels_*.png

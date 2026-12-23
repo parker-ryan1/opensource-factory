@@ -1,0 +1,28 @@
+Item,Qty,Notes
+"Printed parts, 16 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 374 mm,4,post
+2020 profile 320 mm,2,foot
+2020 profile 240 mm,2,top
+2020 profile 220 mm,4,"cross, lowbar, sealframe"
+2020 profile 200 mm,4,"funnelbar, mid"
+Steel rod 10 mm 224 mm,1,rollrod
+NEMA17 0.59 Nm,1,disc
+Heater cartridge 40 W 24 V,1,
+Aluminium bar 100 x 14 x 6 mm,1,sealing bar
+"Thermal fuse 192 C, bolted to the bar",1,never leave this out
+"Bought thermostat with sensor and relay, set to 130 C",1,controls the heater by itself; the ESP32 only reads it
+"Ceramic spacer 10 mm, female threads both ends",2,behind the hot bar; the two screws must not touch inside
+PTFE tape,1,both faces of the seal
+Silicone strip 3 mm,1,on the anvil
+"Servo 2 Nm, 180 degree",1,closes the seal
+Steel rod 8 mm with bushings,2,seal guides
+"Light gate, fast, open collector",1,counts parts
+Slotted light sensor,1,sees the disc notches
+Microswitch,1,bag is hung
+Polythene bags,1,to suit the funnel
+"Clear guard panels and door with switch, normally closed",1,cover every open side
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set; about 4 brackets per frame joint pair
+TMC2209 driver,1,set the current limit to suit the motor
+ESP32 DevKit V1,1,runs common/firmware/machine with this machine's machine.h
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+E-stop button and 24 V relay,1,"cuts motor, servo and heater power without the program"

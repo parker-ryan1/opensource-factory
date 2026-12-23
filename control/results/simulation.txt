@@ -1,6 +1,8 @@
-8 workshops, 16 hours, 69 bins swapped, 0 failed, 2331 parts used, asked for a part that had run out 36 times
+8 workshops, 16 hours, 64 bins swapped, 0 failed, 1962 parts used
+  one bench place kept free: 8 hours, ran out 0 times, bin was away for a swap 0 times
+  all three bench places in use: 8 hours, ran out 0 times, bin was away for a swap 20 times
 bins not where the database says: 0 [] | collisions: none | stops: []
-furthest a bin sat from its place 4.1 mm, tightest gap tray to shelf 10.1 mm
+furthest a bin sat from its place 3.2 mm, tightest gap tray to shelf 17.3 mm
 ok   robot E-stop while carrying a shelf -> robot: E-stop pressed
 ok   refuses to start again until a person sorts it out -> robot: E-stop pressed
 ok   bin lift E-stop with a bin on the tray -> MOVE Y-123.91 Z352.0: ERR stopped by a fault: fix it, then RESET

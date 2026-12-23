@@ -44,17 +44,20 @@ class Controller:
         if m!=d: raise Trouble(f'robot and database disagree about the shelves: {sorted(m^d)}')
         if s.l.holding or s.db.at('TRAY'): raise Trouble('there is a bin on the lift tray: put it back, then correct the list')
     def shelf_to(s,sh,cell,face=None): s.drive(f'PUT {cell[0]} {cell[1]}'+('' if face is None else f' {face}')); s.db.q('UPDATE shelf SET at=? WHERE id=?',f'{cell[0]},{cell[1]}',sh)
-    def swap(s,slot,item):
-        old=s.db.at(f'BENCH/{slot}'); src=s.db.source(item,old['qty'] if old else 0,old is not None)
+    def swap(s,slot,item,more=0):
+        old=s.db.at(f'BENCH/{slot}'); q=old['qty'] if old else 0; spare=s.db.spare() if old else None; swap=old is not None and spare is None; src=s.db.source(item,max(more,q),swap) or s.db.source(item,q,swap)
         if not src: raise Trouble('no fuller bin in stock with a free place beside it')
         s.agree(); k,side,lv,co=src['place'].split('/'); sh=int(k[1:]); cell=tuple(map(int,s.db.one('SELECT at FROM shelf WHERE id=?',sh)['at'].split(',')))
         s.say(f'fetching shelf {sh}'); s.drive(f'FETCH {cell[0]} {cell[1]}'); s.say(f'taking shelf {sh} to the bin lift'); s.l.rest(); s.shelf_to(sh,s.dock,FACE[side]); s.check(); s.l.survey()
         def spot(pl): _,a,l,c=pl.split('/'); return int(l),int(c)
-        if old:                                                                                             # the old bin goes to a free place on the same side; if there is none, the full one is parked in the free bench slot first
+        if spare is not None:                                                                               # a bench place is free: the full bin comes first, so the bench is never without
+            s.say(f'putting a full {item} bin in the free bench place'); b=s.take(src['place'],*spot(src['place'])); s.put(b,f'BENCH/{spare}','bench',spare); s.db.q('UPDATE slot SET item=? WHERE id=?',item,spare); s.db.q('UPDATE slot SET item=NULL WHERE id=?',slot)
+            s.say(f'putting the old {item} bin away'); b=s.take(f'BENCH/{slot}','bench',slot); s.put(b,src['place'],*spot(src['place'])); s.l.rest()
+        elif old:                                                                                             # the old bin goes to a free place on the same side; if there is none, the full one is parked in the free bench slot first
             free=[p for p in s.db.spots(sh) if p.split('/')[1]==side and not s.db.at(p)]
             if not free: raise Trouble(f'no free place on side {side} of shelf {sh} for the old bin')
             s.say(f'taking the old {item} bin off the bench'); b=s.take(f'BENCH/{slot}','bench',slot); s.put(b,free[0],*spot(free[0]))
-        s.say(f'putting a full {item} bin on the bench'); b=s.take(src['place'],*spot(src['place'])); s.put(b,f'BENCH/{slot}','bench',slot); s.l.rest()
+        if spare is None: s.say(f'putting a full {item} bin on the bench'); b=s.take(src['place'],*spot(src['place'])); s.put(b,f'BENCH/{slot}','bench',slot); s.l.rest()
         home=tuple(map(int,s.db.one('SELECT home FROM shelf WHERE id=?',sh)['home'].split(','))); s.say(f'taking shelf {sh} home'); s.drive(f'FETCH {s.dock[0]} {s.dock[1]}'); s.shelf_to(sh,home); s.drive(f'GO {s.wait[0]} {s.wait[1]}')
     def stop_machines(s):
         for f in(lambda:s.r.ask('STOP'),lambda:s.l.m.ask('STOP')):
@@ -65,9 +68,9 @@ class Controller:
         if s.state!='RUNNING': return False
         n=s.db.next_slot()
         if not n: s.doing='waiting: nothing is running low'; return False
-        s.db.q("INSERT INTO job(slot,item,state,made) VALUES(?,?,'running',strftime('%s','now'))",n['id'],n['item']); j=s.db.one('SELECT MAX(id) id FROM job')['id']
+        s.db.q("INSERT INTO job(slot,item,state,made) VALUES(?,?,'running',?)",n['id'],n['item'],s.db.now()); j=s.db.one('SELECT MAX(id) id FROM job')['id']
         s.busy=True
-        try: s.swap(n['id'],n['item']); s.db.q("UPDATE job SET state='done',ended=strftime('%s','now') WHERE id=?",j)
+        try: s.swap(n['id'],n['item'],n['more']); s.db.q("UPDATE job SET state='done',ended=? WHERE id=?",s.db.now(),j)
         except Exception as e:                                                                              # anything unexpected stops everything and waits for a person
             s.stop_machines(); s.state='STOPPED'; s.why='stopped by you' if s.ask_stop else str(e) if isinstance(e,(Trouble,Halt)) else f'unexpected {type(e).__name__}: {e}'; s.db.say('STOPPED: '+s.why); s.db.q("UPDATE job SET state='failed',note=? WHERE id=?",s.why,j)
         s.busy=False

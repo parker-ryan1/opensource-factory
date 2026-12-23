@@ -1,0 +1,35 @@
+Item,Qty,Notes
+"Printed parts, 20 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 1120 mm,4,"base, bed"
+2020 profile 1090 mm,1,slidebar
+2020 profile 440 mm,2,toprail
+2020 profile 420 mm,4,tower
+2020 profile 280 mm,4,"diebar, head"
+2020 profile 260 mm,11,"headtie, labelbar, ploughbar, tie, unitbar"
+2020 profile 200 mm,4,"endpost, toppost"
+2020 profile 120 mm,4,"slidetie, slidetie2"
+2020 profile 116 mm,10,half
+2020 profile 60 mm,10,leg
+MGN12 rail 1040 mm,1,xrail
+Steel rod 5 mm 66 mm,1,driverod
+Steel rod 6 mm 80 mm,1,rollpin
+Steel rod 8 mm 100 mm,1,rollrod
+Creased cardboard blanks for a 160 x 120 x 60 mm box,50,
+"Labels 60 mm, on a roll with gaps",1,used instead of tape
+"T8 lead screw, 8 mm lead, 230 mm, with nut",1,plunger
+Steel rod 8 mm x 270 mm with bushings,2,plunger guides
+NEMA17 0.59 Nm,2,plunger and slide
+NEMA17 0.4 Nm,1,label feed
+MGN12 block,1,slide
+GT2 20 tooth pulley and idler with M5 bolt,1,set
+"GT2 belt 6 mm, open, 2.3 m",1,slide
+"Limit switch, normally closed",2,plunger and slide
+Gap sensor for labels,1,at the peel edge
+"Photo sensor, open collector",2,"blank in place, box at the filling place"
+FILLED button,1,
+"Clear guard panels and door with switch, normally closed",1,cover every open side
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set; about 4 brackets per frame joint pair
+TMC2209 driver,3,set the current limit to suit the motor
+ESP32 DevKit V1,1,runs common/firmware/machine with this machine's machine.h
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+E-stop button and 24 V relay,1,"cuts motor, servo and heater power without the program"

@@ -1,0 +1,9 @@
+ok   disc motor, 0.59 Nm at 0.35, against 0.5 kg of parts and a brush: 2.45 x (needs >= 1.50)
+ok   parts a minute at 0.45 s a slot: 133.33  (needs >= 60.00)
+ok   crank stroke: 40.00 mm (needs >= 39.90)
+ok   sealing force 20 degrees before the end of the crank: 237.71 N (needs >= 60.00)
+ok   G09 behind the hot bar stays below: ABS or ASA softens near 95 C: 57.95 C (needs <= 75.00)
+ok   40 W heater: warm-up of a 100x14x6 aluminium bar: 53.58 s (needs <= 60.00)
+ok   thermal fuse rating above the working heat: 62.00 C (needs >= 30.00)
+ok   push at the top to tip it, on its feet: 26.69 N (needs >= 25.00)
+all sums pass

@@ -1,0 +1,12 @@
+     robot and mast 22.1 kg, middle of the weight 235 mm up; mast alone 12.7 kg, 332 mm up
+ok   mast load against the robot limit: 12.65 kg (needs <= 15.00)
+ok   emergency stop at 3 m/s2, tipping forward over the caster: 2.64 x (needs >= 2.00)
+ok   floor slope of 3 degrees, sideways: 11.35 x (needs >= 5.00)
+ok   hit a 5 mm bump at 0.3 m/s: energy to tip against energy it has: 14.64 x (needs >= 5.00)
+ok   push needed at the top (1.45 m), driving, sideways: 23.83 N (needs >= 20.00)
+ok   push needed at the top, parked on its own feet: 19.68 N (needs >= 15.00)
+ok   top of the mast bends when it stops at 0.6 m/s2: 0.27 mm (needs <= 3.00)
+ok   mast shakes at least this fast: 8.01 Hz (needs >= 3.00)
+ok   run time, 12 V 12 Ah LiFePO4 at 80 percent, 35 W: 3.51 h (needs >= 3.00)
+ok   blur: 0.15 m/s at 2 ms light flash: 0.30 mm (needs <= 0.50)
+all sums pass

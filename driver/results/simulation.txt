@@ -1,0 +1,17 @@
+192 screws driven, 30 s each
+problems: none
+ok   crossed thread is reported -> stopped 8.0 mm high: crossed thread or blocked hole
+ok   nearly thread is reported -> stopped 1.2 mm high: crossed thread or blocked hole
+ok   stripped thread is reported -> never got tight: stripped, no insert, or stuck
+ok   suction leaks -> three screws in a row were not picked up: check the rack, hose and nozzle
+ok   screw drops off -> three screws in a row were not picked up: check the rack, hose and nozzle
+ok   one gap in the rack is skipped 
+ok   rack is empty -> the screw rack is empty: refill it
+ok   out of reach -> screw at 0,40 is out of reach
+ok   part too low -> seat 10 mm above the table is too low: raise the part
+ok   part too tall -> seat 70 mm above the table is too high for a 10 mm screw
+ok   will not slide with the head down 
+ok   E-stop while driving -> MOVE Z-10.50 F1.3: FAULT E-stop pressed
+ok   E-stop while driving: stays still, driver and pump off 
+ok   guard opened while driving -> MOVE Z-10.50 F1.3: FAULT guard opened while moving
+ok   guard opened while driving: stays still, driver and pump off 

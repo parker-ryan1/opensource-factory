@@ -11,7 +11,7 @@ using std::min; using std::max;
 #define IRAM_ATTR
 #define PROGMEM
 #define constrain(x,a,b) ((x)<(a)?(a):((x)>(b)?(b):(x)))
-enum{LOW,HIGH,INPUT,OUTPUT,INPUT_PULLUP,CHANGE}; uint32_t millis(); void delay(uint32_t); void pinMode(int,int); void digitalWrite(int,int); int digitalRead(int); int analogReadMilliVolts(int); uint32_t esp_random(); void attachInterrupt(int,void(*)(),int);
+enum{LOW,HIGH,INPUT,OUTPUT,INPUT_PULLUP,CHANGE,RISING}; int digitalPinToInterrupt(int); void delayMicroseconds(uint32_t); void portDISABLE_INTERRUPTS(); void portENABLE_INTERRUPTS(); uint32_t millis(); void delay(uint32_t); void pinMode(int,int); void digitalWrite(int,int); int digitalRead(int); int analogReadMilliVolts(int); uint32_t esp_random(); void attachInterrupt(int,void(*)(),int);
 bool ledcAttach(uint8_t,uint32_t,uint8_t); bool ledcWrite(uint8_t,uint32_t); uint32_t ledcWriteTone(uint8_t,uint32_t);
 struct String{ std::string s; String(const char*c=""):s(c){} const char*c_str()const{return s.c_str();} size_t length()const{return s.size();} String&operator+=(char c){s+=c;return*this;} bool operator!=(const String&o)const{return s!=o.s;} bool operator!=(const char*o)const{return s!=o;} };
 struct Ser{ void begin(int); int available(); int read(); void println(const char*); void println(const String&); void printf(const char*,...); }; extern Ser Serial;

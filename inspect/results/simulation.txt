@@ -1,0 +1,15 @@
+good parts: 359 of 360 accepted
+missing hole: 48 of 48 rejected
+small hole: 48 of 48 rejected
+broken edge: 48 of 48 rejected
+too small: 48 of 48 rejected
+too short: 48 of 48 rejected
+light inside: 48 of 48 rejected
+ok   asked for a kind it has not learned -> it has not learned cog yet
+ok   learning from too few parts -> show it at least 10 good parts
+ok   empty platform -> nothing on the platform
+ok   a different part -> rejected: weight g 9.094, should be 10.99 within 1
+ok   light has failed -> rejected: no part seen: is it on the platform and is the light on?
+ok   part sticks to the platform -> something is still on the platform
+ok   E-stop -> SET 1 1: ERR stopped by a fault: fix it, then RESET
+ok   E-stop turns the sweeper signal off 

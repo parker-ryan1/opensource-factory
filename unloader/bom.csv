@@ -1,0 +1,39 @@
+Item,Qty,Notes
+"Printed parts, 17 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 1560 mm,4,stand
+2020 profile 460 mm,2,foot
+2020 profile 410 mm,1,backbar
+2020 profile 390 mm,4,"crossb, crossf"
+2020 profile 375 mm,1,bridge
+2020 profile 360 mm,2,frame
+2020 profile 350 mm,10,"rack, side"
+2020 profile 328 mm,2,frame
+2040 profile 1680 mm,2,post
+2040 profile 410 mm,2,"botbar, topbar"
+MGN12 rail 1540 mm,2,zrail
+MGN12 rail 350 mm,2,xrail
+Steel rod 3 mm 84 mm,1,jawpin
+Steel rod 8 mm 448 mm,1,shaft
+"30:1 worm gearbox, NEMA17 input, 8 mm output",1,holds the tray up by friction
+NEMA17 0.4 Nm,1,lift
+NEMA17 0.59 Nm,1,jaw
+MGN12 block,4,"2 lift, 2 jaw"
+"GT2 belt 10 mm steel-cored, open, 7 m",1,two lift belts
+"GT2 20 tooth pulley, 8 mm bore, 10 mm belt",2,
+"GT2 idler, 10 mm belt, with bolt",2,lift
+"GT2 pulley and idler, 6 mm belt, with bolt",1,"set, jaw"
+"GT2 belt 6 mm, open, 1 m",1,jaw
+"Servo 2 Nm, metal gears, with 15 mm horn",1,jaw
+Steel pin 3 mm,1,jaw hinge; length in the profile list below
+AS5600 angle sensor and magnet,1,worm motor side
+"Limit switch, normally closed",2,
+"Photo sensor, open collector",1,sheet on the tray
+"Optocoupler board, 2 channels",1,finished signals from the printers
+Spare flexible print sheets with a front tab,4,
+Floor bolts M8,4,needed: see below
+"Clear guard panels and door with switch, normally closed",1,cover every open side
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set; about 4 brackets per frame joint pair
+TMC2209 driver,2,set the current limit to suit the motor
+ESP32 DevKit V1,1,runs common/firmware/machine with this machine's machine.h
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+E-stop button and 24 V relay,1,"cuts motor, servo and heater power without the program"

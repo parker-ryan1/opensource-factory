@@ -1,0 +1,32 @@
+Item,Qty,Notes
+"Printed parts, 16 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 500 mm,2,bed
+2020 profile 480 mm,2,cross
+2040 profile 540 mm,2,base
+2040 profile 480 mm,1,beam
+2040 profile 426 mm,2,post
+MGN12 rail 450 mm,2,yrail
+MGN12 rail 430 mm,1,xrail
+MGN12 rail 136 mm,1,zrail
+"Table plate 6 mm aluminium, drilled",1,STEP file in step/
+MGN12 block,7,"4 table, 2 sideways, 1 head"
+T8x2 lead screw 139 mm with nut,1,head
+NEMA17 0.4 Nm,3,
+"Geared DC motor about 1 Nm, 300 rpm, with 1/4 inch bit holder",1,driver
+Motor driver board with adjustable current limit and limit output,1,"this sets the screw torque: start at 0.3 Nm, 0.6 Nm at most"
+"Hex bit 2.5 mm, long",1,for M3 socket-head screws
+Compression spring 5 N/mm on 2 steel pins,2,
+"Vacuum pump 24 V, 60 kPa",1,
+Vent valve 24 V,1,lets go of the screw
+Vacuum switch and 4 mm hose,1,set
+"GT2 pulley, idler with M5 bolt, 1.2 m belt",2,sets
+"Limit switch, normally closed",3,
+Spring switch,1,trips when the driver is pushed up 5 mm
+Resistor 10k,2,pins 34 and 35 to 3.3 V
+"MOSFET board, 4 channels",1,"driver, pump, valve, light"
+"Clear guard panels and door with switch, normally closed",1,cover every open side
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set; about 4 brackets per frame joint pair
+TMC2209 driver,3,set the current limit to suit the motor
+ESP32 DevKit V1,1,runs common/firmware/machine with this machine's machine.h
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+E-stop button and 24 V relay,1,"cuts motor, servo and heater power without the program"

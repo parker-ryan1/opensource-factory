@@ -35,5 +35,7 @@ Testing found and fixed four faults: the robot didn't track which way shelves fa
 - After any fault it stops and waits. Put things right, correct the list, then press Start. It never guesses.
 - The page answers only on this computer and has no password. Don't expose it to a network.
 - Keep one free place on each side of every shelf, for the old bin.
-- A swap takes several minutes, so set each refill level to last at least ten minutes. In the tests, parts used quickly did run out.
+- **Keep one of the three bench places free if you can** (on the page, give that place no item). The full bin then arrives before the old one leaves, so the bench is never without. It also learns how fast each part is used and refills early. In 8 simulated hours nothing ran out.
+- With all three places in use, the old bin has to leave first, so that part is away for a minute or two in each swap. In 8 simulated hours someone reached for a missing bin 20 times.
+- A swap takes about four minutes. The refill level you set is the lowest it will ever use.
 - It handles one robot, one lift and three bench places.

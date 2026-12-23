@@ -1,0 +1,9 @@
+ok   5 kg load cell share used: platform 0.35 kg plus part: 0.17  (needs <= 0.50)
+ok   smallest weight step, 24-bit converter with 2000 clean steps per 5 kg cell x8 averaging: 0.88 g (needs <= 1.00)
+ok   off-centre part: twist on the load cell: 0.27 Nm (needs <= 0.60)
+ok   camera detail at the platform, 3.6 mm lens, 1280 px over 3.6 mm: 0.25 mm a pixel (needs <= 0.30)
+ok   view width against the platform: 326.00 mm (needs >= 124.00)
+ok   sweeper servo, 2 Nm, pushing 0.5 kg at 170 mm: 4.80 x (needs >= 3.00)
+ok   tall part: error from a 20 mm high edge, as seen from above: 1.84 mm (needs <= 2.00)
+     So measure parts of the same height as the good samples: the program compares, it does not measure absolute sizes.
+all sums pass

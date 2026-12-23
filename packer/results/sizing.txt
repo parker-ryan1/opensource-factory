@@ -1,0 +1,9 @@
+     ASSUMED 1.0 Nm a metre of crease: 30 N to fold four walls, with rubbing. Test with a hand scale; the limit is 100 N.
+ok   plunger motor, 0.59 Nm at 0.35, 8 mm lead screw: 3.35 x (needs >= 2.00)
+ok   screw buckling, 200 mm hanging: 29.96 x (needs >= 3.00)
+ok   stroke time at 60 mm/s: 3.50 s (needs <= 5.00)
+ok   slide belt, 0.59 Nm at 0.35, box 1 kg, plough 8 N, roller 10 N: 2.51 x (needs >= 2.00)
+ok   finger bend, 8 mm thick, 70 mm tall: 7.99 MPa (needs <= 15.00)
+ok   head bar bend, two 2020, 260 mm: 0.01 mm (needs <= 0.20)
+ok   label drive, 0.4 Nm at half, 12 mm roller radius, backing drag 6 N: 2.78 x (needs >= 2.00)
+all sums pass

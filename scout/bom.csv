@@ -1,0 +1,16 @@
+Item,Qty,Notes
+"Printed parts, 8 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 1292 mm,2,mast
+2020 profile 440 mm,2,base
+2020 profile 174 mm,4,leg
+2020 profile 60 mm,1,masttop
+2020 profile 480 mm,2,beam
+"USB camera module, 1280 x 960 or better, 65 degree lens",2,the lowest pair is all the program uses; the model has room for 8
+LED light bar 12 V,6,
+"Steel ballast plate, 2 kg",2,low on the deck: do not leave these out
+LiFePO4 battery 12 V 12 Ah with fuse,1,
+Raspberry Pi 5 or small laptop,1,runs scan.py
+12 V to 5 V 5 A converter,1,
+Deck board 6 mm plywood,1,
+Printed labels,1,python scout/labels.py make 1 30
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set

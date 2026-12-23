@@ -10,7 +10,8 @@ D.bar('LOWBAR',-110,110,100,120,20,40); D.bar('SEALBAR',-110,110,30,50,200,220) 
 # G01 plate under the disc, with one drop hole at the front
 b='G01'; D.b(b,-120,120,-118,118,DZ-6,DZ); D.c(b,(0,-DR,DZ-7),'+z',22,0,8,"cut"); D.nema_holes(b,(0,0,DZ-6),'+z',6); [D.c(b,(s*120 if 0 else s*114,y,DZ-7),'+z',5.4,0,8,"cut") for s in(1,-1) for y in(-80,0,80)]
 D.nema('DISCMOTOR',(0,0,DZ-6),'+z',40,18)
-b='G02'; D.c(b,(0,0,DZ+.6),'+z',2*R,0,6); [D.c(b,(DR*cos(radians(a)),DR*sin(radians(a)),DZ),'+z',15,0,8,"cut") for a in range(30,391,30)]; D.c(b,(0,0,DZ+6.6),'+z',22,0,10); D.c(b,(0,0,DZ),'+z',5.1,0,18,"cut"); D.c(b,(0,0,DZ+12),'+x',3,0,12,"cut")
+b='G02'; D.c(b,(0,0,DZ+.6),'+z',2*R,0,6); [D.c(b,(DR*cos(radians(a)),DR*sin(radians(a)),DZ),'+z',15,0,8,"cut") for a in range(30,391,30)]; [D.b(b,R*cos(radians(a))-3,R*cos(radians(a))+3,R*sin(radians(a))-3,R*sin(radians(a))+3,DZ,DZ+7,"cut") for a in range(0,360,30)]; D.c(b,(0,0,DZ+6.6),'+z',22,0,10); D.c(b,(0,0,DZ),'+z',5.1,0,18,"cut"); D.c(b,(0,0,DZ+12),'+x',3,0,12,"cut")
+D.c('G01',(R-1.5,0,DZ-7),'+z',5,0,8,"cut"); b='SLOTEYE'; D.b(b,R-7,R+4,-5,5,DZ-16,DZ-6); D.dark.append(b)      # looks up through a hole at the disc's rim: 12 notches tell it where the slots are
 # G03 guard ring round the disc carries the hopper and the brush
 b='G03'; D.c(b,(0,0,DZ),'+z',2*R+16,0,16); D.c(b,(0,0,DZ-1),'+z',2*R+2,0,18,"cut"); [D.b(b,s*(R+6),s*(R+26),y-10,y+10,DZ,DZ+6) for s in(1,-1) for y in(-14,14)]; [D.c(b,(s*(R+18),y,DZ-1),'+z',4.4,0,8,"cut") for s in(1,-1) for y in(-14,14)]
 # G04 hopper: parts pile up over the back of the disc only
@@ -31,13 +32,19 @@ D.bar('SEALFRAME',-110,110,-DR+48,-DR+68,200,220); b='G08'; D.b(b,-55,55,-DR+22,
 D.bar('SEALFRONT',-110,110,-150,-130,200,220) if 0 else None
 for s,n in((1,'R'),(-1,'L')): D.rail(f'SEALRAIL_{n}',(s*120,-98 if 0 else -148,240),'y',100) if 0 else None
 for s,n in((1,'R'),(-1,'L')): D.c(f'ROD_{n}',(s*70,-DR+28.1 if 0 else -DR+30,238),'-y',8,0,120) if 0 else D.c(f'ROD_{n}',(s*70,-DR+34,238),'-y',8,0,122); D.metal.append(f'ROD_{n}'); D.b('G08',s*55,s*80,-DR+22,-DR+34,226,250); D.c('G08',(s*70,-DR+21,238),'+y',8.1,0,14,"cut")
-b='G09'; D.b(b,-82,82,-DR-46,-DR-34,226,250); [D.c(b,(s*70,-DR-47,238),'+y',8.4,0,14,"cut") for s in(1,-1)]; D.b(b,-10,10,-DR-54,-DR-46,230,246); D.c(b,(-11,-DR-50,238),'+x',4.2,0,22,"cut"); D.b(b,-4,4,-DR-55,-DR-46,229,247,"cut"); D.b('HEATBAR',-50,50,-DR-34,-DR-28,232,246); D.metal.append('HEATBAR')
-b='G10'; D.b(b,-82,82,-DR-88,-DR-80,222,254); [D.c(b,(s*70,-DR-89,238),'+y',8.1,0,10,"cut") for s in(1,-1)]; D.b(b,16,66 if 0 else 60,-DR-80,-DR-76,254 if 0 else 222,226) if 0 else None; D.b(b,-10.4+18,10.4+18,-DR-89,-DR-79,1,2,"cut") if 0 else None; [D.b(b,s*82,s*88,-DR-88,-DR-80,222,254) for s in(1,-1)]
-D.b('SERVO',12,52,-DR-79.9,-DR-60,226,246); D.dark.append('SERVO'); 
+b='G09'; D.b(b,-82,82,-DR-46,-DR-34,226,250); [D.c(b,(s*70,-DR-47,238),'+y',8.4,0,14,"cut") for s in(1,-1)]; D.b(b,-10,10,-DR-54,-DR-46,230,246); D.c(b,(-11,-DR-50,238),'+x',4.2,0,22,"cut"); D.b(b,-4,4,-DR-55,-DR-45.9,229,247,"cut"); D.b('HEATBAR',-50,50,-DR-24,-DR-18,232,246); D.metal.append('HEATBAR')
+for x,n in((-40,'L'),(40,'R')): D.c(f'SPACER_{n}',(x,-DR-34,239),'+y',8,0,10); D.c(b,(x,-DR-47,239),'+y',4.4,0,14,"cut")      # ceramic spacers keep the hot bar off the plastic
+b='G10'; D.b(b,-82,82,-DR-88,-DR-80,212,254); [D.c(b,(s*70,-DR-89,238),'+y',8.1,0,10,"cut") for s in(1,-1)]; D.b(b,16,66 if 0 else 60,-DR-80,-DR-76,254 if 0 else 222,226) if 0 else None; D.b(b,-10.4+18,10.4+18,-DR-89,-DR-79,1,2,"cut") if 0 else None; [D.b(b,s*82,s*88,-DR-88,-DR-80,222,254) for s in(1,-1)]
+D.b(b,-7,14,-DR-89,-DR-79,214,240,"cut") if 0 else D.b(b,-6,6,-DR-89,-DR-79,232.5,255,"cut")
+# G14 holds the servo in front; its horn and link G15 make a crank, 40 mm of travel, strongest as the bag closes. CY is the crank's centre
+CY=-DR-88-30; b='G14'; D.b(b,12,50,-DR-94,-DR-88,206,254); D.b(b,14,50,CY-34,-DR-88,206,211); D.b(b,14,18,CY-34,-DR-94,206,254); D.b(b,13,19,CY-10.6,CY+30.4 if 0 else CY+10.6,217.4,258.6,"cut") if 0 else D.b(b,13,19,CY-10.6,CY+10.6,217.4,258.6,"cut"); [D.c(b,(x,-DR-95,z),'+y',4.4,0,8,"cut") for x in(26,42) for z in(222,246)]
+[D.c('G10',(x,-DR-89,z),'+y',3.4,0,10,"cut") for x in(26,42) for z in(222,246)]
+D.b('SERVO',11,49,CY-10,CY+10,218,258); D.dark.append('SERVO'); D.b('CRANK',5,8,CY-25,CY+5,233,243); D.c('CRANK',(5,CY,238),'+x',10,0,6); D.c('CRANK',(-4,CY-20,238),'+x',4,0,9); D.metal.append('CRANK')
+b='G15'; D.b(b,-3,3,CY-20,-DR-50,234,242); D.c(b,(-3,CY-20,238),'+x',12,0,6); D.c(b,(-3,-DR-50,238),'+x',8,0,6); [D.c(b,(-4,y,238),'+x',4.3,0,8,"cut") for y in(CY-20,-DR-50)]; D.c('LINKPIN',(-10,-DR-50,238),'+x',4,0,20); D.metal.append('LINKPIN')
 # G11 roll holder for bags, at the back
 for s,n in((1,'R'),(-1,'L')): b=f'G11_{n}'; D.b(b,s*104,s*110,96 if 0 else 100,124,60,180) if 0 else D.b(b,s*104,s*110,102,118,40,170); D.b(b,s*104,s*110,118,150,140,170); D.c(b,(s*103,142,158),'+x' if s>0 else '-x',10.4,0,9,"cut"); D.b(b,s*103,s*111,136.8,147.2,158,171,"cut"); [D.c(b,(s*103,110,z),'+x' if s>0 else '-x',5.4,0,9,"cut") for z in(60,120)]
 D.c('ROLLROD',(-112,142,158),'+x',10,0,224); D.metal.append('ROLLROD'); D.c('ROLL',(-45,142,158),'+x',90,0,90); D.c('ROLL',(-46,142,158),'+x',25,0,92,"cut"); D.world('ROLL')
 b='G12'; D.b(b,-60,60,40,98,40,43) if 0 else D.b(b,-60,60,30,100,20,23); D.b(b,-60,60,30,100,23,60); D.b(b,-57,57,33,97,23,61,"cut"); D.b(b,-20,20,29,34,30,45,"cut"); [D.c(b,(x,96,30),'+y',5.4,0,5,"cut") for x in(-40,40)]
-for b,f,o in(('G01','G01_disc_plate','-Z'),('G02','G02_slotted_disc','-Z'),('G03','G03_guard_ring','-Z'),('G04','G04_hopper','+Z'),('G05','G05_wiper','+Z'),('G06','G06_light_gate_chute','+Z'),('G07','G07_bag_funnel','+Z'),('G13_R','G13_funnel_arm_x2','+Z'),('G08','G08_seal_anvil_holder','-Z'),('G09','G09_seal_bar_holder','+Z' if 0 else '-Z'),('G10','G10_seal_front_plate','-Y'),('G11_R','G11_roll_bracket_right','+X'),('G11_L','G11_roll_bracket_left','-X'),('G12','G12_electronics_box','-Z')): D.out(b,f,o)
-po={'sealing bar closed':{'move':[[['G09','HEATBAR'],(0,46.5,0)]],'skip':['BAG']}}
+for b,f,o in(('G01','G01_disc_plate','-Z'),('G02','G02_slotted_disc','-Z'),('G03','G03_guard_ring','-Z'),('G04','G04_hopper','+Z'),('G05','G05_wiper','+Z'),('G06','G06_light_gate_chute','+Z'),('G07','G07_bag_funnel','+Z'),('G13_R','G13_funnel_arm_x2','+Z'),('G08','G08_seal_anvil_holder','-Z'),('G09','G09_seal_bar_holder','+Z' if 0 else '-Z'),('G10','G10_seal_front_plate','-Y'),('G14','G14_servo_bracket','-Y'),('G15','G15_crank_link','-X'),('G11_R','G11_roll_bracket_right','+X'),('G11_L','G11_roll_bracket_left','-X'),('G12','G12_electronics_box','-Z')): D.out(b,f,o)
+po={'sealing bar closed':{'move':[[['G09','HEATBAR','SPACER_L','SPACER_R','LINKPIN'],(0,36.5,0)]],'skip':['BAG','G15','CRANK']}}
 D.finish(H,'counting_bagging_machine',second=['G13_R','G13_L','G01','G03','G08','G09','G10','G11_R','G11_L','G12'],poses=po,colors={"#dfe7ee":['BAG'],"#c9a227":['ROLL']})

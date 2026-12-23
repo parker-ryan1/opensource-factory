@@ -1,5 +1,5 @@
 """Screwdriving robot: three-axis machine that drives M3 screws into parts held on a moving table. The table moves along y, the head along x and z. Origin on the bench at the middle of the machine."""
-import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../../common/cad']
+import sys,os,math; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../../common/cad']
 from kit import *
 D=Kit(); BX=240.; TZ=92.; HX=0.; HZ=0.
 for s,n in((1,'R'),(-1,'L')):
@@ -15,7 +15,7 @@ for s,n in((1,'R'),(-1,'L')):
 # table belt: motor at the back, idler at the front, clamp V02 under the table
 b='V02'; D.b(b,-22,22,-16,16,TZ-12,TZ-6); D.b(b,-3,13,-16,16,60,TZ-12); D.b(b,7.2,8.9,-17,17,59,69,"cut"); D.holes(b,(0,0,TZ-12),'+z',[(-17,-10),(-17,10),(18,-10),(18,10)],4.4,-1,8)
 b='V03'; D.b(b,-30,30,196,250,48,54); D.b(b,-30,30,244,250,34,54); D.nema_holes(b,(0,220,48),'+z',6); [D.c(b,(x,243,41),'+y',5.4,0,8,"cut") for x in(-24,24)]; D.nema('YMOTOR',(0,220,48),'+z',34,24); D.c('YPULLEY',(0,220,56),'+z',16,0,14); D.c('YPULLEY',(0,220,55),'+z',5,0,16,"cut"); D.metal.append('YPULLEY')
-b='V04'; D.b(b,-20,20,-250,-215,48,54); D.b(b,-20,20,-250,-244,34,54); D.c(b,(0,-228,47),'+z',5.2,0,8,"cut"); [D.c(b,(x,-243,41),'-y',5.4,0,8,"cut") for x in(-14,14)]; D.c('YIDLER',(0,-228,56),'+z',16,0,12); D.metal.append('YIDLER')
+b='V04'; D.b(b,-20,20,-250,-215,48,54); D.b(b,-20,20,-250,-244,34,54); D.c(b,(0,-228,47),'+z',5.2,0,8,"cut"); [D.c(b,(x,-243,41),'-y',5.4,0,8,"cut") for x in(-14,14)]; D.c('YIDLER',(0,-228,56),'+z',16,0,12); D.c('YIDLER',(0,-228,54),'+z',8,0,2); D.c('YIDLER',(0,-228,46),'+z',5,0,24); D.metal.append('YIDLER')
 # V05 gantry corner plates, V06 feet
 for s,n in((1,'R'),(-1,'L')):
     for k,g in((0,1),(1,-1)):                                                    # above and below the beam
@@ -40,14 +40,18 @@ b='V11'; D.b(b,-30,-26,-122,-102,176,300); D.b(b,-26,-24,-122,-102,264,300); D.b
 # x motor and idler on the gantry
 b='V12'; D.b(b,-300,-254 if 0 else -260,14,20,376,424); D.b(b,-306,-260,14,70,370,376) if 0 else None
 D.b(b,-304,-260,14,20,378,422); D.b(b,-260,-242,14,20,378,398); [D.c(b,(-251,13,z),'+y',5.4,0,8,"cut") for z in(388,)]; D.nema_holes(b,(-282,14,400),'+y',6); D.nema('XMOTOR',(-282,20,400),'-y',34,24); D.c('XPULLEY',(-282,12,400),'-y',16,0,14); D.c('XPULLEY',(-282,13,400),'-y',5,0,16,"cut"); D.metal.append('XPULLEY')
-b='V13'; D.b(b,242,290,14,20,385,415); D.c(b,(276,13,400),'+y',5.2,0,8,"cut"); [D.c(b,(251,13,z),'+y',5.4,0,8,"cut") for z in(392,408)]; D.c('XIDLER',(276,12,400),'-y',16,0,12); D.metal.append('XIDLER')
+b='V13'; D.b(b,242,290,14,20,385,415); D.c(b,(276,13,400),'+y',5.2,0,8,"cut"); [D.c(b,(251,13,z),'+y',5.4,0,8,"cut") for z in(392,408)]; D.c('XIDLER',(276,12,400),'-y',16,0,12); D.c('XIDLER',(276,14,400),'-y',8,0,2); D.c('XIDLER',(276,22,400),'-y',5,0,26); D.metal.append('XIDLER')
 b='V14'; D.b(b,-30,30,7,12,416,436); D.b(b,-20,20,7,12.9,404,416) if 0 else None; [D.c(b,(x,6,430),'+y',3.4,0,8,"cut") for x in(-24,24)]
-# V15 screw tray: sloped slot that lets screws hang by their heads and slide to the pick-up point
-b='V15'; D.b(b,155,185,-70,70,TZ-20 if 0 else 54,140) if 0 else D.b(b,160,196,-90,30,60,TZ+20); D.b(b,176.3,179.7,-91,20,70,TZ+21,"cut"); D.b(b,174.8,181.2,-91,20,TZ+17,TZ+21,"cut"); D.b(b,163,193,-20,27,TZ+6,TZ+21,"cut"); [D.c(b,(x,y,59),'+z',4.4,0,60,"cut") for x in(165,191) for y in(-80,20)]
-for y,n in((-85,'F'),(5,'B')): D.bar(f'TRAYBAR_{n}',110,BX,y,y+20,40,60) if 0 else D.bar(f'TRAYBAR_{n}',150,BX,y,y+20,40,60)
+# V15 screw rack: bolts to the table and holds 72 screws by their heads, 10 mm apart. The table and head can reach every one
+b='V15'; D.b(b,81,147,-116,2,TZ,124); D.b(b,85,143,-112,-2,TZ-1,TZ+8,"cut") if 0 else None
+for x,y in((120,-100),(120,-20)): D.c(b,(x,y,TZ-1),'+z',5.4,0,40,"cut"); D.c(b,(x,y,TZ+6),'+z',10,0,40,"cut")
+RACK=[(x,y) for x in range(89,144,9) for y in range(-109,1,9) if min(math.hypot(x-120,y+100),math.hypot(x-120,y+20))>8.5]; print(len(RACK),'screw places')
+for x,y in RACK: D.c(b,(x,y,TZ+4),'+z',3.6,0,40,"cut")
+b='V16'; D.b(b,-235,-125 if 0 else -130,190,249.9,54,58) if 0 else D.b(b,-238,-125,150,262,54,58); D.b(b,-238,-233,150,262,58,64); [D.c(b,(x,260,53),'+z',5.4,0,6,"cut") for x in(-225,-140)]; [D.c(b,(x,y,53),'+z',3.4,0,6,"cut") for x in(-215,-165) for y in(170,225)]
+D.b('PUMP',-222,-160,165,230,58,96); D.c('PUMP',(-191,197,96),'+z',27,0,30); D.b('VALVE',-150,-130,180,215,58,84); D.dark+=['PUMP','VALVE']
 # a part being screwed together
-D.b('PART',-50,50,-60,40,TZ,TZ+30); D.world('PART')
-for b,f,o in(('V01_FR','V01_table_riser_x4','-Z'),('V02','V02_table_belt_clamp','+Z'),('V03','V03_table_motor_bracket','+Z'),('V04','V04_table_idler_bracket','+Z'),('V05_R0','V05_gantry_bracket_x4','-Z'),('V06_FR','V06_foot_x4','+Z'),('V07','V07_head_plate','+Y'),('V08','V08_z_slide','+Y'),('V09','V09_driver_clamp','+Z'),('V10','V10_screw_nozzle','+Z'),('V11','V11_nozzle_arm','-X'),('V12','V12_x_motor_bracket','-Y'),('V13','V13_x_idler_bracket','-Y'),('V14','V14_x_belt_clamp','-Y'),('V15','V15_screw_tray','-Z')): D.out(b,f,o)
-Z=['ZBLOCK','V08','ZNUT','V09','DRIVERMOTOR','SPRINGPIN_L','SPRINGPIN_R','BITHOLDER','BIT','V10','V11']; X=Z+['XBLOCK_A','XBLOCK_B','V07','V14','ZMOTOR','ZRAIL','ZSCREW']; Y=['TABLE','V02','PART']+[f'V01_{a}{b}' for a in 'FB' for b in 'LR']+[f'YBLOCK_{a}{b}' for a in 'FB' for b in 'LR']
-po={'head down':{'move':[[Z,(0,0,-26)]]},'head left':{'move':[[X,(-150,0,0)]]},'head at screw tray':{'move':[[X,(178,0,0)]]},'table front':{'move':[[Y,(0,-120,0)]]},'table back':{'move':[[Y,(0,95,0)]]}}
+D.b('PART',-50,50,-105,-5,TZ,TZ+30); D.world('PART')
+for b,f,o in(('V01_FR','V01_table_riser_x4','-Z'),('V02','V02_table_belt_clamp','+Z'),('V03','V03_table_motor_bracket','+Z'),('V04','V04_table_idler_bracket','+Z'),('V05_R0','V05_gantry_bracket_x4','-Z'),('V06_FR','V06_foot_x4','+Z'),('V07','V07_head_plate','+Y'),('V08','V08_z_slide','+Y'),('V09','V09_driver_clamp','+Z'),('V10','V10_screw_nozzle','+Z'),('V11','V11_nozzle_arm','-X'),('V12','V12_x_motor_bracket','-Y'),('V13','V13_x_idler_bracket','-Y'),('V14','V14_x_belt_clamp','-Y'),('V16','V16_pump_plate','-Z'),('V15','V15_screw_rack','-Z')): D.out(b,f,o)
+Z=['ZBLOCK','V08','ZNUT','V09','DRIVERMOTOR','SPRINGPIN_L','SPRINGPIN_R','BITHOLDER','BIT','V10','V11']; X=Z+['XBLOCK_A','XBLOCK_B','V07','V14','ZMOTOR','ZRAIL','ZSCREW']; Y=['TABLE','V02','PART','V15']+[f'V01_{a}{b}' for a in 'FB' for b in 'LR']+[f'YBLOCK_{a}{b}' for a in 'FB' for b in 'LR']
+po={'head up':{'move':[[Z,(0,0,20)]]},'head down':{'move':[[Z,(0,0,-26)]]},'head left':{'move':[[X,(-150,0,0)]]},'head picking a screw':{'move':[[X,(116,0,0)],[Z,(0,0,-24.5)]],'skip':['V15']},'head right':{'move':[[X,(150,0,0)]]},'table front':{'move':[[Y,(0,-120,0)]]},'table back':{'move':[[Y,(0,95,0)]]}}
 D.finish(H,'screwdriving_robot',second=['V01_FR','V01_FL','V01_BR','V01_BL','V03','V04','V05_L0','V05_R0','V05_L1','V05_R1','V06_FR','V06_FL','V06_BR','V06_BL','V12','V13'],poses=po,colors={"#2f5f9e":['PART']})

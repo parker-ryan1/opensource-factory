@@ -1,0 +1,12 @@
+40 boxes, 38 s each with a quick person
+problems: none
+ok   nobody comes -> waited too long for someone to lay a blank in the posts
+ok   blank is not pushed through -> the blank is still in the posts: it was not pushed through
+ok   box jams on the way -> no box at the filling place: it jammed or came apart
+ok   labels run out -> no label gap found: the roll is empty, torn or off its track
+ok   plunger will not drop with the slide out 
+ok   slide will not move with the plunger down 
+ok   E-stop while pressing -> MOVE P209.0: FAULT E-stop pressed
+ok   E-stop while pressing: stays still afterwards 
+ok   guard opened while pressing -> MOVE P209.0: FAULT guard opened while moving
+ok   guard opened while pressing: stays still afterwards 

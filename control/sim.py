@@ -24,8 +24,8 @@ class Bench(BL.World):
     def __init__(s,R): super().__init__(R); s.bins=[]; s.shelf=False; s.docked=None
     def new_shelf(s,*a): s.dx=s.dy=s.yaw=0
 class Shop:
-    def __init__(s,seed,path=':memory:'):
-        R=s.R=random.Random(seed); s.t=0.; s.r=Robot(s,seed); s.db=Store(path); s.lw=Bench(R); s.m=Sim('binlift',s.lw,[40,10,600]); s.loose={}; s.hook=None; s.missed=0; s.used=0; s.short=0; s.hit=[]; s.eat=True; s.next=0
+    def __init__(s,seed,path=':memory:',kinds=3):
+        R=s.R=random.Random(seed); s.t=0.; s.r=Robot(s,seed); s.db=Store(path); s.db.now=lambda:s.t; s.lw=Bench(R); s.m=Sim('binlift',s.lw,[40,10,600]); s.loose={}; s.hook=None; s.missed=0; s.used=0; s.short=0; s.hit=[]; s.eat=True; s.next=0; s.kinds=kinds; s.gap=0
         s.items=['screws M3','bushing','bracket','gear','motor','cable']
         for i,n in enumerate(s.items): s.db.q('INSERT INTO item VALUES(?,?,?)',f'P{i}',n,8)
         for k,c in HOMES.items():
@@ -33,7 +33,7 @@ class Shop:
             for a in 'AB':
                 pl=[f'S{k}/{a}/{l}/{c}' for l in(0,1) for c in(0,1,2)]; R.shuffle(pl)
                 for p in pl[:5]: s.new(f'P{R.randrange(6)}',R.randint(30,60),p)
-        for c in range(3): s.db.q('INSERT INTO slot VALUES(?,?)',c,f'P{c}'); s.new(f'P{c}',R.randint(5,30),f'BENCH/{c}')
+        for c in range(3): s.db.q('INSERT INTO slot VALUES(?,?)',c,f'P{c}' if c<kinds else None); c<kinds and s.new(f'P{c}',R.randint(5,30),f'BENCH/{c}')
         s.r.ask('LIFT DOWN'); s.r.pause(6); s.r.L.rb_step(s.r.w,10); assert s.r.ask('STATUS').split()[1]=='IDLE',s.r.ask('STATUS')
         s.r.ask('HOME 0 0 0'); s.l=Lift(s.m); s.l.home(); s.l.rest(); s.c=Controller(s.db,s.r,s.l,DOCK,WAIT); s.m.hook=s.with_lift; s.tl=s.m.t
     def new(s,item,q,place):
@@ -63,7 +63,7 @@ class Shop:
     def later(s,dt):
         s.t+=dt; s.link()
         while s.eat and s.t>s.next:                                          # people and the arm use parts
-            s.next=s.t+s.R.expovariate(1/45); it=f'P{s.R.randrange(3)}'; n=s.R.randint(1,3); ok=s.db.use(it,n); s.used+=n*ok; s.short+=not ok
+            s.next=s.t+s.R.expovariate(s.kinds/135); it=f'P{s.R.randrange(s.kinds)}'; n=s.R.randint(1,3); ok=s.db.use(it,n); s.used+=n*ok; away=not s.db.one("SELECT 1 FROM bin WHERE item=? AND place LIKE 'BENCH/%'",it); s.short+=not ok and not away; s.gap+=away
         if s.hook: s.hook(s)
     def with_lift(s,m): d=m.t-s.tl; s.tl=m.t; s.r.L.rb_step(s.r.w,1); s.later(d)          # the robot is parked while the lift works
     def truth(s):
@@ -78,12 +78,12 @@ class Shop:
         for r in s.db.q('SELECT id,place FROM bin'):
             if real.get(r['id'])!=r['place']: bad.append(f"bin {r['id']}: database {r['place']}, really {real.get(r['id'])}")
         return bad
-def day(seed,hours=2.):
-    s=Shop(seed); assert s.c.start(),s.c.why
+def day(seed,hours=2.,kinds=3,learn=True):
+    s=Shop(seed,kinds=kinds); s.db.learn=learn; assert s.c.start(),s.c.why
     while s.t<hours*3600 and s.c.state=='RUNNING':
         if not s.c.tick(): s.later(5)
         if s.R.random()<.03: s.new_stock()
-    g=s.r.get(); J=s.db.q("SELECT state,COUNT(*) n FROM job GROUP BY state"); return dict(seed=seed,jobs={j['state']:j['n'] for j in J},why=s.c.why,bad=s.truth(),hits=s.hit+s.lw.hit+['robot touched something']*int(g[4]>0),used=s.used,short=s.short,t=s.t,off=s.off,gap=min(s.lw.gap,99))
+    g=s.r.get(); J=s.db.q("SELECT state,COUNT(*) n FROM job GROUP BY state"); return dict(seed=seed,jobs={j['state']:j['n'] for j in J},why=s.c.why,bad=s.truth(),hits=s.hit+s.lw.hit+['robot touched something']*int(g[4]>0),used=s.used,short=s.short,away=s.gap,kinds=kinds,t=s.t,off=s.off,gap=min(s.lw.gap,99))
 def new_stock(s):
     """a person fills an empty bin on a parked shelf and counts it"""
     for b in s.db.q("SELECT id,place FROM bin WHERE qty<9 AND place LIKE 'S%'"): s.db.count(b['id'],s.R.randint(30,60))
@@ -132,8 +132,8 @@ def faults(part):
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor
     n,h=(list(map(float,sys.argv[1:]))+[8,2][len(sys.argv)-1:])[:2]; lib(); BL.__dict__; __import__('shop').build('binlift')
-    with ProcessPoolExecutor(12) as e: F=[e.submit(faults,k) for k in range(11)]; R=list(e.map(day,range(1,int(n)+1),[h]*int(n))); F=[x for f in F for x in f.result()]
+    with ProcessPoolExecutor(12) as e: F=[e.submit(faults,k) for k in range(11)]; K=[2+(i*2>=int(n)) for i in range(int(n))]; R=list(e.map(day,range(1,int(n)+1),[h]*int(n),K)); F=[x for f in F for x in f.result()]
     done=sum(r['jobs'].get('done',0) for r in R); T=sum(r['t'] for r in R)/3600; bad=[x for r in R for x in r['bad']]; hits=[x for r in R for x in r['hits']]; why=[r['why'] for r in R if r['why']]
-    print(f"{len(R)} workshops, {T:.0f} hours, {done} bins swapped, {sum(r['jobs'].get('failed',0) for r in R)} failed, {sum(r['used'] for r in R)} parts used, asked for a part that had run out {sum(r['short'] for r in R)} times"); print(f"bins not where the database says: {len(bad)} {bad[:3]} | collisions: {sorted(set(hits)) or 'none'} | stops: {why[:3]}"); print(f"furthest a bin sat from its place {max(r['off'] for r in R):.1f} mm, tightest gap tray to shelf {min(r['gap'] for r in R):.1f} mm")
+    print(f"{len(R)} workshops, {T:.0f} hours, {done} bins swapped, {sum(r['jobs'].get('failed',0) for r in R)} failed, {sum(r['used'] for r in R)} parts used"); [print(f"  {q}: {sum(r['t'] for r in R if r['kinds']==k)/3600:.0f} hours, ran out {sum(r['short'] for r in R if r['kinds']==k)} times, bin was away for a swap {sum(r['away'] for r in R if r['kinds']==k)} times") for k,q in((2,"one bench place kept free"),(3,"all three bench places in use"))]; print(f"bins not where the database says: {len(bad)} {bad[:3]} | collisions: {sorted(set(hits)) or 'none'} | stops: {why[:3]}"); print(f"furthest a bin sat from its place {max(r['off'] for r in R):.1f} mm, tightest gap tray to shelf {min(r['gap'] for r in R):.1f} mm")
     for a,b,w in F: print('ok  ' if b else 'FAIL',a,f'-> {w}' if w else '')
     sys.exit(bool(bad or hits or why or not all(b for _,b,_ in F)))

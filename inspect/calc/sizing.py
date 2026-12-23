@@ -1,0 +1,5 @@
+"""Inspection station: weighing, camera detail, sweeper. python inspect/calc/sizing.py"""
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+"/../../common"); from sums import *
+g=9.81; MAXP=.5; need('5 kg load cell share used: platform 0.35 kg plus part',(.35+MAXP)/5,'<=',.5,''); need('smallest weight step, 24-bit converter with 2000 clean steps per 5 kg cell x8 averaging',5000/2000/math.sqrt(8),'<=',1,'g')
+need('off-centre part: twist on the load cell',MAXP*g*.055,'<=',.6,'Nm'); H=436-14-96; f=3.6; px=1.4e-3*2; need('camera detail at the platform, 3.6 mm lens, 1280 px over 3.6 mm',H/f*3.6/1280,'<=',.3,'mm a pixel'); need('view width against the platform',H/f*3.6,'>=',124,'mm')
+Tp=(MAXP*g*.5)*.17; need('sweeper servo, 2 Nm, pushing 0.5 kg at 170 mm',2/Tp,'>=',3,'x'); need('tall part: error from a 20 mm high edge, as seen from above',20/H*30,'<=',2,'mm'); print('     So measure parts of the same height as the good samples: the program compares, it does not measure absolute sizes.'); end()

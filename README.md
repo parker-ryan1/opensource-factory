@@ -15,13 +15,13 @@ Designs, code and simulations for small-shop automation: a robot arm, a sorting 
 | Shelf robot | Low mobile robot that lifts a shelf and carries it around a floor grid, controlled from a phone. Has a [browser simulator](cart/drive.html) | [Guide](cart/README.md) |
 | Bin lift station | Takes bins off a parked shelf and lifts them to the arm's bench | [Guide](binlift/README.md) |
 | Factory controller | Keeps the stock list and runs the shelf robot and bin lift | [Guide](control/README.md) |
-| Mini storage tower | Holds 30 bins (120 x 104 x 50 mm) in 6 levels of 5. **CAD model only** | [Notes](tower/README.md) |
-| Print farm unloader | A tray rides up and down in front of two stacked 3D printers. **CAD model only** | [Notes](unloader/README.md) |
-| Stock-counting robot | A camera mast that the [shelf robot](../cart/README.md) picks up and carries like a shelf. **CAD model only** | [Notes](scout/README.md) |
-| Screwdriving robot | A three-axis bench machine. **CAD model only** | [Notes](driver/README.md) |
-| Inspection station | Weighs a part on a load cell, photographs it from above and from the side over a glowing plate, then a servo arm sweeps it into the good or reject bin. **CAD model only** | [Notes](inspect/README.md) |
-| Counting and bagging machine | A slotted disc carries small parts from a hopper, one per slot, past a light gate and down a funnel into a bag. **CAD model only** | [Notes](bagger/README.md) |
-| Box packing cell | A plunger pushes a flat, creased cardboard blank through a frame so its walls fold up. **CAD model only** | [Notes](packer/README.md) |
+| Mini storage tower | Stores and fetches 30 bins. Code, simulation, wiring and parts list | [Guide](tower/README.md) |
+| Print farm unloader | Swaps finished print sheets for clean ones in two stacked printers. Code, simulation, wiring and parts list | [Guide](unloader/README.md) |
+| Stock-counting robot | A camera mast for the [shelf robot](cart/README.md) that reads bin labels and reports what is missing or misplaced. Code, simulation, wiring and parts list | [Guide](scout/README.md) |
+| Screwdriving robot | Drives M3 screws into parts on a moving table, and reports crossed or stripped threads. Code, simulation, wiring and parts list | [Guide](driver/README.md) |
+| Inspection station | Weighs and photographs a part, then sweeps it into the good or reject bin. Code, simulation, wiring and parts list | [Guide](inspect/README.md) |
+| Counting and bagging machine | Counts small parts into a bag and seals it. Code, simulation, wiring and parts list | [Guide](bagger/README.md) |
+| Box packing cell | Folds a small box, moves it to be filled, closes the lid and sticks a label on. Code, simulation, wiring and parts list | [Guide](packer/README.md) |
 | Robot hands | Quick-change coupling and nine hand types | [Guide](hands/HANDS.md) |
 | Factory simulation | Printers, belts, people and three robot cells building a camera quad | [Overview](factory/FACTORY.md) |
 | Camera quad | Printed parts used as the factory's example product. No flight software | `quad/` |

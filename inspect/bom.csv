@@ -1,0 +1,21 @@
+Item,Qty,Notes
+"Printed parts, 17 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 460 mm,1,mast
+2020 profile 340 mm,2,base
+2020 profile 280 mm,3,"cross, cross_m"
+2020 profile 170 mm,1,arm
+2020 profile 140 mm,1,sidepost
+"USB camera, 1280 x 960, 3.6 mm lens",2,top and side
+"Load cell 5 kg, bar type",1,
+HX711 board,1,
+Glowing plate: LED panel 24 V about 120 mm,1,
+LED ring light 24 V,1,
+"Servo 2 Nm, 270 degree",1,a 180 degree servo cannot reach both bins
+Start button,1,
+"MOSFET board, 2 channels",1,both lights
+"Known weight, 200 g",1,for setting the scale
+Bins,2,good and reject
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set; about 4 brackets per frame joint pair
+ESP32 DevKit V1,1,runs common/firmware/machine with this machine's machine.h
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+E-stop button and 24 V relay,1,"cuts motor, servo and heater power without the program"

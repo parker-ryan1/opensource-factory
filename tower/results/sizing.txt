@@ -1,0 +1,13 @@
+ok   lift motor, 0.59 Nm hold, usable 0.35 at 600 rpm: 2.34 x (needs >= 2.00)
+ok   screws hold the load with the power off, friction 0.15: 3.63 deg (needs >= 2.00)
+ok   screw buckling, both share: 4.72 x (needs >= 3.00)
+ok   screw speed at 20 mm/s against whip: 1.56 x (needs >= 1.30)
+ok   beam sag, 2020 profile, 774 mm: 0.75 mm (needs <= 1.00)
+ok   belt push sideways, 0.4 Nm motor at half: 5.28 x (needs >= 2.00)
+ok   rack rail sag, one 2020 rail, 610 mm, half a full level spread out: 0.30 mm (needs <= 1.00)
+ok   shelf board bend between rails, 6 mm ply, 120 mm: 0.04 mm (needs <= 1.00)
+ok   bracket T02 shear on its M5 bolt and slot, a quarter level each: 24.53 N (needs <= 150.00)
+     full rack 68 kg, middle of its weight 458 mm up
+     Unbolted and empty it TIPS with a 100 N pull at 800 mm, so bolt it down.
+ok   pull on each of two floor bolts, full of bins on the top rows only, 100 N pull: 72.75 N (needs <= 500.00)
+all sums pass

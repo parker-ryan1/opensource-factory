@@ -1,0 +1,14 @@
+ok   lift: 0.4 Nm motor at 0.2 through a 30:1 worm at 45 percent: 5.07 x (needs >= 3.00)
+ok   worm holds by friction: friction angle 5.7 (0.1) less its slope 1.9 deg: 3.80 deg (needs >= 2.00)
+ok   lift speed at 600 rpm: 13.33 mm/s (needs >= 10.00)
+ok   each lift belt, 10 mm steel-cored GT2, limit 100 N: 48.19 N (needs <= 100.00)
+ok   lift shaft twist, 8 mm steel, 230 mm from the worm: 0.01 mm (needs <= 0.10)
+     ASSUMED: 40 N to start peeling a sheet by its tab. Measure yours with a spring scale; the limit is 90 N.
+ok   peel by lifting the tab: worm lift force: 359.61 N (needs >= 120.00)
+ok   jaw pull, 0.59 Nm motor at 0.35, after belts: 46.70 N (needs >= 40.00)
+ok   jaw grip: 2 Nm servo, 15 mm horn, printed teeth at 0.5 friction, two faces: 50.27 N (needs >= 48.00)
+ok   bridge sag, 2020, 348 mm, under the peel load: 0.14 mm (needs <= 0.50)
+ok   side rail twist: tray hangs forward of the posts: 5.78 Nm (needs <= 12.00)
+ok   floor bolts, 60 N pull at 1.5 m: 68.98 N (needs <= 500.00)
+     Unbolted it TIPS with that pull, so bolt it to the floor and to the printer stand.
+all sums pass

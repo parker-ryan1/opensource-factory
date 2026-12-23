@@ -3,6 +3,7 @@ import json,sys,numpy as np
 M=sys.argv[1]
 o=json.load(open(M+'/cad/orient.json')); dt=np.dtype([('n','<3f4'),('v','<(3,3)f4'),('a','<u2')])
 R={'-Z':np.eye(3),'+Z':np.diag([1,-1,-1]),'-X':np.array([[0,0,-1],[0,1,0],[1,0,0]]),'+X':np.array([[0,0,1],[0,1,0],[-1,0,0]]),'-Y':np.array([[1,0,0],[0,0,-1],[0,1,0]]),'+Y':np.array([[1,0,0],[0,0,1],[0,-1,0]])}
+q=2**-.5; R['NE']=R['+X']@np.array([[q,q,0],[-q,q,0],[0,0,1]])          # a face looking halfway between +x and +y
 for n,k in o.items():
     p=f'{M}/stl/{n}.stl'; raw=open(p,'rb').read(); c=int.from_bytes(raw[80:84],'little'); t=np.frombuffer(raw[84:84+50*c],dt).copy(); v=t['v'].astype(float)
     T=R[k]; assert abs(np.linalg.det(T)-1)<1e-9

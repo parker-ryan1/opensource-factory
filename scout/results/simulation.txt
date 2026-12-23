@@ -1,0 +1,9 @@
+labels, normal: 288 of 288 read, 0 read wrongly
+labels, 2 times the blur and noise: 288 of 288 read, 0 read wrongly
+labels, 3 times the blur and noise: 287 of 288 read, 0 read wrongly
+8 counts: 56 shelf sides photographed, 282 of 282 bins found in the right place, 0 wrong, 25 of 25 planted mistakes reported, robot touched something 0 times
+example:
+  ['no free squares to look from, count these by hand: S1/B']
+  bin 901 is in S4/B/1/2 but is not on the list
+  bin 17 is in S1/A/1/1, the list says S2/B/1/2
+  bin 5 is in S2/B/1/2, the list says S1/A/1/1

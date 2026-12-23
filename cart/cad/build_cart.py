@@ -65,6 +65,13 @@ for i,(x,y) in enumerate(SC):
     p=f"PULLEY_{i}"; D.cyl(p,(x,y,108),16,16); D.cyl(p,(x,y,107),8,18,"cut")
     n=f"NUT_{i}"; D.cyl(n,(x,y,124.5),22,3.5); D.cyl(n,(x,y,128),10,10); D.cyl(n,(x,y,124),8,15,"cut")
 D.cyl("PULLEY_M",(-110,0,108),16,16); D.cyl("PULLEY_M",(-110,0,107),5,18,"cut")
+# C19 stands on the deck and holds the lift switch: the plate presses it in the last half millimetre of travel down. Slots allow 3 mm of adjustment
+def c19(cx,cy):
+    b="C19"; D.box(b,(cx-14,cy-11,108),(cx+14,cy+11,112)); D.box(b,(cx-14,cy-1,112),(cx+14,cy+3,146)); [D.box(b,(cx+q*12-2,cy-11,112),(cx+q*12+2,cy-1,124)) for q in(-1,1)]
+    for x in(-9,9): D.cyl(b,(cx+x*.78,cy-6,107),3.4,6,"cut"); D.cyl("C06",(cx+x*.78,cy-6,101),2.8,8,"cut")
+    for x in(-4.75,4.75): D.box(b,(cx+x-1.2,cy-2,134.5),(cx+x+1.2,cy+4,140.5),"cut")
+    D.box("LIFTSWITCH",(cx-10,cy+3,136),(cx+10,cy+9.4,146.2)); D.box("LIFTSWITCH",(cx-3,cy+5,146.2),(cx,cy+7.5,147.9))
+c19(0,-100)                                                             # clear of the belt, which runs between the screws at y = -75
 # C08 lift plate: round top and four nut bosses, prints top face down. C17 guide tube slides in the deck, four C18 cones pull the shelf square and central, up to 15 mm out
 b="C08"; D.cyl(b,(0,0,PLATE_TOP-12),PLATE_D,12)
 for x,y in SC: D.cyl(b,(x,y,128),30,21)
@@ -164,7 +171,7 @@ D.color("#b9bec6",[b for b in D.seen if b.startswith(('RAIL','CROSS','AXLE','BRG
 D.save(H+'/cart.json')
 SH=[b for b in D.seen if b.startswith(('LEG','SHX','SHY','PANEL','PADBAR','C15','C16','BIN'))]; UP=["C08","C17"]+[f"C18_{i}" for i in range(4)]+[f"NUT_{i}" for i in range(4)]
 json.dump(dict(shelf=SH,lift=UP,robot=[b for b in D.seen if b not in SH]),open(H+'/groups.json','w'))
-EX=[("C01_L","C01_drive_pod_left","-Y"),("C01_R","C01_drive_pod_right","+Y"),("C02_L","C02_wheel_x2","-Y"),("C03_L","C03_tyre_TPU_x2","-Y"),("C04_F","C04_tray_x2","-Z"),("C05","C05_line_sensor_holder","+Z"),("C06","C06_lift_deck","-Z"),("C07_F","C07_caster_spacer_x2","-Z"),("C08","C08_lift_plate","+Z"),("C17","C17_guide_tube","+Z"),("C18_0","C18_centring_cone_x4","-Z"),("C09_F","C09_end_plate_front","+X"),("C09_B","C09_end_plate_back","-X"),("C10_FL","C10_bumper_half_x4","-Z"),("C11_C","C11_distance_sensor_holder_x3","-Z"),("C12_FL","C12_shell_front_left","+Z"),("C12_BR","C12_shell_back_right","+Z"),("C13_FR","C13_shell_front_right","+Z"),("C13_BL","C13_shell_back_left","+Z"),("C14","C14_electronics_plate","+Z"),("C15","C15_shelf_lifting_pad","+Z"),("C16_FL","C16_shelf_foot_x4","-Z")]
+EX=[("C01_L","C01_drive_pod_left","-Y"),("C01_R","C01_drive_pod_right","+Y"),("C02_L","C02_wheel_x2","-Y"),("C03_L","C03_tyre_TPU_x2","-Y"),("C04_F","C04_tray_x2","-Z"),("C05","C05_line_sensor_holder","+Z"),("C06","C06_lift_deck","-Z"),("C07_F","C07_caster_spacer_x2","-Z"),("C08","C08_lift_plate","+Z"),("C17","C17_guide_tube","+Z"),("C18_0","C18_centring_cone_x4","-Z"),("C09_F","C09_end_plate_front","+X"),("C09_B","C09_end_plate_back","-X"),("C10_FL","C10_bumper_half_x4","-Z"),("C11_C","C11_distance_sensor_holder_x3","-Z"),("C12_FL","C12_shell_front_left","+Z"),("C12_BR","C12_shell_back_right","+Z"),("C13_FR","C13_shell_front_right","+Z"),("C13_BL","C13_shell_back_left","+Z"),("C14","C14_electronics_plate","+Z"),("C15","C15_shelf_lifting_pad","+Z"),("C19","C19_lift_switch_mount","-Z"),("C16_FL","C16_shelf_foot_x4","-Z")]
 C=[]
 for b,f,_ in EX:
     for k in('step','stl'): C.append({"command":f"file.export_{k}","params":{"path":f"cart/{k}/{f}.{k}","bodies":[b]}})

@@ -1,0 +1,11 @@
+96 bags, every count right, 1 had one part too many and said so, about 51 parts a minute with sealing
+problems: none
+ok   no bag -> no bag on the funnel
+ok   hopper runs empty -> 2 counted, then nothing for two turns: the hopper is empty or jammed
+ok   heater or its fuse has failed -> the sealing bar is not getting hot: check its thermal fuse
+ok   disc slips on its shaft -> the disc has slipped or jammed: the slot eye should see a notch now
+ok   slot eye is dirty -> the slot eye sees no notches: clean it or check its gap
+ok   two parts falling together are both counted -> 6 counted, 6 in the bag
+ok   disc will not turn with the bar closed 
+ok   E-stop while sealing -> SET 1 0: ERR stopped by a fault: fix it, then RESET
+ok   E-stop while sealing: heater and bar switched off 

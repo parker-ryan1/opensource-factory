@@ -1,0 +1,37 @@
+Item,Qty,Notes
+"Printed parts, 3 files in stl/",1,"set; PETG, 4 walls, 35% infill unless the guide says otherwise. The number after x is how many to print"
+2020 profile 808 mm,1,motorbar
+2020 profile 800 mm,4,up
+2020 profile 610 mm,12,cross
+2020 profile 430 mm,2,base
+2020 profile 266 mm,2,floor
+2020 profile 87 mm,4,out
+2040 profile 960 mm,2,post
+2040 profile 824 mm,2,"midbar, topbar"
+2040 profile 774 mm,1,beam
+MGN12 rail 780 mm,2,zrail
+MGN12 rail 734 mm,1,yrail
+MGN12 rail 320 mm,1,xrail
+Bin lift printed parts L01 to L13,1,"set, from binlift/stl"
+"Shelf board 6 mm plywood, cut to the rack in cad/model.sc",6,
+T8x2 lead screw 900 mm with brass nut,2,"must be 2 mm lead, or the load falls with the power off"
+MGN12C block for the lift,2,
+MGN12 blocks for sideways and reach,3,"2 x MGN12C, 1 x MGN12H"
+608 bearing,4,
+NEMA17 0.59 Nm,1,lift
+NEMA17 0.4 Nm,2,reach and sideways
+GT2 20 tooth pulley,4,"2 x 8 mm bore, 2 x 5 mm bore"
+"GT2 idler, 5 mm bore, with M5 bolt",1,
+"GT2 belt, closed loop, joins both screws",1,measure the finished frame before ordering
+"GT2 belt, open, 2 m",1,sideways
+Steel pin 4 x 52 mm,1,hook hinge
+AS5600 angle sensor and magnet,1,left lead screw
+"Limit switch, normally closed",4,"3 home, 1 touch head"
+"Photo sensor, open collector",1,bin on the tray
+Floor bolts M8,4,needed: see below
+"Clear guard panels and door with switch, normally closed",1,cover every open side
+"M5 T-nuts, M5 screws, 2020 corner brackets",1,set; about 4 brackets per frame joint pair
+TMC2209 driver,3,set the current limit to suit the motor
+ESP32 DevKit V1,1,runs common/firmware/machine with this machine's machine.h
+"24 V 5 A supply with fuse, 24 V to 5 V converter",1,
+E-stop button and 24 V relay,1,"cuts motor, servo and heater power without the program"

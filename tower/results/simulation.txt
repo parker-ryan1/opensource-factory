@@ -1,0 +1,14 @@
+320 bins stored or fetched, 21 s each, slowest 37 s, worst placing error 1.5 mm, tightest gap: rack 22.0 mm, other bins 12.6 mm
+problems: none
+ok   asked for something it does not have -> no gold in the tower
+ok   bin was taken by hand -> b3 is not in place (3, 0): someone has moved it
+ok   and it is struck off the list 
+ok   same name twice -> b3 is already stored: use another name
+ok   tower full -> the tower is full
+ok   E-stop with a bin on the tray -> MOVE Y0.00 Z310.0: FAULT E-stop pressed. The bin is on the tray or half way: take it out by hand, then HOME
+ok   E-stop with a bin on the tray: stays still afterwards 
+ok   guard opened -> MOVE Y0.00 Z310.0: FAULT guard opened while moving. The bin is on the tray or half way: take it out by hand, then HOME
+ok   guard opened: stays still afterwards 
+ok   lift screw jammed -> MOVE Y0.00 Z310.0: FAULT axis is stuck, slipping or its sensor failed. The bin is on the tray or half way: take it out by hand, then HOME
+ok   lift screw jammed: stays still afterwards 
+ok   list survives a restart 

@@ -44,6 +44,7 @@ for k,z in enumerate((475,825,1175)):
         l=f'LIGHT_{k}{n}'; D.b(l,-110,110,s*64,s*72,z-9,z+9); D.metal.append(l)
 # S06 electronics box with lid on the deck behind the mast; battery opposite, to keep the weight low and central
 b='S06'; D.b(b,-146,-50,-65,65,Z+26,Z+71); D.b(b,-143,-53,-62,62,Z+29,Z+72,"cut"); P4=[(x,y) for x in(-136,-88) for y in(-33,33)]; [D.c(b,(x,y,Z+29),'+z',6,0,5) for x,y in P4]; [D.c(b,(x,y,Z+30),'+z',2.2,0,5,"cut") for x,y in P4]; [D.c(b,(x,y,Z+29),'+z',7,0,41) for x in(-139,-57) for y in(-58,58)]; [D.c(b,(x,y,Z+40),'+z',2.6,0,32,"cut") for x in(-139,-57) for y in(-58,58)]; [D.c(b,(-49,y,Z+48),'-x',12,0,5,"cut") for y in(-30,0,30)]; [D.c(b,(x,y,Z+25),'+z',4.4,0,5,"cut") for x in(-125,-70) for y in(-40,40)]
+D.b('BALLAST_F',95 if 0 else -45,45,84,148,Z+26,Z+36); D.b('BALLAST_B',-45,45,-148,-84,Z+26,Z+36); D.metal+=['BALLAST_F','BALLAST_B']
 b='S07'; D.b(b,-146,-50,-65,65,Z+71,Z+74); [D.c(b,(x,y,Z+70),'+z',3.2,0,5,"cut") for x in(-139,-57) for y in(-58,58)]; [D.b(b,x-1.5,x+1.5,-35,35,Z+70,Z+75,"cut") for x in range(-120,-75,8)]
 D.b('PI',-140,-82,-44,44,Z+34,Z+50); D.dark.append('PI'); D.b('MASTBATTERY',55,143,-55,55,Z+29,Z+79); D.dark.append('MASTBATTERY')
 b='S08'; D.b(b,50,148,-60,60,Z+26,Z+29); [D.b(b,x0,x1,y0,y1,Z+26,Z+51) for x0,x1,y0,y1 in((50,54.5,-60,60),(143.5,148,-60,60),(50,148,55.5,60),(50,148,-60,-55.5))]; [D.b(b,49,149,y-10,y+10,Z+35,Z+39,"cut") for y in(-25,25)]; [D.c(b,(x,y,Z+25),'+z',4.4,0,5,"cut") for x in(75,123) for y in(-45,45)]
