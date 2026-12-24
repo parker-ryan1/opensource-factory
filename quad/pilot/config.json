@@ -1,0 +1,9 @@
+{
+ "drone": "udpin:0.0.0.0:14550",
+ "camera": "http://10.42.0.2:8080/photo.jpg",
+ "ai": "http://127.0.0.1:8000/api/v1",
+ "model": "PUT-YOUR-VISION-MODEL-NAME-HERE",
+ "key_file": "",
+ "limits": {"radius": 40, "low": 3, "high": 20, "step": 15, "minutes": 8, "battery": 30, "moves": 40, "takeoff": 5},
+ "keep_out": []
+}

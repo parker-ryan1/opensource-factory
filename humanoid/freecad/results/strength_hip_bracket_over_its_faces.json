@@ -1,0 +1,96 @@
+{
+ "part": "hip_bracket over its faces",
+ "held_and_loaded": "Held over the whole boss that the roll motor clamps, loaded where the motor spacer presses. The back plate is left out.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 14343,
+  "nodes": 26190,
+  "mesh_volume_error_pct": 0.3633327225907701,
+  "seconds": 42.24786162376404,
+  "cases": {
+   "one leg, 2 x weight, roll motor at peak": {
+    "peak_MPa": 176.15299960284526,
+    "peak_at": [
+     87.8,
+     -28.0,
+     740.7
+    ],
+    "factor": 2.8554722379639537,
+    "away_MPa": 176.15299960284526,
+    "away_at": [
+     87.8,
+     -28.0,
+     740.7
+    ],
+    "away_factor": 2.8554722379639537,
+    "moves_mm": 0.8894544141582749,
+    "reaction_error_N": 0.0007806069997968734
+   },
+   "one leg, 2 x weight, all three hip motors at peak": {
+    "peak_MPa": 277.8926808200245,
+    "peak_at": [
+     87.8,
+     -28.0,
+     740.7
+    ],
+    "factor": 1.8100512705686007,
+    "away_MPa": 277.8926808200245,
+    "away_at": [
+     87.8,
+     -28.0,
+     740.7
+    ],
+    "away_factor": 1.8100512705686007,
+    "moves_mm": 2.2904881673065,
+    "reaction_error_N": 0.0013258700007884455
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 54625,
+  "nodes": 91631,
+  "mesh_volume_error_pct": 0.13440261833992384,
+  "seconds": 170.09048914909363,
+  "cases": {
+   "one leg, 2 x weight, roll motor at peak": {
+    "peak_MPa": 175.58927291076185,
+    "peak_at": [
+     88.9,
+     -28.1,
+     740.7
+    ],
+    "factor": 2.864639688186619,
+    "away_MPa": 175.58927291076185,
+    "away_at": [
+     88.9,
+     -28.1,
+     740.7
+    ],
+    "away_factor": 2.864639688186619,
+    "moves_mm": 0.8913364417963007,
+    "reaction_error_N": 0.0002554122999355868
+   },
+   "one leg, 2 x weight, all three hip motors at peak": {
+    "peak_MPa": 313.929832678578,
+    "peak_at": [
+     88.9,
+     -28.1,
+     740.7
+    ],
+    "factor": 1.6022688755260939,
+    "away_MPa": 313.929832678578,
+    "away_at": [
+     88.9,
+     -28.1,
+     740.7
+    ],
+    "away_factor": 1.6022688755260939,
+    "moves_mm": 2.3104514492979096,
+    "reaction_error_N": 0.00023987699940297702
+   }
+  }
+ }
+}

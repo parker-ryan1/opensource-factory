@@ -1,0 +1,100 @@
+{
+ "part": "hip_bracket pin free",
+ "held_and_loaded": "The back plate joined on, held and loaded over its faces, but nothing holds the back plate at the pin. bore_moves_mm is how far its bore moves sideways: the pin touches after 0.15 mm.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 17977,
+  "nodes": 33065,
+  "mesh_volume_error_pct": 0.29034109010468434,
+  "seconds": 65.00770449638367,
+  "cases": {
+   "one leg, 2 x weight, roll motor at peak": {
+    "peak_MPa": 168.57502926439017,
+    "peak_at": [
+     88.4,
+     -28.8,
+     741.3
+    ],
+    "factor": 2.9838345702500426,
+    "away_MPa": 168.57502926439017,
+    "away_at": [
+     88.4,
+     -28.8,
+     741.3
+    ],
+    "away_factor": 2.9838345702500426,
+    "moves_mm": 1.5132761539378725,
+    "reaction_error_N": 0.00013056000000291612,
+    "bore_moves_mm": 0.9130462981775841
+   },
+   "one leg, 2 x weight, all three hip motors at peak": {
+    "peak_MPa": 277.40051356086207,
+    "peak_at": [
+     93.3,
+     -28.0,
+     740.7
+    ],
+    "factor": 1.8132626848567137,
+    "away_MPa": 277.40051356086207,
+    "away_at": [
+     93.3,
+     -28.0,
+     740.7
+    ],
+    "away_factor": 1.8132626848567137,
+    "moves_mm": 4.3056346530941285,
+    "reaction_error_N": 0.00316694799938122,
+    "bore_moves_mm": 2.2478680938047293
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 68690,
+  "nodes": 116108,
+  "mesh_volume_error_pct": 0.11025097771335535,
+  "seconds": 386.2435131072998,
+  "cases": {
+   "one leg, 2 x weight, roll motor at peak": {
+    "peak_MPa": 170.99460232314354,
+    "peak_at": [
+     88.9,
+     -28.1,
+     740.7
+    ],
+    "factor": 2.9416133209248128,
+    "away_MPa": 170.99460232314354,
+    "away_at": [
+     88.9,
+     -28.1,
+     740.7
+    ],
+    "away_factor": 2.9416133209248128,
+    "moves_mm": 1.489261717165925,
+    "reaction_error_N": 0.000320517900211037,
+    "bore_moves_mm": 0.886597842002676
+   },
+   "one leg, 2 x weight, all three hip motors at peak": {
+    "peak_MPa": 306.80628889680537,
+    "peak_at": [
+     94.1,
+     -28.0,
+     740.7
+    ],
+    "factor": 1.6394709567677233,
+    "away_MPa": 306.80628889680537,
+    "away_at": [
+     94.1,
+     -28.0,
+     740.7
+    ],
+    "away_factor": 1.6394709567677233,
+    "moves_mm": 4.216707294765549,
+    "reaction_error_N": 0.002052705401353494,
+    "bore_moves_mm": 2.2084009843426595
+   }
+  }
+ }
+}

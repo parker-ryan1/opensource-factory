@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Camera quad</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{color-scheme:light;--ink:#1c2a22;--soft:#5b6b61;--line:#ccd6cf;--go:#0b6b3a;--stop:#b3261e;--bg:#f2f5f2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}h1{font-size:20px;margin:0 auto 0 0}header b{font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:20px;padding:20px;max-width:1500px;margin:auto}
+#eye{background:#17221b;color:#cfe0d5;aspect-ratio:4/3;display:grid;place-items:center;border-radius:6px;overflow:hidden}#eye img{width:100%;height:100%;object-fit:contain}
+#stop{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}button{font:600 17px system-ui,sans-serif;min-height:52px;border:0;border-radius:6px;color:#fff;background:#33483b;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #f2a100;outline-offset:2px}
+#home{background:var(--stop)}#start{background:var(--go);width:100%}button:disabled,#home:disabled,#start:disabled{background:#a9b6ad;color:#33483b;cursor:default}
+textarea{width:100%;height:92px;font:inherit;padding:10px;border:1px solid #8b9b91;border-radius:6px;background:#fff;color:inherit;resize:vertical}label{font-weight:600;display:block;margin-bottom:6px}
+#wait{min-height:1.5em;margin:8px 0 14px;color:var(--soft)}canvas{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:6px}
+#log{height:240px;overflow:auto;margin:14px 0 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:14px;overflow-wrap:anywhere}#log div{margin-bottom:4px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<header><h1>Camera quad</h1><span>Control: <b id="who">-</b></span><span>Battery <b id="bat">-</b></span><span>Height <b id="alt">-</b></span><span>From home <b id="far">-</b></span><span>Satellites <b id="sat">-</b></span></header>
+<main><section><div id="eye">No picture yet</div><div id="stop"><button id="hold">Hold still</button><button id="home">Come home</button><button id="land">Land here</button></div><div id="log" role="log" aria-label="What happened"></div></section>
+<section><label for="job">Mission</label><textarea id="job" placeholder="Take a photo of the barn roof from the south side, then come home"></textarea><div id="wait" role="status"></div><button id="start" disabled>Start mission</button><div style="height:14px"></div><canvas id="map" width="900" height="900" role="img" aria-label="Map of the flight, north is up"></canvas></section></main>
+<script>
+const $=i=>document.getElementById(i);let n=0,shown='';
+const post=async(p,b='')=>{try{const r=await(await fetch(p,{method:'POST',headers:{'X-Pilot':'yes'},body:b})).json();$('wait').textContent=r.problem||'';}catch{$('wait').textContent='The program is not answering. Fly with your radio';}};
+$('start').onclick=()=>post('/start',$('job').value);for(const b of['hold','home','land'])$(b).onclick=()=>post('/'+b);
+function map(s){const c=$('map'),g=c.getContext('2d'),R=s.limits.radius*1.15,k=450/R,X=e=>450+e*k,Y=v=>450-v*k;g.clearRect(0,0,900,900);g.font='22px system-ui';g.lineWidth=2;
+ for(let r=10;r<=s.limits.radius;r+=10){g.strokeStyle='#dde5df';g.beginPath();g.arc(450,450,r*k,0,7);g.stroke();}
+ g.strokeStyle='#b3261e';g.setLineDash([10,8]);g.beginPath();g.arc(450,450,s.limits.radius*k,0,7);g.stroke();g.setLineDash([]);
+ for(const[a,b,r]of s.keep_out){g.fillStyle='#b3261e33';g.beginPath();g.arc(X(b),Y(a),r*k,0,7);g.fill();}
+ g.strokeStyle='#0b6b3a';g.lineWidth=4;g.beginPath();s.trail.forEach((p,i)=>i?g.lineTo(X(p[1]),Y(p[0])):g.moveTo(X(p[1]),Y(p[0])));g.stroke();
+ g.fillStyle='#1c2a22';g.fillText('N',442,26);g.fillText('limit '+s.limits.radius+' m',16,34);g.fillRect(442,442,16,16);g.fillText('home',464,474);
+ g.save();g.translate(X(s.east),Y(s.north));g.rotate(s.heading*Math.PI/180);g.fillStyle='#f2a100';g.strokeStyle='#1c2a22';g.beginPath();g.moveTo(0,-22);g.lineTo(14,16);g.lineTo(0,8);g.lineTo(-14,16);g.closePath();g.fill();g.lineWidth=2;g.stroke();g.restore();}
+async function tick(){try{const s=await(await fetch('/state')).json();$('who').textContent=!s.linked?'no link':s.busy?'AI flying':s.ai?'AI mode, waiting':'pilot ('+s.mode+')';
+ $('bat').textContent=s.battery<0?'-':s.battery+'%';$('alt').textContent=s.height.toFixed(1)+' m';$('far').textContent=Math.hypot(s.north,s.east).toFixed(0)+' m';$('sat').textContent=s.sats;
+ $('start').disabled=s.busy||!!s.wait;if(s.busy||s.wait)$('wait').textContent=s.busy?'Your radio switch takes over at any time':s.wait;else if(/Waiting|Arm the|Flip|No link|radio switch|not answering/.test($('wait').textContent))$('wait').textContent='Ready';
+ for(const b of['hold','home','land'])$(b).disabled=!s.ai;const t=s.log.join('\n');if(t!==shown){shown=t;$('log').replaceChildren(...s.log.map(x=>{const d=document.createElement('div');d.textContent=x;return d;}));$('log').scrollTop=1e6;}
+ map(s);if(s.picture&&n++%2==0){const i=new Image();i.alt='What the drone sees';i.onload=()=>$('eye').replaceChildren(i);i.src='/photo?'+Date.now();}
+}catch{$('who').textContent='program stopped';$('start').disabled=true;}setTimeout(tick,500);}tick();
+</script></body></html>

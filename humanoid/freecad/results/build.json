@@ -1,0 +1,19 @@
+{
+ "bodies": 270,
+ "stored_shapes": 194,
+ "different_parts": 117,
+ "rigid_links": 81,
+ "design_fixed_joints_now_inside_links": 189,
+ "joints": {
+  "revolute": 80,
+  "closing_ball": 4,
+  "closing_cylindrical": 2,
+  "grounded": 1
+ },
+ "solve_code": 0,
+ "solver_moved_mm": 4.687428401686771e-13,
+ "solver_moved_deg": 0,
+ "objects_in_error": [],
+ "file_MB": 11.722053,
+ "freecad": "26.3.0"
+}

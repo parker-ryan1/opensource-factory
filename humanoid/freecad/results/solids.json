@@ -1,0 +1,3462 @@
+{
+ "summary": {
+  "different_parts": 117,
+  "bodies": 270,
+  "all_valid_closed": true,
+  "worst_volume_diff": [
+   "knuckle_bolt.part",
+   "",
+   -0.5718281141430803
+  ],
+  "worst_stl_corner_mm": 0.00952355891304835,
+  "freecad_volume_off_over_1pct": [
+   [
+    "chest_cover.part half: 0",
+    1.04
+   ],
+   [
+    "chest_cover.part half: 1",
+    -2.12
+   ],
+   [
+    "chest_low.part half: 0",
+    1.08
+   ],
+   [
+    "chest_low.part half: 1",
+    4.79
+   ],
+   [
+    "foot_cover.part half: 0",
+    5.12
+   ],
+   [
+    "foot_cover.part half: 1",
+    1.23
+   ],
+   [
+    "forearm_cover.part",
+    -7.99
+   ],
+   [
+    "head_cover.part",
+    -2.43
+   ],
+   [
+    "shin_low.part half: 0",
+    2.59
+   ],
+   [
+    "upper_cover.part half: 1",
+    1.53
+   ]
+  ],
+  "total_kg": 38.694119429892964,
+  "kg_from_stated_masses": 17.84400000000001,
+  "target_kg": 38.7,
+  "balance_point_mm": [
+   -0.547066598828719,
+   -2.3808133771636943,
+   801.5410596915115
+  ],
+  "largest_position_error_mm": 4.854439055179682e-06,
+  "largest_axis_error": 1.8953682733302557e-06,
+  "failed": [],
+  "several_solids": []
+ },
+ "parts": [
+  {
+   "v": 0,
+   "part": "act_body.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 44839.47508047766,
+   "mesh_change_pct": -0.028219203346102617,
+   "stl_mm3": 44818.88254357385,
+   "stl_diff_pct": -0.0459250177814452,
+   "freecad_volume_diff_pct": 0.01225650147145263,
+   "faces": 11,
+   "size": [
+    30.0,
+    30.0,
+    101.0
+   ],
+   "material": "6061-T6",
+   "kg": 0.12106658271728969,
+   "mass_from": "volume x density",
+   "com": [
+    2.0105869248342934e-15,
+    1.7347115958262776e-15,
+    48.94364891018641
+   ],
+   "stl_corner_to_solid_mm": 0.009304305269509122,
+   "pass": true
+  },
+  {
+   "v": 1,
+   "part": "act_bolt.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 1915.959516728985,
+   "mesh_change_pct": -0.03069250619425201,
+   "stl_mm3": 1910.4916131380862,
+   "stl_diff_pct": -0.28538721946660406,
+   "freecad_volume_diff_pct": 0.0133279042270118,
+   "faces": 18,
+   "size": [
+    34.0,
+    13.0,
+    13.0
+   ],
+   "material": "alloy steel",
+   "kg": 0.015040282206322529,
+   "mass_from": "volume x density",
+   "com": [
+    0.3005234649127506,
+    -9.482872492530169e-17,
+    -8.885347901650634e-16
+   ],
+   "stl_corner_to_solid_mm": 6.215548291295704e-05,
+   "pass": true
+  },
+  {
+   "v": 2,
+   "part": "act_rod.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 14008.976358071051,
+   "mesh_change_pct": -0.02369188769321129,
+   "stl_mm3": 13987.784371703665,
+   "stl_diff_pct": -0.1512743388647153,
+   "freecad_volume_diff_pct": 0.010266146400739196,
+   "faces": 10,
+   "size": [
+    14.0,
+    18.0,
+    95.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.11207181086456841,
+   "mass_from": "volume x density",
+   "com": [
+    -2.464943745899513e-05,
+    1.3847344157553865e-05,
+    75.72379528661163
+   ],
+   "stl_corner_to_solid_mm": 0.00916249896231873,
+   "pass": true
+  },
+  {
+   "v": 3,
+   "part": "ankle_bolt.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 3187.2134165873495,
+   "mesh_change_pct": -0.030875197939317367,
+   "stl_mm3": 3179.5058359858012,
+   "stl_diff_pct": -0.24182819265993194,
+   "freecad_volume_diff_pct": 0.01340723623288742,
+   "faces": 14,
+   "size": [
+    16.0,
+    16.0,
+    39.5
+   ],
+   "material": "alloy steel",
+   "kg": 0.02501962532021069,
+   "mass_from": "volume x density",
+   "com": [
+    -4.62869648905256e-16,
+    -6.342512467840836e-16,
+    12.856200589874422
+   ],
+   "stl_corner_to_solid_mm": 0.00653635239025703,
+   "pass": true
+  },
+  {
+   "v": 4,
+   "part": "ankle_cross.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 31313.098927234292,
+   "mesh_change_pct": 0.0001284302941995108,
+   "stl_mm3": 31314.489875805903,
+   "stl_diff_pct": 0.004442066161658431,
+   "freecad_volume_diff_pct": -5.024955375132478e-05,
+   "faces": 18,
+   "size": [
+    36.0,
+    36.0,
+    26.0
+   ],
+   "material": "1018 steel",
+   "kg": 0.24643408855733387,
+   "mass_from": "volume x density",
+   "com": [
+    118.00000000000084,
+    5.4767391282840586e-14,
+    89.99999999999996
+   ],
+   "stl_corner_to_solid_mm": 5.038197966457968e-05,
+   "pass": true
+  },
+  {
+   "v": 5,
+   "part": "battery.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 1491824.6486267415,
+   "mesh_change_pct": -0.0006700577526719265,
+   "stl_mm3": 1491771.560464004,
+   "stl_diff_pct": -0.0035586060859293944,
+   "freecad_volume_diff_pct": 0.0002932571839142639,
+   "faces": 10,
+   "size": [
+    114.0,
+    74.0,
+    178.0
+   ],
+   "material": "ABS",
+   "kg": 3.2,
+   "mass_from": "stated",
+   "com": [
+    -4.7172475739130664e-14,
+    -43.99999999999998,
+    1144.999999999998
+   ],
+   "stl_corner_to_solid_mm": 6.470098835869235e-05,
+   "pass": true
+  },
+  {
+   "v": 6,
+   "part": "calf_rod.part",
+   "args": "reach: 162",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 7241.622456251322,
+   "mesh_change_pct": -0.02766877720277172,
+   "stl_mm3": 7220.396949957191,
+   "stl_diff_pct": -0.29310429288960105,
+   "freecad_volume_diff_pct": 0.011915551545049752,
+   "faces": 21,
+   "size": [
+    8.4,
+    16.0,
+    178.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.05793297965001057,
+   "mass_from": "volume x density",
+   "com": [
+    -3.170445236020972e-07,
+    -7.970410882836003e-08,
+    81.00000000000243
+   ],
+   "stl_corner_to_solid_mm": 0.006160072204859276,
+   "pass": true
+  },
+  {
+   "v": 7,
+   "part": "calf_rod.part",
+   "args": "reach: 246",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 10473.915707558062,
+   "mesh_change_pct": -0.028047676208475814,
+   "stl_mm3": 10441.051257165456,
+   "stl_diff_pct": -0.31377424938497933,
+   "freecad_volume_diff_pct": 0.012110602711268292,
+   "faces": 21,
+   "size": [
+    8.4,
+    16.0,
+    262.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.0837913256604645,
+   "mass_from": "volume x density",
+   "com": [
+    -2.1920328630862825e-07,
+    -5.510709498803591e-08,
+    123.00000000000031
+   ],
+   "stl_corner_to_solid_mm": 0.007460844529527936,
+   "pass": true
+  },
+  {
+   "v": 8,
+   "part": "can_board.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 71536.25265611318,
+   "mesh_change_pct": -0.0006623653604043156,
+   "stl_mm3": 71529.48306937878,
+   "stl_diff_pct": -0.009463155369549003,
+   "freecad_volume_diff_pct": 0.0002898905346881975,
+   "faces": 10,
+   "size": [
+    50.0,
+    24.0,
+    60.0
+   ],
+   "material": "FR4",
+   "kg": 0.09,
+   "mass_from": "stated",
+   "com": [
+    -6.9999999999999485,
+    13.000000000000025,
+    1088.0000000000068
+   ],
+   "stl_corner_to_solid_mm": 5.710778978475575e-05,
+   "pass": true
+  },
+  {
+   "v": 9,
+   "part": "chest_base.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 351097.58098984824,
+   "mesh_change_pct": -0.002258796817300457,
+   "stl_mm3": 351084.42141163955,
+   "stl_diff_pct": -0.0037481255699911564,
+   "freecad_volume_diff_pct": 0.0009919573192407327,
+   "faces": 76,
+   "size": [
+    176.0,
+    128.0,
+    105.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.9865842025814736,
+   "mass_from": "volume x density",
+   "com": [
+    2.5862445948960675e-07,
+    6.096454718652455,
+    1018.7749650240844
+   ],
+   "stl_corner_to_solid_mm": 5.702479680080758e-05,
+   "pass": true
+  },
+  {
+   "v": 10,
+   "part": "chest_cover.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 222663.30374078453,
+   "mesh_change_pct": -0.053028926813381005,
+   "stl_mm3": 222680.09972985598,
+   "stl_diff_pct": 0.007543222789418991,
+   "freecad_volume_diff_pct": 1.0351641590260918,
+   "faces": 61,
+   "size": [
+    248.06,
+    100.5,
+    248.0
+   ],
+   "material": "PETG",
+   "kg": 0.28278239575079633,
+   "mass_from": "volume x density",
+   "com": [
+    0.0026153042152297543,
+    64.62903067873182,
+    1161.6818572679197
+   ],
+   "stl_corner_to_solid_mm": 7.128749787211669e-05,
+   "pass": true
+  },
+  {
+   "v": 11,
+   "part": "chest_cover.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 232075.59515669383,
+   "mesh_change_pct": -0.05685774879466976,
+   "stl_mm3": 232090.77512640945,
+   "stl_diff_pct": 0.006540959080747477,
+   "freecad_volume_diff_pct": -2.1180485900156087,
+   "faces": 29,
+   "size": [
+    248.07,
+    101.03,
+    248.0
+   ],
+   "material": "PETG",
+   "kg": 0.29473600584900117,
+   "mass_from": "volume x density",
+   "com": [
+    0.00377868379382734,
+    -69.6902577842769,
+    1161.5623539193598
+   ],
+   "stl_corner_to_solid_mm": 7.845011063510933e-05,
+   "pass": true
+  },
+  {
+   "v": 12,
+   "part": "chest_line.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 945.0051989963977,
+   "mesh_change_pct": -0.011648918324702606,
+   "stl_mm3": 945.0147404479794,
+   "stl_diff_pct": 0.0010096718612739863,
+   "freecad_volume_diff_pct": 0.7494208646046774,
+   "faces": 6,
+   "size": [
+    235.0,
+    99.0,
+    1.0
+   ],
+   "material": "PETG",
+   "kg": 0.001200156602725425,
+   "mass_from": "volume x density",
+   "com": [
+    0.009111610807130428,
+    66.89563939769766,
+    1055.499999999937
+   ],
+   "stl_corner_to_solid_mm": 5.7574020837588295e-05,
+   "pass": true
+  },
+  {
+   "v": 13,
+   "part": "chest_line.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 935.0098179968409,
+   "mesh_change_pct": -0.008845371717702832,
+   "stl_mm3": 935.0148630713715,
+   "stl_diff_pct": 0.0005395744978820005,
+   "freecad_volume_diff_pct": 0.7523462803117775,
+   "faces": 6,
+   "size": [
+    235.0,
+    97.0,
+    1.0
+   ],
+   "material": "PETG",
+   "kg": 0.001187462468855988,
+   "mass_from": "volume x density",
+   "com": [
+    -0.008502872303330659,
+    -69.62141615317896,
+    1055.5000000006412
+   ],
+   "stl_corner_to_solid_mm": 5.1245295738446124e-05,
+   "pass": true
+  },
+  {
+   "v": 14,
+   "part": "chest_low.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 116485.49973724782,
+   "mesh_change_pct": 12.283484347688534,
+   "stl_mm3": 116486.17314859683,
+   "stl_diff_pct": 0.0005781074473132364,
+   "freecad_volume_diff_pct": 1.0830450539076608,
+   "faces": 35,
+   "size": [
+    238.0,
+    107.0,
+    117.1
+   ],
+   "material": "PETG",
+   "kg": 0.14793658466630472,
+   "mass_from": "volume x density",
+   "com": [
+    0.0012642566123394687,
+    71.0893990384218,
+    1002.16289924253
+   ],
+   "stl_corner_to_solid_mm": 5.701872099067274e-05,
+   "pass": true
+  },
+  {
+   "v": 15,
+   "part": "chest_low.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 69130.9056670175,
+   "mesh_change_pct": -0.005773467557446121,
+   "stl_mm3": 69128.86977050627,
+   "stl_diff_pct": -0.0029449874720977043,
+   "freecad_volume_diff_pct": 4.7898190050585265,
+   "faces": 16,
+   "size": [
+    238.0,
+    98.5,
+    63.0
+   ],
+   "material": "PETG",
+   "kg": 0.08779625019711222,
+   "mass_from": "volume x density",
+   "com": [
+    -0.0006216052101728185,
+    -65.72320909522394,
+    1025.3656065408654
+   ],
+   "stl_corner_to_solid_mm": 6.053391988244593e-05,
+   "pass": true
+  },
+  {
+   "v": 16,
+   "part": "chest_side.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 216967.91554496204,
+   "mesh_change_pct": -0.009720737070395558,
+   "stl_mm3": 216954.98054687833,
+   "stl_diff_pct": -0.005961710076451965,
+   "freecad_volume_diff_pct": 0.0026495181749686125,
+   "faces": 48,
+   "size": [
+    77.5,
+    120.0,
+    227.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.6096798426813433,
+   "mass_from": "volume x density",
+   "com": [
+    96.25063486547556,
+    -0.0007340664761020255,
+    1193.7893929667553
+   ],
+   "stl_corner_to_solid_mm": 6.46800205588539e-05,
+   "pass": true
+  },
+  {
+   "v": 17,
+   "part": "computer.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 313698.7144229708,
+   "mesh_change_pct": -0.00022782867689086217,
+   "stl_mm3": 313688.5148995862,
+   "stl_diff_pct": -0.0032513755765073427,
+   "freecad_volume_diff_pct": 9.971139944831009e-05,
+   "faces": 55,
+   "size": [
+    103.0,
+    34.8,
+    90.5
+   ],
+   "material": "6061-T6",
+   "kg": 0.176,
+   "mass_from": "stated",
+   "com": [
+    19.484077078514076,
+    17.563711951285033,
+    1171.257961460739
+   ],
+   "stl_corner_to_solid_mm": 5.710778978273986e-05,
+   "pass": true
+  },
+  {
+   "v": 18,
+   "part": "contactor.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 109243.9045223506,
+   "mesh_change_pct": -0.0006077261881731744,
+   "stl_mm3": 109235.02777566807,
+   "stl_diff_pct": -0.00812562194781874,
+   "freecad_volume_diff_pct": 0.00026543159825642704,
+   "faces": 14,
+   "size": [
+    44.0,
+    46.0,
+    62.0
+   ],
+   "material": "ABS",
+   "kg": 0.19,
+   "mass_from": "stated",
+   "com": [
+    47.999999999999865,
+    21.12697763426168,
+    1089.0607284337586
+   ],
+   "stl_corner_to_solid_mm": 8.854972997399257e-05,
+   "pass": true
+  },
+  {
+   "v": 19,
+   "part": "converter.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 392883.6112939042,
+   "mesh_change_pct": -0.00032361937174485433,
+   "stl_mm3": 392865.4450496651,
+   "stl_diff_pct": -0.004623823370808466,
+   "freecad_volume_diff_pct": 0.00014163511314890798,
+   "faces": 10,
+   "size": [
+    36.0,
+    68.0,
+    161.0
+   ],
+   "material": "6061-T6",
+   "kg": 0.6,
+   "mass_from": "stated",
+   "com": [
+    -53.99999999999983,
+    34.500000000000014,
+    1137.5000000000018
+   ],
+   "stl_corner_to_solid_mm": 5.7107789788662415e-05,
+   "pass": true
+  },
+  {
+   "v": 20,
+   "part": "crank.part",
+   "args": "flip: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 8351.442455626702,
+   "mesh_change_pct": -0.013492308050488955,
+   "stl_mm3": 8352.022918625762,
+   "stl_diff_pct": 0.0069504519984997515,
+   "freecad_volume_diff_pct": 0.0058961679428648495,
+   "faces": 18,
+   "size": [
+    13.3,
+    82.0,
+    38.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.02346755330031103,
+   "mass_from": "volume x density",
+   "com": [
+    2.361972160996971,
+    20.965194290406128,
+    -1.6578948437077203e-15
+   ],
+   "stl_corner_to_solid_mm": 6.398584314558566e-05,
+   "pass": true
+  },
+  {
+   "v": 21,
+   "part": "crank.part",
+   "args": "flip: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 8351.442455626708,
+   "mesh_change_pct": -0.013492308050555568,
+   "stl_mm3": 8352.021366037588,
+   "stl_diff_pct": 0.006931861339598555,
+   "freecad_volume_diff_pct": 0.0058961679428204405,
+   "faces": 18,
+   "size": [
+    13.3,
+    82.0,
+    38.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.02346755330031105,
+   "mass_from": "volume x density",
+   "com": [
+    -2.3619721609969457,
+    20.965194290406043,
+    -1.9301516145006993e-15
+   ],
+   "stl_corner_to_solid_mm": 5.511385807918228e-05,
+   "pass": true
+  },
+  {
+   "v": 22,
+   "part": "crank_screw.part",
+   "args": "flip: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 307.83745250540363,
+   "mesh_change_pct": -0.028896560680125027,
+   "stl_mm3": 307.49608631478617,
+   "stl_diff_pct": -0.11089170204573451,
+   "freecad_volume_diff_pct": 0.012548033412418391,
+   "faces": 3,
+   "size": [
+    2.0,
+    14.0,
+    14.0
+   ],
+   "material": "PETG",
+   "kg": 0.0003909535646818626,
+   "mass_from": "volume x density",
+   "com": [
+    5.099999999999944,
+    -1.961948815781223e-16,
+    -1.1622811094041257e-15
+   ],
+   "stl_corner_to_solid_mm": 5.444335970919951e-05,
+   "pass": true
+  },
+  {
+   "v": 23,
+   "part": "crank_screw.part",
+   "args": "flip: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 307.8374525054037,
+   "mesh_change_pct": -0.028896560680147232,
+   "stl_mm3": 307.49608631478606,
+   "stl_diff_pct": -0.11089170204579002,
+   "freecad_volume_diff_pct": 0.012548033412373982,
+   "faces": 3,
+   "size": [
+    2.0,
+    14.0,
+    14.0
+   ],
+   "material": "PETG",
+   "kg": 0.00039095356468186267,
+   "mass_from": "volume x density",
+   "com": [
+    -5.099999999999965,
+    4.904872039453057e-17,
+    2.354270956620747e-16
+   ],
+   "stl_corner_to_solid_mm": 5.444335970919951e-05,
+   "pass": true
+  },
+  {
+   "v": 24,
+   "part": "dowel.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 201.0367036769983,
+   "mesh_change_pct": -0.028896560680113925,
+   "stl_mm3": 200.3128038269315,
+   "stl_diff_pct": -0.360083425974711,
+   "freecad_volume_diff_pct": 0.012548033412351778,
+   "faces": 3,
+   "size": [
+    4.0,
+    16.0,
+    4.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.0016082936294159861,
+   "mass_from": "volume x density",
+   "com": [
+    9.885255665910563e-17,
+    -3.653678853947725e-15,
+    -1.1489366200384003e-16
+   ],
+   "stl_corner_to_solid_mm": 4.2602046266417567e-05,
+   "pass": true
+  },
+  {
+   "v": 25,
+   "part": "elbow_cap.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 405.685785624868,
+   "mesh_change_pct": -0.028896560918922898,
+   "stl_mm3": 405.4753118699455,
+   "stl_diff_pct": -0.05188097842726558,
+   "freecad_volume_diff_pct": 0.01254803300008156,
+   "faces": 4,
+   "size": [
+    1.8,
+    24.0,
+    24.0
+   ],
+   "material": "PETG",
+   "kg": 0.0005152209477435824,
+   "mass_from": "volume x density",
+   "com": [
+    251.89999999973534,
+    -1.0165205699249376e-11,
+    954.9999999989437
+   ],
+   "stl_corner_to_solid_mm": 4.320825555351343e-05,
+   "pass": true
+  },
+  {
+   "v": 26,
+   "part": "elbow_sleeve.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 10245.072545540432,
+   "mesh_change_pct": -0.03793468464008409,
+   "stl_mm3": 10244.944384134546,
+   "stl_diff_pct": -0.001250956548293214,
+   "freecad_volume_diff_pct": 0.012900903182000434,
+   "faces": 6,
+   "size": [
+    37.0,
+    47.4,
+    90.83
+   ],
+   "material": "PETG",
+   "kg": 0.013011242132836349,
+   "mass_from": "volume x density",
+   "com": [
+    -1.2916597566267455e-14,
+    32.56453096219585,
+    -6.988635787216971
+   ],
+   "stl_corner_to_solid_mm": 0.005089845758070757,
+   "pass": true
+  },
+  {
+   "v": 27,
+   "part": "elbow_sleeve.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 10245.072545540468,
+   "mesh_change_pct": -0.037934684640150707,
+   "stl_mm3": 10244.944384134504,
+   "stl_diff_pct": -0.0012509565490592678,
+   "freecad_volume_diff_pct": 0.012900903181511936,
+   "faces": 6,
+   "size": [
+    37.0,
+    47.4,
+    90.83
+   ],
+   "material": "PETG",
+   "kg": 0.013011242132836394,
+   "mass_from": "volume x density",
+   "com": [
+    -5.2376581196548256e-15,
+    -32.56453096219596,
+    -6.988635787216891
+   ],
+   "stl_corner_to_solid_mm": 5.143720838346741e-05,
+   "pass": true
+  },
+  {
+   "v": 28,
+   "part": "estop.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 21077.441901135375,
+   "mesh_change_pct": -0.028896560680258254,
+   "stl_mm3": 21057.765825742306,
+   "stl_diff_pct": -0.0933513444627665,
+   "freecad_volume_diff_pct": 0.012548033412018711,
+   "faces": 5,
+   "size": [
+    30.0,
+    46.0,
+    30.0
+   ],
+   "material": "ABS",
+   "kg": 0.02192053957718079,
+   "mass_from": "volume x density",
+   "com": [
+    -3.6871800017776535e-14,
+    87.98360655737663,
+    1169.9999999999916
+   ],
+   "stl_corner_to_solid_mm": 8.120944684254767e-05,
+   "pass": true
+  },
+  {
+   "v": 29,
+   "part": "eyes.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 52649.47688456251,
+   "mesh_change_pct": -0.0057205289648365465,
+   "stl_mm3": 52640.2608868905,
+   "stl_diff_pct": -0.017504443001803427,
+   "freecad_volume_diff_pct": 0.002504599394059781,
+   "faces": 18,
+   "size": [
+    90.0,
+    25.0,
+    25.0
+   ],
+   "material": "6061-T6",
+   "kg": 0.072,
+   "mass_from": "stated",
+   "com": [
+    -0.014497983257677186,
+    -69.38884879504447,
+    1425.000000000079
+   ],
+   "stl_corner_to_solid_mm": 4.829529634690592e-05,
+   "pass": true
+  },
+  {
+   "v": 30,
+   "part": "fan.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 38012.506514287896,
+   "mesh_change_pct": 0.040665008724616314,
+   "stl_mm3": 38023.56444891616,
+   "stl_diff_pct": 0.02909025381976349,
+   "freecad_volume_diff_pct": -0.017034599485210578,
+   "faces": 25,
+   "size": [
+    60.0,
+    25.0,
+    60.0
+   ],
+   "material": "ABS",
+   "kg": 0.076,
+   "mass_from": "stated",
+   "com": [
+    -1.3083013733526128e-05,
+    74.63053185126874,
+    1094.0000130830222
+   ],
+   "stl_corner_to_solid_mm": 9.012674496298003e-05,
+   "pass": true
+  },
+  {
+   "v": 31,
+   "part": "finger_link.part",
+   "args": "reach: 26, root: 6",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 3773.052810486679,
+   "mesh_change_pct": -0.006140125020381859,
+   "stl_mm3": 3771.406887501828,
+   "stl_diff_pct": -0.04362311018484277,
+   "freecad_volume_diff_pct": 0.002684719148215997,
+   "faces": 29,
+   "size": [
+    14.0,
+    16.0,
+    37.0
+   ],
+   "material": "PETG",
+   "kg": 0.004791777069318081,
+   "mass_from": "volume x density",
+   "com": [
+    1.4442628263899512e-15,
+    -7.195456861143004e-16,
+    -14.230663809192208
+   ],
+   "stl_corner_to_solid_mm": 5.509575888448266e-05,
+   "pass": true
+  },
+  {
+   "v": 32,
+   "part": "finger_link.part",
+   "args": "reach: 28, root: 6",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 4205.648678616783,
+   "mesh_change_pct": -0.0047059754505696105,
+   "stl_mm3": 4204.269317683534,
+   "stl_diff_pct": -0.03279781642872015,
+   "freecad_volume_diff_pct": 0.002037048522263163,
+   "faces": 25,
+   "size": [
+    14.0,
+    16.0,
+    39.0
+   ],
+   "material": "PETG",
+   "kg": 0.005341173821843314,
+   "mass_from": "volume x density",
+   "com": [
+    5.899707445309493e-16,
+    6.301292766688857e-16,
+    -15.225194246581239
+   ],
+   "stl_corner_to_solid_mm": 5.509575888448266e-05,
+   "pass": true
+  },
+  {
+   "v": 33,
+   "part": "finger_link.part",
+   "args": "reach: 34, root: 6",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 5549.648678616784,
+   "mesh_change_pct": -0.003566294117252067,
+   "stl_mm3": 5548.269286860613,
+   "stl_diff_pct": -0.024855478897001237,
+   "freecad_volume_diff_pct": 0.0015437212194990835,
+   "faces": 25,
+   "size": [
+    14.0,
+    16.0,
+    45.0
+   ],
+   "material": "PETG",
+   "kg": 0.007048053821843315,
+   "mass_from": "volume x density",
+   "com": [
+    8.864341703410671e-16,
+    -2.6026875549847175e-16,
+    -18.16885682567664
+   ],
+   "stl_corner_to_solid_mm": 5.509575888448266e-05,
+   "pass": true
+  },
+  {
+   "v": 34,
+   "part": "finger_link.part",
+   "args": "reach: 36",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 7310.932380031626,
+   "mesh_change_pct": -0.003958225970257523,
+   "stl_mm3": 7309.477396616166,
+   "stl_diff_pct": -0.01990147548669441,
+   "freecad_volume_diff_pct": 0.0017112118321005454,
+   "faces": 21,
+   "size": [
+    14.0,
+    16.0,
+    47.0
+   ],
+   "material": "PETG",
+   "kg": 0.009284884122640166,
+   "mass_from": "volume x density",
+   "com": [
+    9.836616105818981e-16,
+    1.4983593721154536e-15,
+    -16.172633870551888
+   ],
+   "stl_corner_to_solid_mm": 5.509575888485191e-05,
+   "pass": true
+  },
+  {
+   "v": 35,
+   "part": "finger_link.part",
+   "args": "reach: 40",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 8206.932380031627,
+   "mesh_change_pct": -0.0035260827156213814,
+   "stl_mm3": 8205.477396616181,
+   "stl_diff_pct": -0.017728712118869616,
+   "freecad_volume_diff_pct": 0.0015243885794768985,
+   "faces": 21,
+   "size": [
+    14.0,
+    16.0,
+    51.0
+   ],
+   "material": "PETG",
+   "kg": 0.010422804122640164,
+   "mass_from": "volume x density",
+   "com": [
+    2.816586781966037e-16,
+    2.070616144366788e-15,
+    -18.160460190594367
+   ],
+   "stl_corner_to_solid_mm": 0.007206320262932183,
+   "pass": true
+  },
+  {
+   "v": 36,
+   "part": "finger_link.part",
+   "args": "reach: 42",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 8654.932380031627,
+   "mesh_change_pct": -0.003343564240931851,
+   "stl_mm3": 8653.47744135533,
+   "stl_diff_pct": -0.016810514656984132,
+   "freecad_volume_diff_pct": 0.0014454825806975435,
+   "faces": 21,
+   "size": [
+    14.0,
+    16.0,
+    53.0
+   ],
+   "material": "PETG",
+   "kg": 0.010991764122640166,
+   "mass_from": "volume x density",
+   "com": [
+    3.20434290383619e-17,
+    2.544399631723858e-15,
+    -19.155318558801152
+   ],
+   "stl_corner_to_solid_mm": 5.509575888485191e-05,
+   "pass": true
+  },
+  {
+   "v": 37,
+   "part": "finger_motor.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 4692.95055145993,
+   "mesh_change_pct": -0.028896560680125027,
+   "stl_mm3": 4682.997512827568,
+   "stl_diff_pct": -0.21208488185039398,
+   "freecad_volume_diff_pct": 0.012548033412373982,
+   "faces": 11,
+   "size": [
+    12.0,
+    12.0,
+    45.0
+   ],
+   "material": "1018 steel",
+   "kg": 0.036933520839989645,
+   "mass_from": "volume x density",
+   "com": [
+    -4.63682091768123e-16,
+    1.890687386434102e-16,
+    -5.0170682730921445
+   ],
+   "stl_corner_to_solid_mm": 6.215548291295704e-05,
+   "pass": true
+  },
+  {
+   "v": 38,
+   "part": "finger_tip.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 3279.0393163221693,
+   "mesh_change_pct": -0.01996372144293934,
+   "stl_mm3": 3276.075351334737,
+   "stl_diff_pct": -0.0903912610220381,
+   "freecad_volume_diff_pct": 0.0090508111327825,
+   "faces": 20,
+   "size": [
+    14.0,
+    15.0,
+    29.0
+   ],
+   "material": "TPU 95A",
+   "kg": 0.0039676375727498246,
+   "mass_from": "volume x density",
+   "com": [
+    9.061883522671385e-07,
+    4.397402501536884e-12,
+    -12.170887427679979
+   ],
+   "stl_corner_to_solid_mm": 4.3977712281703646e-05,
+   "pass": true
+  },
+  {
+   "v": 39,
+   "part": "foot.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 187272.31252749008,
+   "mesh_change_pct": -0.0035181252414751008,
+   "stl_mm3": 187272.71316738767,
+   "stl_diff_pct": 0.00021393439968431238,
+   "freecad_volume_diff_pct": 0.001571810246669969,
+   "faces": 68,
+   "size": [
+    86.0,
+    176.0,
+    97.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.5262351982022472,
+   "mass_from": "volume x density",
+   "com": [
+    118.00000000000034,
+    -2.9817805296886144,
+    32.48091109290305
+   ],
+   "stl_corner_to_solid_mm": 5.635015875574048e-05,
+   "pass": true
+  },
+  {
+   "v": 40,
+   "part": "foot_cover.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 15937.100990195933,
+   "mesh_change_pct": -0.07811516952228592,
+   "stl_mm3": 15936.302569182628,
+   "stl_diff_pct": -0.005009825901192144,
+   "freecad_volume_diff_pct": 5.118879318762382,
+   "faces": 20,
+   "size": [
+    90.64,
+    84.0,
+    30.0
+   ],
+   "material": "PETG",
+   "kg": 0.020240118257548834,
+   "mass_from": "volume x density",
+   "com": [
+    118.00003318614938,
+    43.2898694791584,
+    35.568533681996165
+   ],
+   "stl_corner_to_solid_mm": 7.06929563322774e-05,
+   "pass": true
+  },
+  {
+   "v": 41,
+   "part": "foot_cover.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 22382.35533388963,
+   "mesh_change_pct": -0.06629095334754753,
+   "stl_mm3": 22381.227403676963,
+   "stl_diff_pct": -0.005039372290549515,
+   "freecad_volume_diff_pct": 1.2292204040111443,
+   "faces": 18,
+   "size": [
+    90.66,
+    96.0,
+    30.0
+   ],
+   "material": "PETG",
+   "kg": 0.02842559127403983,
+   "mass_from": "volume x density",
+   "com": [
+    118.00030177706556,
+    -54.97650112216577,
+    38.91785779759906
+   ],
+   "stl_corner_to_solid_mm": 6.322371824591846e-05,
+   "pass": true
+  },
+  {
+   "v": 42,
+   "part": "foot_sole.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 122005.22468083512,
+   "mesh_change_pct": -0.004555299857367245,
+   "stl_mm3": 122001.39741070096,
+   "stl_diff_pct": -0.003136972325712417,
+   "freecad_volume_diff_pct": 0.001990200526202912,
+   "faces": 86,
+   "size": [
+    92.0,
+    180.0,
+    10.0
+   ],
+   "material": "TPU 95A",
+   "kg": 0.1476263218638105,
+   "mass_from": "volume x density",
+   "com": [
+    118.00000000000048,
+    -9.463148985977705,
+    4.7419453263929645
+   ],
+   "stl_corner_to_solid_mm": 5.2338408847768635e-05,
+   "pass": true
+  },
+  {
+   "v": 43,
+   "part": "forearm.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 160001.48440600012,
+   "mesh_change_pct": -0.014016517241755011,
+   "stl_mm3": 159992.20531804094,
+   "stl_diff_pct": -0.005799376170556592,
+   "freecad_volume_diff_pct": 0.006774679267285144,
+   "faces": 48,
+   "size": [
+    62.0,
+    62.0,
+    184.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.4496041711808604,
+   "mass_from": "volume x density",
+   "com": [
+    221.75475608762832,
+    0.0001400867522412319,
+    866.0210674007462
+   ],
+   "stl_corner_to_solid_mm": 0.008181361222591086,
+   "pass": true
+  },
+  {
+   "v": 44,
+   "part": "forearm_cover.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 84937.29186679082,
+   "mesh_change_pct": -0.030683368372219633,
+   "stl_mm3": 84936.85248593906,
+   "stl_diff_pct": -0.0005173002836644791,
+   "freecad_volume_diff_pct": -7.988498833062274,
+   "faces": 45,
+   "size": [
+    79.14,
+    86.2,
+    182.0
+   ],
+   "material": "PETG",
+   "kg": 0.10787036067082434,
+   "mass_from": "volume x density",
+   "com": [
+    213.9698720546261,
+    1.3249982659533142,
+    874.3256562290239
+   ],
+   "stl_corner_to_solid_mm": 5.3142093407852214e-05,
+   "pass": true
+  },
+  {
+   "v": 45,
+   "part": "forearm_side.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 31625.411550212477,
+   "mesh_change_pct": -0.011609562924497219,
+   "stl_mm3": 31622.79184116118,
+   "stl_diff_pct": -0.008283557186716806,
+   "freecad_volume_diff_pct": 0.005198107479142955,
+   "faces": 11,
+   "size": [
+    6.5,
+    58.0,
+    103.99
+   ],
+   "material": "7075-T6",
+   "kg": 0.08886740645609706,
+   "mass_from": "volume x density",
+   "com": [
+    187.25000000000182,
+    2.0542090478251433e-13,
+    932.886914009608
+   ],
+   "stl_corner_to_solid_mm": 4.551855850272454e-05,
+   "pass": true
+  },
+  {
+   "v": 46,
+   "part": "hand_back.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 31260.65693062148,
+   "mesh_change_pct": -0.0040364584068419695,
+   "stl_mm3": 31258.53420711165,
+   "stl_diff_pct": -0.0067903995573104226,
+   "freecad_volume_diff_pct": 0.0019346238927520076,
+   "faces": 27,
+   "size": [
+    6.0,
+    80.0,
+    82.0
+   ],
+   "material": "PETG",
+   "kg": 0.03970103430188928,
+   "mass_from": "volume x density",
+   "com": [
+    230.68030488793335,
+    -4.689225297821927e-12,
+    694.9999999999818
+   ],
+   "stl_corner_to_solid_mm": 0.0007451460517647868,
+   "pass": true
+  },
+  {
+   "v": 47,
+   "part": "hand_driver.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 14918.400000000169,
+   "mesh_change_pct": 0.0,
+   "stl_mm3": 14918.399230957031,
+   "stl_diff_pct": -5.154997440026676e-06,
+   "freecad_volume_diff_pct": -1.1435297153639112e-12,
+   "faces": 6,
+   "size": [
+    24.0,
+    14.8,
+    42.0
+   ],
+   "material": "FR4",
+   "kg": 0.015,
+   "mass_from": "stated",
+   "com": [
+    213.9999999999994,
+    -25.599999999999948,
+    1074.9999999999961
+   ],
+   "stl_corner_to_solid_mm": 0.0,
+   "pass": true
+  },
+  {
+   "v": 48,
+   "part": "head_cover.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 189390.2563364813,
+   "mesh_change_pct": -0.000710508520940234,
+   "stl_mm3": 189409.7484436878,
+   "stl_diff_pct": 0.010292032749492641,
+   "freecad_volume_diff_pct": -2.4283060753944263,
+   "faces": 13,
+   "size": [
+    148.47,
+    186.76,
+    165.0
+   ],
+   "material": "PETG",
+   "kg": 0.24052562554733126,
+   "mass_from": "volume x density",
+   "com": [
+    0.0004203355917225268,
+    6.104699381916393,
+    1428.2298856322714
+   ],
+   "stl_corner_to_solid_mm": 8.746248757273299e-05,
+   "pass": true
+  },
+  {
+   "v": 49,
+   "part": "head_frame.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 40448.74918333311,
+   "mesh_change_pct": -0.005415727168500695,
+   "stl_mm3": 40447.96630357342,
+   "stl_diff_pct": -0.0019354857084485921,
+   "freecad_volume_diff_pct": 0.0023736015957620538,
+   "faces": 33,
+   "size": [
+    75.96,
+    50.0,
+    72.0
+   ],
+   "material": "PA12",
+   "kg": 0.04085323667516644,
+   "mass_from": "volume x density",
+   "com": [
+    8.211075051706816,
+    -5.270187358221456,
+    1380.064022776334
+   ],
+   "stl_corner_to_solid_mm": 6.619223672656217e-05,
+   "pass": true
+  },
+  {
+   "v": 50,
+   "part": "head_side.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 7846.254022388988,
+   "mesh_change_pct": -0.011284519263232706,
+   "stl_mm3": 7845.111258376345,
+   "stl_diff_pct": -0.014564453424303903,
+   "freecad_volume_diff_pct": 0.005011524721454386,
+   "faces": 11,
+   "size": [
+    4.6,
+    34.0,
+    62.0
+   ],
+   "material": "PA12",
+   "kg": 0.007924716562612878,
+   "mass_from": "volume x density",
+   "com": [
+    -28.500000000000075,
+    -1.4722591886435248e-13,
+    1358.3651827200144
+   ],
+   "stl_corner_to_solid_mm": 0.0011693149549372782,
+   "pass": true
+  },
+  {
+   "v": 51,
+   "part": "hinge_pin.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 10847.23100807935,
+   "mesh_change_pct": -0.02592689722992203,
+   "stl_mm3": 10827.39493555874,
+   "stl_diff_pct": -0.18286761391765882,
+   "freecad_volume_diff_pct": 0.011316432475005911,
+   "faces": 6,
+   "size": [
+    92.0,
+    18.0,
+    18.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.0867778480646348,
+   "mass_from": "volume x density",
+   "com": [
+    -1.3737311008042372,
+    5.3713548326985216e-14,
+    959.9999999005613
+   ],
+   "stl_corner_to_solid_mm": 6.451298884237015e-05,
+   "pass": true
+  },
+  {
+   "v": 52,
+   "part": "hinge_washer.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 786.3801960204873,
+   "mesh_change_pct": -0.0288965606536129,
+   "stl_mm3": 785.9112195956169,
+   "stl_diff_pct": -0.059637364628928324,
+   "freecad_volume_diff_pct": 0.012548033418968707,
+   "faces": 4,
+   "size": [
+    2.4,
+    24.0,
+    24.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.0062910415681638986,
+   "mass_from": "volume x density",
+   "com": [
+    -39.40000000000049,
+    8.825292458147988e-13,
+    960.0000000000167
+   ],
+   "stl_corner_to_solid_mm": 7.008769137529623e-05,
+   "pass": true
+  },
+  {
+   "v": 53,
+   "part": "hip_back.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 43646.27615309038,
+   "mesh_change_pct": -0.008595215183393456,
+   "stl_mm3": 43647.224766451865,
+   "stl_diff_pct": 0.0021734119038274713,
+   "freecad_volume_diff_pct": 0.003810894342737292,
+   "faces": 13,
+   "size": [
+    72.0,
+    7.0,
+    102.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.12264603599018396,
+   "mass_from": "volume x density",
+   "com": [
+    117.99999999999957,
+    33.99999999999995,
+    782.3734461076813
+   ],
+   "stl_corner_to_solid_mm": 5.274496132868098e-05,
+   "pass": true
+  },
+  {
+   "v": 54,
+   "part": "hip_band.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 26560.7804403154,
+   "mesh_change_pct": -0.008321983622738838,
+   "stl_mm3": 26561.260889740708,
+   "stl_diff_pct": 0.0018088678771510658,
+   "freecad_volume_diff_pct": 0.004315353830564028,
+   "faces": 12,
+   "size": [
+    107.0,
+    68.99,
+    60.0
+   ],
+   "material": "PETG",
+   "kg": 0.03373219115920056,
+   "mass_from": "volume x density",
+   "com": [
+    19.037610564284936,
+    46.584874991437445,
+    -14.910316714917483
+   ],
+   "stl_corner_to_solid_mm": 6.853097074954753e-05,
+   "pass": true
+  },
+  {
+   "v": 55,
+   "part": "hip_band.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 26560.780440315255,
+   "mesh_change_pct": -0.008321983621972784,
+   "stl_mm3": 26561.259831651856,
+   "stl_diff_pct": 0.001804884226497272,
+   "freecad_volume_diff_pct": 0.0043142642298876765,
+   "faces": 12,
+   "size": [
+    107.0,
+    68.99,
+    60.0
+   ],
+   "material": "PETG",
+   "kg": 0.03373219115920037,
+   "mass_from": "volume x density",
+   "com": [
+    19.037610564284037,
+    -46.58487499143859,
+    -14.910316714918146
+   ],
+   "stl_corner_to_solid_mm": 7.25839734781974e-05,
+   "pass": true
+  },
+  {
+   "v": 56,
+   "part": "hip_bracket.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 79858.59537346568,
+   "mesh_change_pct": -0.005656410322718575,
+   "stl_mm3": 79870.90838727241,
+   "stl_diff_pct": 0.015418520384868906,
+   "freecad_volume_diff_pct": 0.002505769227645338,
+   "faces": 56,
+   "size": [
+    82.0,
+    68.0,
+    102.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.22440265299943857,
+   "mass_from": "volume x density",
+   "com": [
+    117.99999999999797,
+    -21.53287347434409,
+    766.6832362534385
+   ],
+   "stl_corner_to_solid_mm": 0.00655286043433759,
+   "pass": true
+  },
+  {
+   "v": 57,
+   "part": "hip_dome.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 29408.222879734793,
+   "mesh_change_pct": -0.1260068081913368,
+   "stl_mm3": 29411.330313977738,
+   "stl_diff_pct": 0.010566548871904224,
+   "freecad_volume_diff_pct": 0.00727950031895741,
+   "faces": 9,
+   "size": [
+    119.66,
+    72.16,
+    64.6
+   ],
+   "material": "PETG",
+   "kg": 0.03734844305726319,
+   "mass_from": "volume x density",
+   "com": [
+    10.53835162488969,
+    36.02749670706157,
+    42.311670586564475
+   ],
+   "stl_corner_to_solid_mm": 6.870712617658195e-05,
+   "pass": true
+  },
+  {
+   "v": 58,
+   "part": "hip_dome.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 29408.222879734734,
+   "mesh_change_pct": -0.12600680819172538,
+   "stl_mm3": 29411.374353596028,
+   "stl_diff_pct": 0.010716301607827106,
+   "freecad_volume_diff_pct": 0.006014166301127055,
+   "faces": 9,
+   "size": [
+    119.66,
+    72.16,
+    64.6
+   ],
+   "material": "PETG",
+   "kg": 0.037348443057263106,
+   "mass_from": "volume x density",
+   "com": [
+    10.538351624891451,
+    -36.027496707062674,
+    42.311670586567594
+   ],
+   "stl_corner_to_solid_mm": 5.391520037305366e-05,
+   "pass": true
+  },
+  {
+   "v": 59,
+   "part": "hip_yoke.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 126422.47851327347,
+   "mesh_change_pct": -0.006717285324031597,
+   "stl_mm3": 126432.60790867852,
+   "stl_diff_pct": 0.008012337302809591,
+   "freecad_volume_diff_pct": -0.000340714935875841,
+   "faces": 74,
+   "size": [
+    116.5,
+    74.0,
+    116.99
+   ],
+   "material": "7075-T6",
+   "kg": 0.35524716462229844,
+   "mass_from": "volume x density",
+   "com": [
+    110.02673617823152,
+    -6.011819556584727,
+    799.9994533407944
+   ],
+   "stl_corner_to_solid_mm": 0.007286483955361398,
+   "pass": true
+  },
+  {
+   "v": 60,
+   "part": "imu.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 1269.5199999999654,
+   "mesh_change_pct": 0.0,
+   "stl_mm3": 1269.5944149770755,
+   "stl_diff_pct": 0.005861662448025662,
+   "freecad_volume_diff_pct": -2.708944180085382e-12,
+   "faces": 11,
+   "size": [
+    25.4,
+    30.5,
+    2.8
+   ],
+   "material": "FR4",
+   "kg": 0.005,
+   "mass_from": "stated",
+   "com": [
+    2.0011299526094362e-13,
+    58.00000000000026,
+    1049.0330833700482
+   ],
+   "stl_corner_to_solid_mm": 0.0,
+   "pass": true
+  },
+  {
+   "v": 61,
+   "part": "knee_cap.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 588.0323582556939,
+   "mesh_change_pct": -0.028896560718094655,
+   "stl_mm3": 587.8185020998566,
+   "stl_diff_pct": -0.03636809315591405,
+   "freecad_volume_diff_pct": 0.01254803333241572,
+   "faces": 4,
+   "size": [
+    1.8,
+    30.0,
+    30.0
+   ],
+   "material": "PETG",
+   "kg": 0.0007468010949847313,
+   "mass_from": "volume x density",
+   "com": [
+    162.49999999996768,
+    -3.979016716777359e-12,
+    439.99999999989916
+   ],
+   "stl_corner_to_solid_mm": 5.5949895648033206e-05,
+   "pass": true
+  },
+  {
+   "v": 62,
+   "part": "knee_sleeve.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 18576.627190574218,
+   "mesh_change_pct": -0.045498643544794604,
+   "stl_mm3": 18575.13651685759,
+   "stl_diff_pct": -0.008024458376298949,
+   "freecad_volume_diff_pct": 0.005282275263551739,
+   "faces": 6,
+   "size": [
+    52.0,
+    61.0,
+    116.64
+   ],
+   "material": "PETG",
+   "kg": 0.023592316532029256,
+   "mass_from": "volume x density",
+   "com": [
+    7.050108489110147e-15,
+    42.17598086009065,
+    -9.221617375308066
+   ],
+   "stl_corner_to_solid_mm": 0.0006285971525057885,
+   "pass": true
+  },
+  {
+   "v": 63,
+   "part": "knee_sleeve.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 18576.627190574203,
+   "mesh_change_pct": -0.045498643544905626,
+   "stl_mm3": 18575.21788296918,
+   "stl_diff_pct": -0.007586455768127109,
+   "freecad_volume_diff_pct": 0.005282275263351899,
+   "faces": 6,
+   "size": [
+    52.0,
+    61.0,
+    116.64
+   ],
+   "material": "PETG",
+   "kg": 0.02359231653202924,
+   "mass_from": "volume x density",
+   "com": [
+    -6.707394882000631e-15,
+    -42.175980860090256,
+    -9.22161737530797
+   ],
+   "stl_corner_to_solid_mm": 0.00952355891304835,
+   "pass": true
+  },
+  {
+   "v": 64,
+   "part": "knuckle_bolt.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 1388.795582710155,
+   "mesh_change_pct": -0.029545256515373097,
+   "stl_mm3": 1380.8540591202411,
+   "stl_diff_pct": -0.5718281141430803,
+   "freecad_volume_diff_pct": 0.012829722803164856,
+   "faces": 16,
+   "size": [
+    7.6,
+    93.8,
+    7.6
+   ],
+   "material": "304 stainless",
+   "kg": 0.01111036466168124,
+   "mass_from": "volume x density",
+   "com": [
+    214.00000000002203,
+    3.001359213901306,
+    646.0000000000516
+   ],
+   "stl_corner_to_solid_mm": 6.542857024564874e-05,
+   "pass": true
+  },
+  {
+   "v": 65,
+   "part": "load_cell.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 7583.491498120558,
+   "mesh_change_pct": -0.0012588956406878182,
+   "stl_mm3": 7582.469636353693,
+   "stl_diff_pct": -0.013474819179504216,
+   "freecad_volume_diff_pct": 0.000550967717471984,
+   "faces": 10,
+   "size": [
+    33.6,
+    33.6,
+    6.8
+   ],
+   "material": "1018 steel",
+   "kg": 0.018,
+   "mass_from": "stated",
+   "com": [
+    -4.384503803839472e-15,
+    -1.0212862797702799e-16,
+    3.4000000000000106
+   ],
+   "stl_corner_to_solid_mm": 4.888470128526693e-05,
+   "pass": true
+  },
+  {
+   "v": 66,
+   "part": "motor_ring.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 24841.722521248194,
+   "mesh_change_pct": -0.029636066002547423,
+   "stl_mm3": 24845.41432898927,
+   "stl_diff_pct": 0.014861319451253685,
+   "freecad_volume_diff_pct": 0.009258856417737604,
+   "faces": 36,
+   "size": [
+    120.0,
+    120.0,
+    3.5
+   ],
+   "material": "7075-T6",
+   "kg": 0.06980524028470743,
+   "mass_from": "volume x density",
+   "com": [
+    -2.3311463679518101e-07,
+    -2.641167934011006e-14,
+    -0.7694103742266513
+   ],
+   "stl_corner_to_solid_mm": 0.009245939167488514,
+   "pass": true
+  },
+  {
+   "v": 67,
+   "part": "motor_spacer.part",
+   "args": "long: 14",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 20596.964179347247,
+   "mesh_change_pct": -0.028896560679825267,
+   "stl_mm3": 20596.739521239535,
+   "stl_diff_pct": -0.0010907340798227416,
+   "freecad_volume_diff_pct": 0.012548033412440596,
+   "faces": 5,
+   "size": [
+    79.0,
+    79.0,
+    14.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.05787746934396576,
+   "mass_from": "volume x density",
+   "com": [
+    -0.172532432317056,
+    -0.14477150055514687,
+    -39.00000000000116
+   ],
+   "stl_corner_to_solid_mm": 0.0018101476762818886,
+   "pass": true
+  },
+  {
+   "v": 68,
+   "part": "motor_spacer.part",
+   "args": "long: 15",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 22068.17590644349,
+   "mesh_change_pct": -0.0288965606799918,
+   "stl_mm3": 22067.935201327968,
+   "stl_diff_pct": -0.0010907340803334442,
+   "freecad_volume_diff_pct": 0.012548033412396187,
+   "faces": 5,
+   "size": [
+    79.0,
+    79.0,
+    15.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.0620115742971062,
+   "mass_from": "volume x density",
+   "com": [
+    -0.17253243231703952,
+    -0.1447715005551344,
+    -39.49999999999958
+   ],
+   "stl_corner_to_solid_mm": 0.0018101476762818886,
+   "pass": true
+  },
+  {
+   "v": 69,
+   "part": "neck_mount.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 124455.45547378088,
+   "mesh_change_pct": -0.0046115044077699174,
+   "stl_mm3": 124449.01992314689,
+   "stl_diff_pct": -0.005170967081746802,
+   "freecad_volume_diff_pct": 0.0017135419374536554,
+   "faces": 36,
+   "size": [
+    156.0,
+    58.0,
+    35.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.3497198298813242,
+   "mass_from": "volume x density",
+   "com": [
+    -5.4371052521456665e-05,
+    2.5998732357523913e-05,
+    1264.6540334831245
+   ],
+   "stl_corner_to_solid_mm": 0.00776202565197091,
+   "pass": true
+  },
+  {
+   "v": 70,
+   "part": "neck_yoke.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 36467.578625813316,
+   "mesh_change_pct": -0.010637321911899367,
+   "stl_mm3": 36465.32186650531,
+   "stl_diff_pct": -0.006188399101469955,
+   "freecad_volume_diff_pct": 0.007566958709204208,
+   "faces": 52,
+   "size": [
+    55.6,
+    52.0,
+    59.0
+   ],
+   "material": "PA12",
+   "kg": 0.03683225441207145,
+   "mass_from": "volume x density",
+   "com": [
+    -6.253702229692726,
+    -0.00020057528866555577,
+    1333.7528425700725
+   ],
+   "stl_corner_to_solid_mm": 0.008249297181871628,
+   "pass": true
+  },
+  {
+   "v": 71,
+   "part": "palm.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 95534.16677116897,
+   "mesh_change_pct": -0.001555049405721487,
+   "stl_mm3": 95532.72105739324,
+   "stl_diff_pct": -0.0015132950070051443,
+   "freecad_volume_diff_pct": 0.0006704835421977862,
+   "faces": 93,
+   "size": [
+    32.0,
+    98.8,
+    140.0
+   ],
+   "material": "PA12",
+   "kg": 0.09648950843888066,
+   "mass_from": "volume x density",
+   "com": [
+    210.33394960362966,
+    -2.6348621112280144,
+    700.492205561857
+   ],
+   "stl_corner_to_solid_mm": 5.5476982899554074e-05,
+   "pass": true
+  },
+  {
+   "v": 72,
+   "part": "palm_ear.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 6245.884284746608,
+   "mesh_change_pct": -0.006022499464830577,
+   "stl_mm3": 6245.9347340628,
+   "stl_diff_pct": 0.0008077209549872677,
+   "freecad_volume_diff_pct": 0.0025763355290919776,
+   "faces": 11,
+   "size": [
+    30.0,
+    13.0,
+    43.9
+   ],
+   "material": "PA12",
+   "kg": 0.0063083431275940734,
+   "mass_from": "volume x density",
+   "com": [
+    214.0000000000045,
+    29.611039110380062,
+    753.2478506235644
+   ],
+   "stl_corner_to_solid_mm": 4.907717899104506e-05,
+   "pass": true
+  },
+  {
+   "v": 73,
+   "part": "pelvis.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 414106.52901565505,
+   "mesh_change_pct": -0.01748822983853593,
+   "stl_mm3": 414104.48798031715,
+   "stl_diff_pct": -0.0004928768794654204,
+   "freecad_volume_diff_pct": 0.0039264558882701195,
+   "faces": 76,
+   "size": [
+    115.0,
+    120.0,
+    176.0
+   ],
+   "material": "7075-T6",
+   "kg": 1.1636393465339907,
+   "mass_from": "volume x density",
+   "com": [
+    1.2988842993767005e-07,
+    6.492155695521808e-06,
+    833.3993805543965
+   ],
+   "stl_corner_to_solid_mm": 8.484934613629324e-05,
+   "pass": true
+  },
+  {
+   "v": 74,
+   "part": "pelvis_belt.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 57868.52841685503,
+   "mesh_change_pct": -0.02308987649303207,
+   "stl_mm3": 57870.41134450981,
+   "stl_diff_pct": 0.003253802552616314,
+   "freecad_volume_diff_pct": 0.6088360724710196,
+   "faces": 10,
+   "size": [
+    222.0,
+    89.0,
+    29.0
+   ],
+   "material": "PETG",
+   "kg": 0.07349303108940589,
+   "mass_from": "volume x density",
+   "com": [
+    -0.008097538608634863,
+    50.927282966939046,
+    882.9536537327441
+   ],
+   "stl_corner_to_solid_mm": 5.198228991177569e-05,
+   "pass": true
+  },
+  {
+   "v": 75,
+   "part": "pelvis_belt.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 57868.52689811215,
+   "mesh_change_pct": -0.030450844378082653,
+   "stl_mm3": 57870.47485625383,
+   "stl_diff_pct": 0.0033661788991334873,
+   "freecad_volume_diff_pct": 0.6088393217454469,
+   "faces": 10,
+   "size": [
+    222.0,
+    89.0,
+    29.0
+   ],
+   "material": "PETG",
+   "kg": 0.07349302916060242,
+   "mass_from": "volume x density",
+   "com": [
+    -0.0005057689721214317,
+    -50.9263306883243,
+    882.9540036026588
+   ],
+   "stl_corner_to_solid_mm": 0.000526136125911755,
+   "pass": true
+  },
+  {
+   "v": 76,
+   "part": "pelvis_guard.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 62925.04488989897,
+   "mesh_change_pct": -0.027681831466286333,
+   "stl_mm3": 62925.80791197718,
+   "stl_diff_pct": 0.0012125888500191806,
+   "freecad_volume_diff_pct": -0.17550159144782418,
+   "faces": 15,
+   "size": [
+    112.0,
+    73.37,
+    142.0
+   ],
+   "material": "PETG",
+   "kg": 0.07991480701017169,
+   "mass_from": "volume x density",
+   "com": [
+    0.0007592308869932359,
+    56.014294448321394,
+    785.5827494315643
+   ],
+   "stl_corner_to_solid_mm": 7.491356412086752e-05,
+   "pass": true
+  },
+  {
+   "v": 77,
+   "part": "pelvis_guard.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 62925.20594417839,
+   "mesh_change_pct": -0.0065388267953991885,
+   "stl_mm3": 62925.80768518089,
+   "stl_diff_pct": 0.0009562797506523779,
+   "freecad_volume_diff_pct": 0.2708416111801393,
+   "faces": 15,
+   "size": [
+    112.0,
+    73.37,
+    142.0
+   ],
+   "material": "PETG",
+   "kg": 0.07991501154910656,
+   "mass_from": "volume x density",
+   "com": [
+    0.00014715122915538785,
+    -56.0145725804217,
+    785.5828145443128
+   ],
+   "stl_corner_to_solid_mm": 5.739188274003106e-05,
+   "pass": true
+  },
+  {
+   "v": 78,
+   "part": "rod_ball.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 462.99075954999626,
+   "mesh_change_pct": -0.12900724356040838,
+   "stl_mm3": 462.31689353831524,
+   "stl_diff_pct": -0.14554631983065835,
+   "freecad_volume_diff_pct": 0.05527686513422392,
+   "faces": 1,
+   "size": [
+    9.6,
+    9.6,
+    9.6
+   ],
+   "material": "304 stainless",
+   "kg": 0.00370392607639997,
+   "mass_from": "volume x density",
+   "com": [
+    3.1341795872232778e-18,
+    6.833546812204452e-06,
+    -7.497008516286192e-06
+   ],
+   "stl_corner_to_solid_mm": 5.935900796971996e-05,
+   "pass": true
+  },
+  {
+   "v": 79,
+   "part": "rs00_motor.part",
+   "args": "turn: 30",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 128053.61567128902,
+   "mesh_change_pct": -0.028896560680113925,
+   "stl_mm3": 128013.51109875475,
+   "stl_diff_pct": -0.03131857880313005,
+   "freecad_volume_diff_pct": 0.0125480334124628,
+   "faces": 35,
+   "size": [
+    57.0,
+    57.0,
+    50.9
+   ],
+   "material": "6061-T6",
+   "kg": 0.31,
+   "mass_from": "stated",
+   "com": [
+    1.4475546947778707e-15,
+    7.727454269719377e-16,
+    -25.89719182760089
+   ],
+   "stl_corner_to_solid_mm": 0.008601270618751706,
+   "pass": true
+  },
+  {
+   "v": 80,
+   "part": "rs02_motor.part",
+   "args": "stub: 0.4",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 184966.98397550595,
+   "mesh_change_pct": -0.02889656068013613,
+   "stl_mm3": 184928.28084064592,
+   "stl_diff_pct": -0.02092434770151197,
+   "freecad_volume_diff_pct": 0.012548033412440596,
+   "faces": 47,
+   "size": [
+    78.5,
+    78.5,
+    45.8
+   ],
+   "material": "6061-T6",
+   "kg": 0.405,
+   "mass_from": "stated",
+   "com": [
+    9.48419746868185e-16,
+    7.401491473575186e-16,
+    -22.62840711790172
+   ],
+   "stl_corner_to_solid_mm": 0.002587729353811487,
+   "pass": true
+  },
+  {
+   "v": 81,
+   "part": "rs02_motor.part",
+   "args": "stub: 0.4, turn: 30",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 184966.98397550595,
+   "mesh_change_pct": -0.02889656068013613,
+   "stl_mm3": 184928.28085039728,
+   "stl_diff_pct": -0.020924342429562426,
+   "freecad_volume_diff_pct": 0.012548033412440596,
+   "faces": 47,
+   "size": [
+    78.5,
+    78.5,
+    45.8
+   ],
+   "material": "6061-T6",
+   "kg": 0.405,
+   "mass_from": "stated",
+   "com": [
+    9.485338651546056e-16,
+    7.392842192800317e-16,
+    -22.62840711790167
+   ],
+   "stl_corner_to_solid_mm": 0.00927035131378341,
+   "pass": true
+  },
+  {
+   "v": 82,
+   "part": "rs02_motor.part",
+   "args": "stub: 0.5",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 184978.2922900878,
+   "mesh_change_pct": -0.02889656068013613,
+   "stl_mm3": 184939.56581798455,
+   "stl_diff_pct": -0.020935684735645665,
+   "freecad_volume_diff_pct": 0.012548033412329573,
+   "faces": 47,
+   "size": [
+    78.5,
+    78.5,
+    45.9
+   ],
+   "material": "6061-T6",
+   "kg": 0.405,
+   "mass_from": "stated",
+   "com": [
+    9.483617669359431e-16,
+    7.597709576940734e-16,
+    -22.629832841458747
+   ],
+   "stl_corner_to_solid_mm": 0.002587729353811487,
+   "pass": true
+  },
+  {
+   "v": 83,
+   "part": "rs02_motor.part",
+   "args": "stub: 6",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 185600.2495920885,
+   "mesh_change_pct": -0.028896560680147232,
+   "stl_mm3": 185560.24904247015,
+   "stl_diff_pct": -0.02155199128571761,
+   "freecad_volume_diff_pct": 0.012548033412307369,
+   "faces": 47,
+   "size": [
+    78.5,
+    78.5,
+    51.4
+   ],
+   "material": "6061-T6",
+   "kg": 0.405,
+   "mass_from": "stated",
+   "com": [
+    9.451837511348843e-16,
+    7.376237681772936e-16,
+    -22.717363050765336
+   ],
+   "stl_corner_to_solid_mm": 0.002587729353811487,
+   "pass": true
+  },
+  {
+   "v": 84,
+   "part": "rs03_motor.part",
+   "args": "stub: 0.4",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 428966.8536573014,
+   "mesh_change_pct": -0.028896560680125027,
+   "stl_mm3": 428911.53943301854,
+   "stl_diff_pct": -0.012894754877035286,
+   "freecad_volume_diff_pct": 0.012548033412396187,
+   "faces": 47,
+   "size": [
+    106.0,
+    106.0,
+    56.9
+   ],
+   "material": "6061-T6",
+   "kg": 0.88,
+   "mass_from": "stated",
+   "com": [
+    7.690852913878902e-16,
+    -1.6166344759786932e-15,
+    -26.43595412405464
+   ],
+   "stl_corner_to_solid_mm": 0.00522148730557959,
+   "pass": true
+  },
+  {
+   "v": 85,
+   "part": "rs03_motor.part",
+   "args": "stub: 8.2",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 430476.6879904923,
+   "mesh_change_pct": -0.028896560680125027,
+   "stl_mm3": 430419.0617655543,
+   "stl_diff_pct": -0.013386607578458332,
+   "freecad_volume_diff_pct": 0.012548033412351778,
+   "faces": 47,
+   "size": [
+    106.0,
+    106.0,
+    64.7
+   ],
+   "material": "6061-T6",
+   "kg": 0.88,
+   "mass_from": "stated",
+   "com": [
+    7.663878366580879e-16,
+    -1.6447685546180028e-15,
+    -26.55683174919784
+   ],
+   "stl_corner_to_solid_mm": 0.00522148730557959,
+   "pass": true
+  },
+  {
+   "v": 86,
+   "part": "rs05_motor.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 72241.9693388025,
+   "mesh_change_pct": -0.02889656068009172,
+   "stl_mm3": 72214.10011306724,
+   "stl_diff_pct": -0.03857761075776178,
+   "freecad_volume_diff_pct": 0.012548033412551618,
+   "faces": 41,
+   "size": [
+    46.0,
+    46.0,
+    43.9
+   ],
+   "material": "6061-T6",
+   "kg": 0.191,
+   "mass_from": "stated",
+   "com": [
+    -1.2970997964486793e-15,
+    -2.250384083239414e-15,
+    -22.24536045802841
+   ],
+   "stl_corner_to_solid_mm": 0.008453028705335859,
+   "pass": true
+  },
+  {
+   "v": 87,
+   "part": "rs05_motor.part",
+   "args": "turn: 30",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 72241.96933880252,
+   "mesh_change_pct": -0.02889656068013613,
+   "stl_mm3": 72214.10012281821,
+   "stl_diff_pct": -0.03857759726012544,
+   "freecad_volume_diff_pct": 0.012548033412551618,
+   "faces": 41,
+   "size": [
+    46.0,
+    46.0,
+    43.9
+   ],
+   "material": "6061-T6",
+   "kg": 0.191,
+   "mass_from": "stated",
+   "com": [
+    -1.3285736997107688e-15,
+    -2.2944475478063392e-15,
+    -22.245360458028284
+   ],
+   "stl_corner_to_solid_mm": 0.009384829286306002,
+   "pass": true
+  },
+  {
+   "v": 88,
+   "part": "shin_cover.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 82600.28147790523,
+   "mesh_change_pct": -0.01627303539561975,
+   "stl_mm3": 82600.35298835425,
+   "stl_diff_pct": 8.657409846790642e-05,
+   "freecad_volume_diff_pct": -0.04966437970110871,
+   "faces": 32,
+   "size": [
+    92.02,
+    74.24,
+    228.0
+   ],
+   "material": "PETG",
+   "kg": 0.10490235747693963,
+   "mass_from": "volume x density",
+   "com": [
+    117.82389020872046,
+    40.54079978284681,
+    332.1299470291103
+   ],
+   "stl_corner_to_solid_mm": 5.896168485461682e-05,
+   "pass": true
+  },
+  {
+   "v": 89,
+   "part": "shin_cover.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 74623.79604932998,
+   "mesh_change_pct": -0.019345824234195952,
+   "stl_mm3": 74623.45797140164,
+   "stl_diff_pct": -0.0004530430589566592,
+   "freecad_volume_diff_pct": -0.5077491842917392,
+   "faces": 28,
+   "size": [
+    91.95,
+    52.43,
+    228.0
+   ],
+   "material": "PETG",
+   "kg": 0.09477222098264906,
+   "mass_from": "volume x density",
+   "com": [
+    117.82334319997106,
+    -30.749197960589946,
+    340.33812226484434
+   ],
+   "stl_corner_to_solid_mm": 6.146806561129423e-05,
+   "pass": true
+  },
+  {
+   "v": 90,
+   "part": "shin_low.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 71126.17085888187,
+   "mesh_change_pct": -0.02497576531035328,
+   "stl_mm3": 71129.97894049966,
+   "stl_diff_pct": 0.005353980921229962,
+   "freecad_volume_diff_pct": 2.5913164635393837,
+   "faces": 16,
+   "size": [
+    91.4,
+    72.9,
+    130.0
+   ],
+   "material": "PETG",
+   "kg": 0.09033023699077997,
+   "mass_from": "volume x density",
+   "com": [
+    118.0011556949998,
+    45.56936387933724,
+    200.79491170693174
+   ],
+   "stl_corner_to_solid_mm": 6.580468333315777e-05,
+   "pass": true
+  },
+  {
+   "v": 91,
+   "part": "shin_low.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 51309.76329209932,
+   "mesh_change_pct": -0.012870421465283055,
+   "stl_mm3": 51318.20578883947,
+   "stl_diff_pct": 0.016453977174069045,
+   "freecad_volume_diff_pct": 0.6613831631420375,
+   "faces": 24,
+   "size": [
+    91.29,
+    46.91,
+    130.0
+   ],
+   "material": "PETG",
+   "kg": 0.06516339938096614,
+   "mass_from": "volume x density",
+   "com": [
+    117.98686766222141,
+    -28.55235319584295,
+    201.99290074443297
+   ],
+   "stl_corner_to_solid_mm": 6.098015528482013e-05,
+   "pass": true
+  },
+  {
+   "v": 92,
+   "part": "shin_side.part",
+   "args": "outer: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 143196.90340413144,
+   "mesh_change_pct": -0.0014622439202582882,
+   "stl_mm3": 143208.85920671056,
+   "stl_diff_pct": 0.008349204692903456,
+   "freecad_volume_diff_pct": 0.0006583363741485826,
+   "faces": 28,
+   "size": [
+    7.0,
+    76.0,
+    406.99
+   ],
+   "material": "7075-T6",
+   "kg": 0.40238329856560934,
+   "mass_from": "volume x density",
+   "com": [
+    84.00000000000068,
+    -0.010570594035583055,
+    304.6115643768188
+   ],
+   "stl_corner_to_solid_mm": 0.0009963132074997582,
+   "pass": true
+  },
+  {
+   "v": 93,
+   "part": "shin_side.part",
+   "args": "outer: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 146157.090335812,
+   "mesh_change_pct": -0.002017883784022345,
+   "stl_mm3": 146170.71787208234,
+   "stl_diff_pct": 0.00932389680106116,
+   "freecad_volume_diff_pct": 0.0008991438902539173,
+   "faces": 30,
+   "size": [
+    9.0,
+    76.0,
+    406.99
+   ],
+   "material": "7075-T6",
+   "kg": 0.41070142384363173,
+   "mass_from": "volume x density",
+   "com": [
+    150.91283677639618,
+    -0.010356502921187914,
+    304.26459767548437
+   ],
+   "stl_corner_to_solid_mm": 4.776495142879494e-05,
+   "pass": true
+  },
+  {
+   "v": 94,
+   "part": "shin_spacer.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 20988.377465956273,
+   "mesh_change_pct": -0.0017235670962456595,
+   "stl_mm3": 20983.90028151812,
+   "stl_diff_pct": -0.021331732028428974,
+   "freecad_volume_diff_pct": 0.0007561619148610532,
+   "faces": 14,
+   "size": [
+    60.0,
+    26.0,
+    14.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.05897734067933713,
+   "mass_from": "volume x density",
+   "com": [
+    117.07494906940428,
+    -5.76566724209795e-14,
+    200.00000000000074
+   ],
+   "stl_corner_to_solid_mm": 5.356118854652019e-05,
+   "pass": true
+  },
+  {
+   "v": 95,
+   "part": "shoulder_back.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 22750.122396369337,
+   "mesh_change_pct": -0.007432669434648265,
+   "stl_mm3": 22750.6717561204,
+   "stl_diff_pct": 0.002414755144997116,
+   "freecad_volume_diff_pct": 0.003334280344913232,
+   "faces": 12,
+   "size": [
+    54.0,
+    6.0,
+    80.6
+   ],
+   "material": "7075-T6",
+   "kg": 0.06392784393379784,
+   "mass_from": "volume x density",
+   "com": [
+    214.0000000000088,
+    26.500000000002263,
+    1199.3163264742604
+   ],
+   "stl_corner_to_solid_mm": 4.906310357226834e-05,
+   "pass": true
+  },
+  {
+   "v": 96,
+   "part": "shoulder_bracket.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 43962.8153762281,
+   "mesh_change_pct": -0.0031695807970688605,
+   "stl_mm3": 43973.99284722945,
+   "stl_diff_pct": 0.02542482983787231,
+   "freecad_volume_diff_pct": 0.0014406995457960647,
+   "faces": 40,
+   "size": [
+    54.0,
+    53.0,
+    80.6
+   ],
+   "material": "7075-T6",
+   "kg": 0.12353551120720097,
+   "mass_from": "volume x density",
+   "com": [
+    213.99999999998133,
+    -15.283092041812905,
+    1184.8920190629253
+   ],
+   "stl_corner_to_solid_mm": 0.0067494455589136625,
+   "pass": true
+  },
+  {
+   "v": 97,
+   "part": "shoulder_cap.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 34038.811114006094,
+   "mesh_change_pct": 0.04865972042376043,
+   "stl_mm3": 34031.34187912438,
+   "stl_diff_pct": -0.021943289548786993,
+   "freecad_volume_diff_pct": -0.007699099402747045,
+   "faces": 18,
+   "size": [
+    80.61,
+    109.2,
+    71.58
+   ],
+   "material": "PETG",
+   "kg": 0.04322929011478774,
+   "mass_from": "volume x density",
+   "com": [
+    26.20708901027531,
+    7.123937025195105e-05,
+    -5.343735065908065
+   ],
+   "stl_corner_to_solid_mm": 5.397942228731663e-05,
+   "pass": true
+  },
+  {
+   "v": 98,
+   "part": "shoulder_dome.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 40977.75272045721,
+   "mesh_change_pct": -0.0838105849050419,
+   "stl_mm3": 40978.360241126706,
+   "stl_diff_pct": 0.0014825621933001187,
+   "freecad_volume_diff_pct": 0.016514184414573307,
+   "faces": 26,
+   "size": [
+    91.96,
+    116.8,
+    87.91
+   ],
+   "material": "PETG",
+   "kg": 0.05204174595498066,
+   "mass_from": "volume x density",
+   "com": [
+    -18.836060705671297,
+    -4.283312235378499e-05,
+    24.99281307317313
+   ],
+   "stl_corner_to_solid_mm": 5.9960818464242766e-05,
+   "pass": true
+  },
+  {
+   "v": 99,
+   "part": "shoulder_yoke.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 136202.16885598275,
+   "mesh_change_pct": -0.011117632974733116,
+   "stl_mm3": 136211.01482113815,
+   "stl_diff_pct": 0.006494731493411621,
+   "freecad_volume_diff_pct": 0.003523447725939377,
+   "faces": 76,
+   "size": [
+    115.0,
+    74.0,
+    90.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.38272809448531153,
+   "mass_from": "volume x density",
+   "com": [
+    183.30551880911094,
+    -2.15222159227988,
+    1215.0001268393921
+   ],
+   "stl_corner_to_solid_mm": 6.484524347818188e-05,
+   "pass": true
+  },
+  {
+   "v": 100,
+   "part": "split_pin.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 160.82936294143286,
+   "mesh_change_pct": -0.02889656064086754,
+   "stl_mm3": 159.9860899709165,
+   "stl_diff_pct": -0.5243277440721061,
+   "freecad_volume_diff_pct": 0.012548033515336066,
+   "faces": 3,
+   "size": [
+    3.2,
+    20.0,
+    3.2
+   ],
+   "material": "304 stainless",
+   "kg": 0.0012866349035314628,
+   "mass_from": "volume x density",
+   "com": [
+    -43.00000000000627,
+    1.9687673993858927e-12,
+    960.0000000001814
+   ],
+   "stl_corner_to_solid_mm": 3.8912026833913505e-05,
+   "pass": true
+  },
+  {
+   "v": 101,
+   "part": "thigh.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 250379.90808490687,
+   "mesh_change_pct": -0.012163694796596403,
+   "stl_mm3": 250371.03328525907,
+   "stl_diff_pct": -0.003544533471433464,
+   "freecad_volume_diff_pct": 0.002297064017553474,
+   "faces": 97,
+   "size": [
+    64.0,
+    117.0,
+    306.5
+   ],
+   "material": "7075-T6",
+   "kg": 0.7035675417185883,
+   "mass_from": "volume x density",
+   "com": [
+    121.31805742867893,
+    -3.3588022519738374e-08,
+    532.1200356032195
+   ],
+   "stl_corner_to_solid_mm": 6.670092518122048e-05,
+   "pass": true
+  },
+  {
+   "v": 102,
+   "part": "thigh_cover.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 101265.10747689498,
+   "mesh_change_pct": -0.021036392209961008,
+   "stl_mm3": 101276.92323642003,
+   "stl_diff_pct": 0.011668144950860437,
+   "freecad_volume_diff_pct": 0.06718300637567065,
+   "faces": 22,
+   "size": [
+    106.0,
+    54.0,
+    248.0
+   ],
+   "material": "PETG",
+   "kg": 0.12860668649565662,
+   "mass_from": "volume x density",
+   "com": [
+    117.99934950392083,
+    32.690825131745015,
+    635.7636458611489
+   ],
+   "stl_corner_to_solid_mm": 6.356553262353998e-05,
+   "pass": true
+  },
+  {
+   "v": 103,
+   "part": "thigh_cover.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 119960.76125516067,
+   "mesh_change_pct": -0.05922999961710529,
+   "stl_mm3": 119976.9617737201,
+   "stl_diff_pct": 0.01350484807691732,
+   "freecad_volume_diff_pct": 0.019789984537021965,
+   "faces": 20,
+   "size": [
+    106.0,
+    59.81,
+    248.0
+   ],
+   "material": "PETG",
+   "kg": 0.15235016679405405,
+   "mass_from": "volume x density",
+   "com": [
+    118.0003770344195,
+    -36.18547645478681,
+    623.5784341117405
+   ],
+   "stl_corner_to_solid_mm": 6.417805363778115e-05,
+   "pass": true
+  },
+  {
+   "v": 104,
+   "part": "thumb_base.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 6054.605555179489,
+   "mesh_change_pct": -0.006750872968130928,
+   "stl_mm3": 6053.104485325651,
+   "stl_diff_pct": -0.024792198932821474,
+   "freecad_volume_diff_pct": 0.00291697399712465,
+   "faces": 29,
+   "size": [
+    16.0,
+    43.5,
+    16.0
+   ],
+   "material": "PA12",
+   "kg": 0.006115151610731283,
+   "mass_from": "volume x density",
+   "com": [
+    6.916654125062891e-16,
+    -13.697629745963797,
+    8.92241735030461e-17
+   ],
+   "stl_corner_to_solid_mm": 5.509575888429804e-05,
+   "pass": true
+  },
+  {
+   "v": 105,
+   "part": "thumb_pin.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 510.44475542987857,
+   "mesh_change_pct": -0.028896560680113925,
+   "stl_mm3": 508.18581105545815,
+   "stl_diff_pct": -0.44254434008593746,
+   "freecad_volume_diff_pct": 0.012548033412373982,
+   "faces": 3,
+   "size": [
+    5.0,
+    5.0,
+    26.0
+   ],
+   "material": "304 stainless",
+   "kg": 0.004083558043439029,
+   "mass_from": "volume x density",
+   "com": [
+    4.611023596908448e-17,
+    1.3726359307129439e-17,
+    2.2376514511789677e-15
+   ],
+   "stl_corner_to_solid_mm": 3.464175998981786e-05,
+   "pass": true
+  },
+  {
+   "v": 106,
+   "part": "toe.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 98130.61578940223,
+   "mesh_change_pct": -0.007813556370162011,
+   "stl_mm3": 98124.88426988553,
+   "stl_diff_pct": -0.005840704728687918,
+   "freecad_volume_diff_pct": 0.004513597462030283,
+   "faces": 11,
+   "size": [
+    86.0,
+    61.0,
+    23.5
+   ],
+   "material": "TPU 95A",
+   "kg": 0.1187380451051767,
+   "mass_from": "volume x density",
+   "com": [
+    117.99996517265437,
+    -127.20951582109167,
+    10.852352285606162
+   ],
+   "stl_corner_to_solid_mm": 6.435667109094484e-05,
+   "pass": true
+  },
+  {
+   "v": 107,
+   "part": "tray.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 100368.09231714427,
+   "mesh_change_pct": 4.895785568059807e-05,
+   "stl_mm3": 100368.70569640025,
+   "stl_diff_pct": 0.00061112973439581,
+   "freecad_volume_diff_pct": -2.142687466344384e-05,
+   "faces": 34,
+   "size": [
+    146.0,
+    12.0,
+    175.8
+   ],
+   "material": "PETG",
+   "kg": 0.12746747724277321,
+   "mass_from": "volume x density",
+   "com": [
+    -0.7675056328738087,
+    -1.8714491856711715,
+    1135.3814580000483
+   ],
+   "stl_corner_to_solid_mm": 7.628784835626661e-05,
+   "pass": true
+  },
+  {
+   "v": 108,
+   "part": "upper_arm.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 127013.97838539495,
+   "mesh_change_pct": -0.013277207312678563,
+   "stl_mm3": 127006.66290175285,
+   "stl_diff_pct": -0.005759589405118781,
+   "freecad_volume_diff_pct": 0.005673560325636373,
+   "faces": 71,
+   "size": [
+    50.0,
+    90.0,
+    200.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.35690927926295984,
+   "mass_from": "volume x density",
+   "com": [
+    216.91499486141322,
+    -5.650713757777072e-08,
+    1006.5741306192635
+   ],
+   "stl_corner_to_solid_mm": 7.804978883725275e-05,
+   "pass": true
+  },
+  {
+   "v": 109,
+   "part": "upper_cover.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 63240.67626602494,
+   "mesh_change_pct": -0.02747670259241053,
+   "stl_mm3": 63241.63592178038,
+   "stl_diff_pct": 0.00151746599199587,
+   "freecad_volume_diff_pct": 0.9099348150264142,
+   "faces": 14,
+   "size": [
+    84.8,
+    43.35,
+    177.0
+   ],
+   "material": "PETG",
+   "kg": 0.08031565885785166,
+   "mass_from": "volume x density",
+   "com": [
+    213.9999828579671,
+    26.79112552276956,
+    1088.3769180270656
+   ],
+   "stl_corner_to_solid_mm": 6.782544358392248e-05,
+   "pass": true
+  },
+  {
+   "v": 110,
+   "part": "upper_cover.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 56398.646792851505,
+   "mesh_change_pct": -0.014108607029050813,
+   "stl_mm3": 56399.4306676948,
+   "stl_diff_pct": 0.0013898823604474586,
+   "freecad_volume_diff_pct": 1.527562196408483,
+   "faces": 16,
+   "size": [
+    84.8,
+    43.35,
+    177.0
+   ],
+   "material": "PETG",
+   "kg": 0.07162628142692141,
+   "mass_from": "volume x density",
+   "com": [
+    213.99994412283337,
+    -26.317456163136782,
+    1094.0308741717645
+   ],
+   "stl_corner_to_solid_mm": 6.351185223789321e-05,
+   "pass": true
+  },
+  {
+   "v": 111,
+   "part": "visor.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 43376.956397054135,
+   "mesh_change_pct": -0.035459961701100884,
+   "stl_mm3": 43376.1084648652,
+   "stl_diff_pct": -0.0019547987211709916,
+   "freecad_volume_diff_pct": -0.04117677140009768,
+   "faces": 8,
+   "size": [
+    144.67,
+    71.86,
+    65.2
+   ],
+   "material": "polycarbonate",
+   "kg": 0.05205234767646496,
+   "mass_from": "volume x density",
+   "com": [
+    5.252728627301398e-05,
+    -77.23821756521457,
+    1426.0637650411177
+   ],
+   "stl_corner_to_solid_mm": 6.935905617028691e-05,
+   "pass": true
+  },
+  {
+   "v": 112,
+   "part": "waist_cover.part",
+   "args": "half: 0",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 86708.13366405421,
+   "mesh_change_pct": -0.017025065223408298,
+   "stl_mm3": 86706.42189677943,
+   "stl_diff_pct": -0.0019741715136190052,
+   "freecad_volume_diff_pct": 0.0004117803113601326,
+   "faces": 23,
+   "size": [
+    216.0,
+    100.0,
+    82.0
+   ],
+   "material": "PETG",
+   "kg": 0.11011932975334884,
+   "mass_from": "volume x density",
+   "com": [
+    -0.0003689485156529829,
+    68.80525278951865,
+    -12.769035849535134
+   ],
+   "stl_corner_to_solid_mm": 6.595094443752309e-05,
+   "pass": true
+  },
+  {
+   "v": 113,
+   "part": "waist_cover.part",
+   "args": "half: 1",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 86708.07910225092,
+   "mesh_change_pct": -0.015125634669144183,
+   "stl_mm3": 86706.4275014573,
+   "stl_diff_pct": -0.001904783049877512,
+   "freecad_volume_diff_pct": 0.00047560385549871853,
+   "faces": 23,
+   "size": [
+    216.0,
+    100.0,
+    82.0
+   ],
+   "material": "PETG",
+   "kg": 0.11011926045985868,
+   "mass_from": "volume x density",
+   "com": [
+    -0.0003467664183004957,
+    -68.80526439687368,
+    -12.769011094870635
+   ],
+   "stl_corner_to_solid_mm": 6.595094443257437e-05,
+   "pass": true
+  },
+  {
+   "v": 114,
+   "part": "waist_ring.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 14731.665569328597,
+   "mesh_change_pct": -0.027225936725139288,
+   "stl_mm3": 14734.440185448138,
+   "stl_diff_pct": 0.018834368092890408,
+   "freecad_volume_diff_pct": 0.011626829401367722,
+   "faces": 40,
+   "size": [
+    92.0,
+    92.0,
+    3.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.041395980249813356,
+   "mass_from": "volume x density",
+   "com": [
+    -1.8408952752593857e-07,
+    7.0485840618416864e-15,
+    -2.5172438698278197
+   ],
+   "stl_corner_to_solid_mm": 0.009212448376263066,
+   "pass": true
+  },
+  {
+   "v": 115,
+   "part": "waist_yoke.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 86792.43347846717,
+   "mesh_change_pct": -0.0129850893870187,
+   "stl_mm3": 86789.63194386847,
+   "stl_diff_pct": -0.003227855800802537,
+   "freecad_volume_diff_pct": 0.005674601929217538,
+   "faces": 67,
+   "size": [
+    117.07,
+    120.0,
+    65.0
+   ],
+   "material": "7075-T6",
+   "kg": 0.24388673807449274,
+   "mass_from": "volume x density",
+   "com": [
+    1.502790025910412e-06,
+    12.198114398087476,
+    930.143414401359
+   ],
+   "stl_corner_to_solid_mm": 0.006670466537631763,
+   "pass": true
+  },
+  {
+   "v": 116,
+   "part": "wrist_yoke.part",
+   "args": "",
+   "solids": 1,
+   "valid": true,
+   "closed": true,
+   "volume_mm3": 34334.366639991495,
+   "mesh_change_pct": -0.014257342567336462,
+   "stl_mm3": 34330.6399860446,
+   "stl_diff_pct": -0.010854005218641216,
+   "freecad_volume_diff_pct": 0.00881785456585682,
+   "faces": 43,
+   "size": [
+    52.0,
+    55.6,
+    57.0
+   ],
+   "material": "PA12",
+   "kg": 0.03467771030639141,
+   "mass_from": "volume x density",
+   "com": [
+    213.99981608542726,
+    6.432999589631896,
+    774.6483498334645
+   ],
+   "stl_corner_to_solid_mm": 0.0008083276366697759,
+   "pass": true
+  }
+ ]
+}

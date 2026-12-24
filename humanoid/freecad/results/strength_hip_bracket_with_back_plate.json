@@ -1,0 +1,96 @@
+{
+ "part": "hip_bracket with back plate",
+ "held_and_loaded": "Held and loaded over its faces, with the back plate joined on as one piece and its bore held sideways by the motor pin (which really has 0.15 mm of play).",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 17967,
+  "nodes": 33051,
+  "mesh_volume_error_pct": 0.29034109010466214,
+  "seconds": 30.307174682617188,
+  "cases": {
+   "one leg, 2 x weight, roll motor at peak": {
+    "peak_MPa": 78.37689623265582,
+    "peak_at": [
+     85.7,
+     21.3,
+     740.5
+    ],
+    "factor": 6.4177075666135455,
+    "away_MPa": 78.37689623265582,
+    "away_at": [
+     85.7,
+     21.3,
+     740.5
+    ],
+    "away_factor": 6.4177075666135455,
+    "moves_mm": 0.09894087351300068,
+    "reaction_error_N": 0.0003018400000200927
+   },
+   "one leg, 2 x weight, all three hip motors at peak": {
+    "peak_MPa": 70.45778861214876,
+    "peak_at": [
+     84.5,
+     22.0,
+     738.1
+    ],
+    "factor": 7.139026215666236,
+    "away_MPa": 70.45778861214876,
+    "away_at": [
+     84.5,
+     22.0,
+     738.1
+    ],
+    "away_factor": 7.139026215666236,
+    "moves_mm": 0.08481926591774065,
+    "reaction_error_N": 0.0007790300018086782
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 68537,
+  "nodes": 115872,
+  "mesh_volume_error_pct": 0.11025717343751129,
+  "seconds": 189.2373869419098,
+  "cases": {
+   "one leg, 2 x weight, roll motor at peak": {
+    "peak_MPa": 77.00076333881567,
+    "peak_at": [
+     85.6,
+     21.2,
+     740.5
+    ],
+    "factor": 6.532402773550693,
+    "away_MPa": 77.00076333881567,
+    "away_at": [
+     85.6,
+     21.2,
+     740.5
+    ],
+    "away_factor": 6.532402773550693,
+    "moves_mm": 0.089483917693946,
+    "reaction_error_N": 0.00030974429887464794
+   },
+   "one leg, 2 x weight, all three hip motors at peak": {
+    "peak_MPa": 80.41354581476308,
+    "peak_at": [
+     85.6,
+     21.2,
+     740.5
+    ],
+    "factor": 6.255165033496812,
+    "away_MPa": 80.41354581476308,
+    "away_at": [
+     85.6,
+     21.2,
+     740.5
+    ],
+    "away_factor": 6.255165033496812,
+    "moves_mm": 0.09344126152387337,
+    "reaction_error_N": 0.0006580954017181284
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+# ArduPilot Copter 4.7 safety and link settings for the 7-inch camera quad. Load AFTER the normal setup (frame, calibration, motor order).
+# --- frame: quad X. Motor numbering differs between speed controllers, so check it with the propellers OFF
+FRAME_CLASS,1
+FRAME_TYPE,1
+# --- the drone's own fence, wider than the program's limits. The autopilot enforces it even if the program is wrong
+FENCE_ENABLE,1
+FENCE_TYPE,3
+FENCE_ALT_MAX,30
+FENCE_RADIUS,60
+FENCE_ACTION,1
+FENCE_MARGIN,2
+# --- if the AI computer goes quiet for 5 s: come home. If the pilot's radio is lost: come home
+MAV_GCS_SYSID,250
+FS_GCS_ENABLE,1
+FS_GCS_TIMEOUT,5
+FS_THR_ENABLE,1
+FS_OPTIONS,16
+FS_EKF_ACTION,1
+# --- the ground computer can't change flight modes, except to come home or land. Only the pilot's switch can start AI mode
+FLTMODE_GCSBLOCK,16777215
+# --- radio switches. Channel 5, three positions: Loiter, AI (Guided), Come home. 7: arm. 8: motors off at once
+FLTMODE_CH,5
+FLTMODE1,5
+FLTMODE2,5
+FLTMODE3,4
+FLTMODE4,4
+FLTMODE5,6
+FLTMODE6,6
+RC7_OPTION,153
+RC8_OPTION,31
+# --- slow and gentle
+WP_SPD,3
+WP_SPD_UP,1.5
+WP_SPD_DN,1
+WP_ACC,1.5
+LOIT_SPEED_MS,5
+ATC_ANGLE_MAX,25
+RTL_ALT_M,15
+RTL_SPEED_MS,3
+LAND_SPD_MS,0.5
+# --- battery: 6 lithium-ion cells in series. Home at 3.3 V a cell, land at 3.1 V. Set the current scale for your speed controller
+BATT_MONITOR,4
+BATT_CAPACITY,4200
+BATT_LOW_VOLT,19.8
+BATT_CRT_VOLT,18.6
+BATT_LOW_MAH,1000
+BATT_CRT_MAH,500
+BATT_FS_LOW_ACT,2
+BATT_FS_CRT_ACT,1
+MOT_BAT_VOLT_MAX,25.2
+MOT_BAT_VOLT_MIN,18
+# --- serial ports: 1 = Raspberry Pi (MAVLink 2, 460800 baud)
+SERIAL1_PROTOCOL,2
+SERIAL1_BAUD,460

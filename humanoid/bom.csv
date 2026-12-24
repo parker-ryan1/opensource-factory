@@ -1,0 +1,131 @@
+Item,Qty,Source,Material,Maker or part number,Notes
+RS03 joint motor,8,bought,,RobStride RS03,"hip pitch 2, hip swing 2, knee 2, shoulder pitch 2. 48 V, 20 Nm rated, 60 Nm peak. 4 need a rear pin: check fixing with the maker"
+RS02 joint motor,11,bought,,RobStride RS02,"hip turn 2, calf 4, waist turn 1, shoulder lift 2, elbow 2. 48 V, 6 Nm rated, 17 Nm peak. Rear holes: check. 4 need a rear pin: check fixing with the maker"
+RS00 joint motor,2,bought,,RobStride RS00,"arm turn. 48 V, 5 Nm rated, 14 Nm peak"
+RS05 joint motor,6,bought,,RobStride RS05,"neck turn 1, head nod 1, wrist twist 2, wrist bend 2. 48 V, 1.6 Nm rated, 5.5 Nm peak"
+Waist linear actuator,2,bought,,Actuonix P16-50-256-12-P,"50 mm stroke, 300 N, 4.8 mm/s, 12 V. Drawn as body and rod"
+Finger gearmotor with encoder,12,bought,,Pololu 5198,"6 a hand. 298:1, 6 V, 0.33 Nm stall"
+Battery pack 48 V 15 Ah,1,bought,,check (made to order),"13S3P 21700, 5 Ah 25 A cells, 60 A protection board, 114 x 74 x 178 mm"
+48 V lithium charger,1,bought,,check,the one the battery maker names
+Main computer,1,bought,,NVIDIA Jetson Orin Nano Super developer kit,
+Depth camera,1,bought,,Intel RealSense D435i,
+Balance sensor (IMU),1,bought,,SparkFun VR IMU breakout BNO086,
+Foot load cell 50 kg half-bridge,8,bought,,check,"4 a foot, 34 x 34 x 7 mm"
+Load cell board,2,bought,,HX711,1 a foot
+Dual CAN FD adapter,2,bought,,check,on the motor data board
+6 V 5.5 A step-down regulator,1,bought,,Pololu D36V50F6,hand power
+Hand controller board,2,bought,,Teensy 4.0,1 a hand
+Dual motor driver,6,bought,,Pololu DRV8833,3 a hand
+Driver board for two 12 V actuators,1,bought,,check,5 A or more on each side
+12 V converter,1,bought,,MEAN WELL RSD-100C-12,"33.6 to 62.4 V in, 8.4 A out"
+5 V supply board,1,bought,,check,for the sensors
+Main power contactor,1,bought,,TE LEV100,"100 A, 48 V coil. Opened by the E-stop"
+Emergency stop button,1,bought,,check,"22 mm latching, normally closed"
+60 A fuse and holder,1,bought,,check,
+Cooling fan,1,bought,,Noctua NF-A6x25,"60 x 60 x 25 mm, 12 V"
+Silicone power wire,10 m,bought,,check,with connectors to suit the motors
+CAN data cable,10 m,bought,,check,with connectors to suit the motors
+Pelvis,1,machined,7075-T6,,pelvis
+Waist yoke,1,machined,7075-T6,,waist_yoke
+Chest base,1,machined,7075-T6,,chest_base
+Chest side with shoulder motor cup,2,machined,7075-T6,,"chest_side; 1 left, 1 right"
+Neck mount,1,machined,7075-T6,,"neck_mount; holds the lifting eyes, M8"
+Hip yoke,2,machined,7075-T6,,"hip_yoke; 1 left, 1 right"
+Hip roll bracket,2,machined,7075-T6,,"hip_bracket; 1 left, 1 right"
+Hip back plate,2,machined,7075-T6,,"hip_back; 1 left, 1 right"
+Thigh frame,2,machined,7075-T6,,"thigh; 1 left, 1 right"
+Shin side plate,4,machined,7075-T6,,"shin_side; 1 outer and 1 inner a leg, mirrored for the right"
+Shin spacer and calf mount,2,machined,7075-T6,,shin_spacer; tap the end holes M5 about 14 mm deep
+Ankle block,2,machined,1018 steel,,ankle_cross; four holes tapped M8 13 mm deep
+Foot frame,2,machined,7075-T6,,"foot; 1 left, 1 right"
+Calf crank,4,machined,7075-T6,,crank; 2 a leg
+Calf push rod 246 mm,2,machined,304 stainless,,"calf_rod; eye to eye, to the upper calf motor. Cut from the 7 mm rod, ends threaded M6"
+Calf push rod 162 mm,2,machined,304 stainless,,"calf_rod; eye to eye, to the lower calf motor. Cut from the 7 mm rod, ends threaded M6"
+Shoulder yoke,2,machined,7075-T6,,"shoulder_yoke; 1 left, 1 right"
+Shoulder bracket,2,machined,7075-T6,,"shoulder_bracket; 1 left, 1 right"
+Shoulder back plate,2,machined,7075-T6,,"shoulder_back; 1 left, 1 right"
+Upper arm frame,2,machined,7075-T6,,"upper_arm; 1 left, 1 right"
+Forearm frame,2,machined,7075-T6,,"forearm; 1 left, 1 right"
+Forearm side plate,2,machined,7075-T6,,"forearm_side; 1 left, 1 right"
+Motor ring for RS03,4,machined,7075-T6,,motor_ring; hip pitch and shoulder pitch. Can be turned
+Motor ring for RS02,1,machined,7075-T6,,waist_ring; waist. Can be turned
+Motor spacer for RS02 14 mm,4,machined,7075-T6,,"motor_spacer; hip turn 2, lower calf motor 2. Can be turned"
+Motor spacer for RS02 15 mm,2,machined,7075-T6,,motor_spacer; upper calf motor. Can be turned
+Neck yoke,1,printed,PA12,,neck_yoke; laser-sintered by a print service
+Head frame,1,printed,PA12,,head_frame; laser-sintered by a print service
+Head side plate,1,printed,PA12,,head_side; laser-sintered by a print service
+Wrist yoke,2,printed,PA12,,"wrist_yoke; 1 left, 1 right; laser-sintered by a print service"
+Palm,2,printed,PA12,,"palm; 1 left, 1 right; laser-sintered by a print service"
+Palm back ear,2,printed,PA12,,"palm_ear; 1 left, 1 right; laser-sintered by a print service"
+Thumb base,2,printed,PA12,,"thumb_base; 1 left, 1 right; laser-sintered by a print service"
+Hip belt half,2,printed,PETG,,"pelvis_belt; 1 front, 1 back"
+Pelvis cover half,2,printed,PETG,,"pelvis_guard; 1 front, 1 back"
+Waist cover half,2,printed,PETG,,"waist_cover; 1 front, 1 back"
+Lower chest cover half,2,printed,PETG,,"chest_low; 1 front, 1 back"
+Chest cover half,2,printed,PETG,,"chest_cover; 1 front, 1 back. 248 x 101 x 248 mm"
+Orange trim line half,2,printed,PETG,,"chest_line; 1 front, 1 back"
+Electronics tray,1,printed,PETG,,tray
+Head cover,1,printed,PETG,,head_cover
+Hip dome half,4,printed,PETG,,"hip_dome; 1 front, 1 back a leg"
+Hip band half,4,printed,PETG,,"hip_band; 1 front, 1 back a leg"
+Thigh cover half,4,printed,PETG,,"thigh_cover; 1 front, 1 back a leg. 248 mm long"
+Knee sleeve half,4,printed,PETG,,"knee_sleeve; 1 front, 1 back a leg"
+Knee disc,2,printed,PETG,,knee_cap
+Upper shin cover half,4,printed,PETG,,"shin_cover; 1 front, 1 back a leg"
+Lower shin cover half,4,printed,PETG,,"shin_low; 1 front, 1 back a leg"
+Crank centre cap,4,printed,PETG,,crank_screw
+Foot cover half,4,printed,PETG,,"foot_cover; 1 front, 1 back a foot"
+Shoulder dome,2,printed,PETG,,shoulder_dome
+Shoulder cap,2,printed,PETG,,shoulder_cap
+Upper arm cover half,4,printed,PETG,,"upper_cover; 1 front, 1 back an arm"
+Elbow sleeve half,4,printed,PETG,,"elbow_sleeve; 1 front, 1 back an arm"
+Elbow disc,2,printed,PETG,,elbow_cap
+Forearm cover,2,printed,PETG,,forearm_cover
+Hand back cover,2,printed,PETG,,hand_back
+Finger link 26 mm,6,printed,PETG,,"finger_link; middle links of index, ring and little"
+Finger link 28 mm,2,printed,PETG,,finger_link; middle link of the middle finger
+Finger link 34 mm,2,printed,PETG,,finger_link; thumb
+Finger link 36 mm,2,printed,PETG,,finger_link; first link of little
+Finger link 40 mm,4,printed,PETG,,finger_link; first links of index and ring
+Finger link 42 mm,2,printed,PETG,,finger_link; first link of middle
+Tendon spool,12,printed,check,,"glued on each finger motor. Drawn only as part of the motor, so it has no file of its own. Can be turned instead"
+Finger and thumb tip,10,printed,TPU 95A,,finger_tip
+Rubber sole,2,printed,TPU 95A,,foot_sole
+Sprung toe,2,printed,TPU 95A,,toe
+Visor,1,formed,polycarbonate,,"visor; 3 mm dark smoked sheet, heated and formed over a printed mould"
+Bronze bushing and turned rear pin,8,check,bronze and check,check,"hip swing, knee, shoulder lift, elbow. Don't order until the motor maker confirms how the pins fix on"
+Toe pin and spring,2,check,check,check,"1 set a foot. In the build steps, but not drawn and not in the design's shopping list. The spring rate in the design is 105 Nmm per degree"
+Stainless rod 7 mm,1 m,bought,304 stainless,,for the four calf push rods
+Rod end M6,8,bought,,POS6,2 a push rod
+"Shoulder screw 10 mm shoulder x 20, M8",8,bought,alloy steel,ISO 7379,ankles
+"Shoulder screw 8 mm shoulder x 16, M6, with lock nut",4,bought,alloy steel,ISO 7379,waist actuators
+Polymer thrust washer 10 mm bore,8,bought,polymer,check,beside each ankle shoulder screw
+Clevis pin 12 x 90,1,bought,304 stainless,ISO 2341-B,waist hinge
+Washer M12,1,bought,304 stainless,ISO 7089,waist hinge
+Split pin 3.2 x 20,1,bought,304 stainless,ISO 1234,waist hinge
+M4 x 90 screw with lock nut,2,bought,304 stainless,ISO 4762,"knuckles, 1 a hand"
+Dowel pin 4 x 16,20,bought,304 stainless,ISO 2338,"finger joints, 10 a hand"
+Dowel pin 5 x 26,2,bought,304 stainless,ISO 2338,"thumbs, 1 a hand"
+Dowel pin 4 x 10,57,bought,,ISO 8734,3 at each RS03 and RS02 output
+Dowel pin 3 x 8,6,bought,,ISO 8734,3 at each arm turning motor
+M4 x 8 cap screw,20,bought,steel 12.9,,palms and head
+M4 x 10 cap screw,24,bought,steel 12.9,,calf cranks
+M4 x 12 cap screw,60,bought,steel 12.9,,"shoulders, elbows, small brackets"
+M4 x 14 cap screw,40,bought,steel 12.9,,"hip brackets, knees, thighs, waist"
+M4 x 16 cap screw,24,bought,steel 12.9,,"hip, shoulder and head side plates"
+M4 x 8 button head screw,32,bought,steel 10.9,,"hip, wrist and neck yokes"
+M4 x 10 flat head screw,66,bought,steel 10.9,,RS03 motors
+M3 x 8 flat head screw,100,bought,steel 10.9,,smaller motors and motor rings
+M3 x 8 cap screw,8,bought,steel 12.9,,arm turning motors
+M3 x 10 cap screw,300,bought,steel 12.9,,use not stated in the design: check
+M3 x 12 cap screw,22,bought,steel 12.9,,"upper arms, forearms, neck"
+M3 x 25 cap screw,26,bought,steel 12.9,,through the motor spacers
+M5 x 16 cap screw,24,bought,check,,"chest frame, shin spacers, forearm side plates"
+M3 heat-set insert,140,bought,,check,covers
+Lifting eye M8,2,bought,,DIN 580,for all hanging tests
+M8 plug,2,bought,,check,replaces the eyes after the walking tests
+Braided tendon cord 1 mm,5 m,bought,,check,50 kg or stronger
+Elastic cord 1 mm,5 m,bought,,check,opens the fingers
+Medium thread-locker,1,bought,,check,
+Contact cement,1,bought,,check,soles
+Hoist and strap 150 kg or more,1,bought,,check,for assembly and every early test

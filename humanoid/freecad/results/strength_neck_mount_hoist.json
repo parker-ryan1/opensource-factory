@@ -1,0 +1,96 @@
+{
+ "part": "neck_mount hoist",
+ "held_and_loaded": "Held at its two end faces, pulled at the eyes.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 14947,
+  "nodes": 25827,
+  "mesh_volume_error_pct": -0.22771448991039112,
+  "seconds": 41.93339014053345,
+  "cases": {
+   "hanging from both eyes, 2 x weight": {
+    "peak_MPa": 6.643776666392754,
+    "peak_at": [
+     -58.6,
+     0.0,
+     1269.0
+    ],
+    "factor": 75.70995011683685,
+    "away_MPa": 5.062338068888723,
+    "away_at": [
+     59.9,
+     2.7,
+     1266.9
+    ],
+    "away_factor": 99.36120289777838,
+    "moves_mm": 0.0023667519391808367,
+    "reaction_error_N": 0.00040987000005959784
+   },
+   "one strap slack: one eye takes 2 x weight": {
+    "peak_MPa": 13.175840150942747,
+    "peak_at": [
+     58.9,
+     -1.5,
+     1269.0
+    ],
+    "factor": 38.17593369664626,
+    "away_MPa": 10.131196515941589,
+    "away_at": [
+     59.9,
+     2.7,
+     1266.9
+    ],
+    "away_factor": 49.648627307596094,
+    "moves_mm": 0.0029667271169935756,
+    "reaction_error_N": 9.246200011148176e-05
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 63100,
+  "nodes": 100125,
+  "mesh_volume_error_pct": -0.04502124726654122,
+  "seconds": 395.14674949645996,
+  "cases": {
+   "hanging from both eyes, 2 x weight": {
+    "peak_MPa": 4.772407979732656,
+    "peak_at": [
+     58.6,
+     0.0,
+     1269.0
+    ],
+    "factor": 105.3975272307246,
+    "away_MPa": 3.6216244188583713,
+    "away_at": [
+     75.9,
+     -2.8,
+     1269.0
+    ],
+    "away_factor": 138.88795242841843,
+    "moves_mm": 0.002425315342940864,
+    "reaction_error_N": 2.3424800701832282e-05
+   },
+   "one strap slack: one eye takes 2 x weight": {
+    "peak_MPa": 9.60061528697462,
+    "peak_at": [
+     58.6,
+     0.0,
+     1269.0
+    ],
+    "factor": 52.392475374201474,
+    "away_MPa": 6.589430491984493,
+    "away_at": [
+     64.7,
+     -2.0,
+     1267.0
+    ],
+    "away_factor": 76.33436616591656,
+    "moves_mm": 0.0029635105138137814,
+    "reaction_error_N": 0.0002267084000961983
+   }
+  }
+ }
+}

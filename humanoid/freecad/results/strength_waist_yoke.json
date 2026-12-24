@@ -1,0 +1,60 @@
+{
+ "part": "waist_yoke",
+ "held_and_loaded": "Held at 6 waist motor screws, loaded at the hinge and the two 300 N actuator lugs.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 12511,
+  "nodes": 22850,
+  "mesh_volume_error_pct": 0.05552451689989635,
+  "seconds": 16.86438751220703,
+  "cases": {
+   "upper body 2 x weight, 0.5 g sideways, actuators and waist motor at peak": {
+    "peak_MPa": 163.4243297799933,
+    "peak_at": [
+     10.3,
+     11.3,
+     920.0
+    ],
+    "factor": 3.0778770864604654,
+    "away_MPa": 113.09109520682122,
+    "away_at": [
+     8.0,
+     9.4,
+     928.0
+    ],
+    "away_factor": 4.44774187640603,
+    "moves_mm": 0.47312255683052146,
+    "reaction_error_N": 0.0010377429073287203
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 46562,
+  "nodes": 77583,
+  "mesh_volume_error_pct": 0.04289376239268172,
+  "seconds": 168.18180298805237,
+  "cases": {
+   "upper body 2 x weight, 0.5 g sideways, actuators and waist motor at peak": {
+    "peak_MPa": 219.10307622317862,
+    "peak_at": [
+     7.4,
+     13.7,
+     920.0
+    ],
+    "factor": 2.295723130275194,
+    "away_MPa": 120.65984004475872,
+    "away_at": [
+     7.9,
+     9.3,
+     928.0
+    ],
+    "away_factor": 4.168744130718326,
+    "moves_mm": 0.4822000819150698,
+    "reaction_error_N": 0.00036203572693693786
+   }
+  }
+ }
+}

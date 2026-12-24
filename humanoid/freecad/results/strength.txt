@@ -1,0 +1,26 @@
+part | load | highest stress, coarse to fine mesh (MPa) | factor on 503 MPa yield, fine | away from held and loaded areas (MPa) | factor there | moves (mm) | elements coarse, fine
+foot | landing flat, 2 x weight | 13 to 21 | 24.51 | 13 to 21 | 24.51 | 0.08 | 10926, 48218
+foot | on the toes, both calf motors at peak | 46 to 55 | 9.13 | 30 to 34 | 14.90 | 0.11 | 10926, 48218
+forearm | forearm straight out, hand + 2 kg at 2 x weight, twist motor at peak | 48 to 57 | 8.78 | 24 to 25 | 19.93 | 0.17 | 15792, 64589
+hip_bracket at its screws | one leg, 2 x weight, roll motor at peak | 225 to 203 | 2.48 | 192 to 203 | 2.48 | 0.95 | 14319, 54836
+hip_bracket at its screws | one leg, 2 x weight, all three hip motors at peak | 664 to 491 | 1.02 | 296 to 345 | 1.46 | 2.68 | 14319, 54836
+hip_bracket over its faces | one leg, 2 x weight, roll motor at peak | 176 to 176 | 2.86 | 176 to 176 | 2.86 | 0.89 | 14343, 54625
+hip_bracket over its faces | one leg, 2 x weight, all three hip motors at peak | 278 to 314 | 1.60 | 278 to 314 | 1.60 | 2.31 | 14343, 54625
+hip_bracket pin free | one leg, 2 x weight, roll motor at peak | 169 to 171 | 2.94 | 169 to 171 | 2.94 | 1.49 | 17977, 68690
+hip_bracket pin free | one leg, 2 x weight, all three hip motors at peak | 277 to 307 | 1.64 | 277 to 307 | 1.64 | 4.22 | 17977, 68690
+hip_bracket with back plate | one leg, 2 x weight, roll motor at peak | 78 to 77 | 6.53 | 78 to 77 | 6.53 | 0.09 | 17967, 68537
+hip_bracket with back plate | one leg, 2 x weight, all three hip motors at peak | 70 to 80 | 6.26 | 70 to 80 | 6.26 | 0.09 | 17967, 68537
+knee (shin_side outer) | one leg, 2 x weight, knee motor at peak, one plate alone | 105 to 84 | 6.01 | 31 to 22 | 22.51 | 0.31 | 19782, 81048
+neck_mount hoist | hanging from both eyes, 2 x weight | 7 to 5 | 105.40 | 5 to 4 | 138.89 | 0.00 | 14947, 63100
+neck_mount hoist | one strap slack: one eye takes 2 x weight | 13 to 10 | 52.39 | 10 to 7 | 76.33 | 0.00 | 14947, 63100
+shoulder_yoke | arm + 2 kg at 2 x weight, pitch and roll motors at peak | 104 to 79 | 6.37 | 32 to 24 | 21.10 | 0.04 | 16571, 62273
+thigh at its screws | one leg, 2 x weight, knee motor at peak | 73 to 88 | 5.72 | 67 to 68 | 7.41 | 0.75 | 26476, 65327
+thigh at its screws | one leg, 2 x weight, knee, roll and yaw motors at peak | 123 to 210 | 2.39 | 123 to 132 | 3.82 | 1.42 | 26476, 65327
+thigh over its face | one leg, 2 x weight, knee motor at peak | 89 to 96 | 5.22 | 67 to 68 | 7.38 | 0.74 | 26544, 65405
+thigh over its face | one leg, 2 x weight, knee, roll and yaw motors at peak | 136 to 146 | 3.44 | 123 to 133 | 3.77 | 1.32 | 26544, 65405
+upper_arm | arm straight out, forearm + 2 kg at 2 x weight | 60 to 53 | 9.41 | 31 to 37 | 13.44 | 0.32 | 18361, 66509
+upper_arm | elbow and yaw motors at peak, 2 x weight | 102 to 93 | 5.44 | 67 to 70 | 7.21 | 0.33 | 18361, 66509
+waist_yoke | upper body 2 x weight, 0.5 g sideways, actuators and waist motor at peak | 163 to 219 | 2.30 | 113 to 121 | 4.17 | 0.48 | 12511, 46562
+
+hip_bracket and back plate with 0.15 mm of play at the pin | one leg, 2 x weight, roll motor at peak | at most 93 MPa | factor 5.41 | free, the bore would move 0.89 mm, so the pin touches at 17 % of the load
+hip_bracket and back plate with 0.15 mm of play at the pin | one leg, 2 x weight, all three hip motors at peak | at most 96 MPa | factor 5.25 | free, the bore would move 2.21 mm, so the pin touches at 7 % of the load

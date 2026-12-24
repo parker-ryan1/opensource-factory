@@ -1,0 +1,96 @@
+{
+ "part": "foot",
+ "held_and_loaded": "Held at the two ankle bolt holes, loaded at the load cells and the rod studs.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 10926,
+  "nodes": 20809,
+  "mesh_volume_error_pct": 0.15425664432775488,
+  "seconds": 19.147560358047485,
+  "cases": {
+   "landing flat, 2 x weight": {
+    "peak_MPa": 13.247851818270348,
+    "peak_at": [
+     138.7,
+     -50.0,
+     20.0
+    ],
+    "factor": 37.96841985402522,
+    "away_MPa": 13.247851818270348,
+    "away_at": [
+     138.7,
+     -50.0,
+     20.0
+    ],
+    "away_factor": 37.96841985402522,
+    "moves_mm": 0.0788229781232619,
+    "reaction_error_N": 0.0001755999999204505
+   },
+   "on the toes, both calf motors at peak": {
+    "peak_MPa": 46.44954169397153,
+    "peak_at": [
+     114.9,
+     33.0,
+     93.9
+    ],
+    "factor": 10.828955069437898,
+    "away_MPa": 29.976948914184046,
+    "away_at": [
+     103.0,
+     54.3,
+     87.1
+    ],
+    "away_factor": 16.779559568919236,
+    "moves_mm": 0.11098208286232983,
+    "reaction_error_N": 0.0007504040399908263
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 48218,
+  "nodes": 82172,
+  "mesh_volume_error_pct": 0.0466929185731102,
+  "seconds": 150.90826869010925,
+  "cases": {
+   "landing flat, 2 x weight": {
+    "peak_MPa": 20.518242743524603,
+    "peak_at": [
+     140.3,
+     -36.0,
+     20.7
+    ],
+    "factor": 24.514769919014768,
+    "away_MPa": 20.518242743524603,
+    "away_at": [
+     140.3,
+     -36.0,
+     20.7
+    ],
+    "away_factor": 24.514769919014768,
+    "moves_mm": 0.07872818145375976,
+    "reaction_error_N": 3.9490000003694625e-05
+   },
+   "on the toes, both calf motors at peak": {
+    "peak_MPa": 55.11918761366136,
+    "peak_at": [
+     119.3,
+     33.0,
+     94.9
+    ],
+    "factor": 9.12567876590639,
+    "away_MPa": 33.7553083926884,
+    "away_at": [
+     140.3,
+     -36.0,
+     20.7
+    ],
+    "away_factor": 14.901359932737359,
+    "moves_mm": 0.11164155338141395,
+    "reaction_error_N": 0.0006442440408136463
+   }
+  }
+ }
+}

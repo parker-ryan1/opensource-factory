@@ -1,0 +1,705 @@
+<mujoco model="humanoid helper robot">
+  <!-- made by build_model.py from the 3D design; change that, not this -->
+  <compiler angle="degree" meshdir="mesh" autolimits="true" balanceinertia="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <size nuser_actuator="3"/>
+  <default>
+    <default class="show"><geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/></default>
+    <default class="sole"><geom contype="1" conaffinity="6" group="3" friction="0.9 0.01 0.001" condim="4" solref="0.008 1" solimp="0.9 0.98 0.002"/></default>
+    <default class="body"><geom contype="2" conaffinity="7" group="3" friction="0.4"/></default>
+    <default class="pad"><geom contype="4" conaffinity="4" group="3" friction="0.8 0.01 0.001" condim="4" solref="0.006 1" margin="0.001"/></default>
+    <default class="floor"><geom contype="7" conaffinity="7" friction="0.9 0.01 0.001"/></default>
+    <default class="thing"><geom contype="7" conaffinity="7" friction="0.5 0.005 0.0005" condim="4"/></default>
+  </default>
+  <asset>
+    <mesh name="arm_l_forearm-cover-r" file="arm_l_forearm-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_forearm-cover" file="arm_l_forearm-cover.stl"/>
+    <mesh name="arm_l_forearm-dark-r" file="arm_l_forearm-dark.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_forearm-dark" file="arm_l_forearm-dark.stl"/>
+    <mesh name="arm_l_forearm-metal-r" file="arm_l_forearm-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_forearm-metal" file="arm_l_forearm-metal.stl"/>
+    <mesh name="arm_l_hand_index_a-cover-r" file="arm_l_hand_index_a-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_index_a-cover" file="arm_l_hand_index_a-cover.stl"/>
+    <mesh name="arm_l_hand_index_a-metal-r" file="arm_l_hand_index_a-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_index_a-metal" file="arm_l_hand_index_a-metal.stl"/>
+    <mesh name="arm_l_hand_index_b-cover-r" file="arm_l_hand_index_b-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_index_b-cover" file="arm_l_hand_index_b-cover.stl"/>
+    <mesh name="arm_l_hand_index_b-metal-r" file="arm_l_hand_index_b-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_index_b-metal" file="arm_l_hand_index_b-metal.stl"/>
+    <mesh name="arm_l_hand_index_c-rubber-r" file="arm_l_hand_index_c-rubber.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_index_c-rubber" file="arm_l_hand_index_c-rubber.stl"/>
+    <mesh name="arm_l_hand_little_a-cover-r" file="arm_l_hand_little_a-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_little_a-cover" file="arm_l_hand_little_a-cover.stl"/>
+    <mesh name="arm_l_hand_little_a-metal-r" file="arm_l_hand_little_a-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_little_a-metal" file="arm_l_hand_little_a-metal.stl"/>
+    <mesh name="arm_l_hand_little_b-cover-r" file="arm_l_hand_little_b-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_little_b-cover" file="arm_l_hand_little_b-cover.stl"/>
+    <mesh name="arm_l_hand_little_b-metal-r" file="arm_l_hand_little_b-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_little_b-metal" file="arm_l_hand_little_b-metal.stl"/>
+    <mesh name="arm_l_hand_little_c-rubber-r" file="arm_l_hand_little_c-rubber.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_little_c-rubber" file="arm_l_hand_little_c-rubber.stl"/>
+    <mesh name="arm_l_hand_middle_a-cover-r" file="arm_l_hand_middle_a-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_middle_a-cover" file="arm_l_hand_middle_a-cover.stl"/>
+    <mesh name="arm_l_hand_middle_a-metal-r" file="arm_l_hand_middle_a-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_middle_a-metal" file="arm_l_hand_middle_a-metal.stl"/>
+    <mesh name="arm_l_hand_middle_b-cover-r" file="arm_l_hand_middle_b-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_middle_b-cover" file="arm_l_hand_middle_b-cover.stl"/>
+    <mesh name="arm_l_hand_middle_b-metal-r" file="arm_l_hand_middle_b-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_middle_b-metal" file="arm_l_hand_middle_b-metal.stl"/>
+    <mesh name="arm_l_hand_middle_c-rubber-r" file="arm_l_hand_middle_c-rubber.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_middle_c-rubber" file="arm_l_hand_middle_c-rubber.stl"/>
+    <mesh name="arm_l_hand_palm-cover-r" file="arm_l_hand_palm-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_palm-cover" file="arm_l_hand_palm-cover.stl"/>
+    <mesh name="arm_l_hand_palm-metal-r" file="arm_l_hand_palm-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_palm-metal" file="arm_l_hand_palm-metal.stl"/>
+    <mesh name="arm_l_hand_ring_a-cover-r" file="arm_l_hand_ring_a-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_ring_a-cover" file="arm_l_hand_ring_a-cover.stl"/>
+    <mesh name="arm_l_hand_ring_a-metal-r" file="arm_l_hand_ring_a-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_ring_a-metal" file="arm_l_hand_ring_a-metal.stl"/>
+    <mesh name="arm_l_hand_ring_b-cover-r" file="arm_l_hand_ring_b-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_ring_b-cover" file="arm_l_hand_ring_b-cover.stl"/>
+    <mesh name="arm_l_hand_ring_b-metal-r" file="arm_l_hand_ring_b-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_ring_b-metal" file="arm_l_hand_ring_b-metal.stl"/>
+    <mesh name="arm_l_hand_ring_c-rubber-r" file="arm_l_hand_ring_c-rubber.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_ring_c-rubber" file="arm_l_hand_ring_c-rubber.stl"/>
+    <mesh name="arm_l_hand_thumb_a-cover-r" file="arm_l_hand_thumb_a-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_thumb_a-cover" file="arm_l_hand_thumb_a-cover.stl"/>
+    <mesh name="arm_l_hand_thumb_a-metal-r" file="arm_l_hand_thumb_a-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_thumb_a-metal" file="arm_l_hand_thumb_a-metal.stl"/>
+    <mesh name="arm_l_hand_thumb_b-rubber-r" file="arm_l_hand_thumb_b-rubber.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_thumb_b-rubber" file="arm_l_hand_thumb_b-rubber.stl"/>
+    <mesh name="arm_l_hand_thumb_base-metal-r" file="arm_l_hand_thumb_base-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_hand_thumb_base-metal" file="arm_l_hand_thumb_base-metal.stl"/>
+    <mesh name="arm_l_shoulder_bracket-cover-r" file="arm_l_shoulder_bracket-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_shoulder_bracket-cover" file="arm_l_shoulder_bracket-cover.stl"/>
+    <mesh name="arm_l_shoulder_bracket-dark-r" file="arm_l_shoulder_bracket-dark.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_shoulder_bracket-dark" file="arm_l_shoulder_bracket-dark.stl"/>
+    <mesh name="arm_l_shoulder_bracket-metal-r" file="arm_l_shoulder_bracket-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_shoulder_bracket-metal" file="arm_l_shoulder_bracket-metal.stl"/>
+    <mesh name="arm_l_shoulder_yoke-cover-r" file="arm_l_shoulder_yoke-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_shoulder_yoke-cover" file="arm_l_shoulder_yoke-cover.stl"/>
+    <mesh name="arm_l_shoulder_yoke-dark-r" file="arm_l_shoulder_yoke-dark.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_shoulder_yoke-dark" file="arm_l_shoulder_yoke-dark.stl"/>
+    <mesh name="arm_l_shoulder_yoke-metal-r" file="arm_l_shoulder_yoke-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_shoulder_yoke-metal" file="arm_l_shoulder_yoke-metal.stl"/>
+    <mesh name="arm_l_upper_arm-cover-r" file="arm_l_upper_arm-cover.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_upper_arm-cover" file="arm_l_upper_arm-cover.stl"/>
+    <mesh name="arm_l_upper_arm-dark-r" file="arm_l_upper_arm-dark.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_upper_arm-dark" file="arm_l_upper_arm-dark.stl"/>
+    <mesh name="arm_l_upper_arm-metal-r" file="arm_l_upper_arm-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_upper_arm-metal" file="arm_l_upper_arm-metal.stl"/>
+    <mesh name="arm_l_wrist_yoke-dark-r" file="arm_l_wrist_yoke-dark.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_wrist_yoke-dark" file="arm_l_wrist_yoke-dark.stl"/>
+    <mesh name="arm_l_wrist_yoke-metal-r" file="arm_l_wrist_yoke-metal.stl" scale="-1 1 1"/>
+    <mesh name="arm_l_wrist_yoke-metal" file="arm_l_wrist_yoke-metal.stl"/>
+    <mesh name="chest-cover" file="chest-cover.stl"/>
+    <mesh name="chest-dark" file="chest-dark.stl"/>
+    <mesh name="chest-metal" file="chest-metal.stl"/>
+    <mesh name="chest-trim" file="chest-trim.stl"/>
+    <mesh name="head_frame-cover" file="head_frame-cover.stl"/>
+    <mesh name="head_frame-dark" file="head_frame-dark.stl"/>
+    <mesh name="head_frame-metal" file="head_frame-metal.stl"/>
+    <mesh name="head_frame-visor" file="head_frame-visor.stl"/>
+    <mesh name="leg_l_ankle_cross-metal-r" file="leg_l_ankle_cross-metal.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_ankle_cross-metal" file="leg_l_ankle_cross-metal.stl"/>
+    <mesh name="leg_l_foot-cover-r" file="leg_l_foot-cover.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_foot-cover" file="leg_l_foot-cover.stl"/>
+    <mesh name="leg_l_foot-dark-r" file="leg_l_foot-dark.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_foot-dark" file="leg_l_foot-dark.stl"/>
+    <mesh name="leg_l_foot-metal-r" file="leg_l_foot-metal.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_foot-metal" file="leg_l_foot-metal.stl"/>
+    <mesh name="leg_l_foot-rubber-r" file="leg_l_foot-rubber.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_foot-rubber" file="leg_l_foot-rubber.stl"/>
+    <mesh name="leg_l_hip_bracket-cover-r" file="leg_l_hip_bracket-cover.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_hip_bracket-cover" file="leg_l_hip_bracket-cover.stl"/>
+    <mesh name="leg_l_hip_bracket-dark-r" file="leg_l_hip_bracket-dark.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_hip_bracket-dark" file="leg_l_hip_bracket-dark.stl"/>
+    <mesh name="leg_l_hip_bracket-metal-r" file="leg_l_hip_bracket-metal.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_hip_bracket-metal" file="leg_l_hip_bracket-metal.stl"/>
+    <mesh name="leg_l_hip_yoke-cover-r" file="leg_l_hip_yoke-cover.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_hip_yoke-cover" file="leg_l_hip_yoke-cover.stl"/>
+    <mesh name="leg_l_hip_yoke-dark-r" file="leg_l_hip_yoke-dark.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_hip_yoke-dark" file="leg_l_hip_yoke-dark.stl"/>
+    <mesh name="leg_l_hip_yoke-metal-r" file="leg_l_hip_yoke-metal.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_hip_yoke-metal" file="leg_l_hip_yoke-metal.stl"/>
+    <mesh name="leg_l_shin_out-cover-r" file="leg_l_shin_out-cover.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_shin_out-cover" file="leg_l_shin_out-cover.stl"/>
+    <mesh name="leg_l_shin_out-dark-r" file="leg_l_shin_out-dark.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_shin_out-dark" file="leg_l_shin_out-dark.stl"/>
+    <mesh name="leg_l_shin_out-metal-r" file="leg_l_shin_out-metal.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_shin_out-metal" file="leg_l_shin_out-metal.stl"/>
+    <mesh name="leg_l_thigh-cover-r" file="leg_l_thigh-cover.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_thigh-cover" file="leg_l_thigh-cover.stl"/>
+    <mesh name="leg_l_thigh-dark-r" file="leg_l_thigh-dark.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_thigh-dark" file="leg_l_thigh-dark.stl"/>
+    <mesh name="leg_l_thigh-metal-r" file="leg_l_thigh-metal.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_thigh-metal" file="leg_l_thigh-metal.stl"/>
+    <mesh name="leg_l_toe-rubber-r" file="leg_l_toe-rubber.stl" scale="-1 1 1"/>
+    <mesh name="leg_l_toe-rubber" file="leg_l_toe-rubber.stl"/>
+    <mesh name="neck_yoke-dark" file="neck_yoke-dark.stl"/>
+    <mesh name="neck_yoke-metal" file="neck_yoke-metal.stl"/>
+    <mesh name="pelvis-cover" file="pelvis-cover.stl"/>
+    <mesh name="pelvis-dark" file="pelvis-dark.stl"/>
+    <mesh name="pelvis-metal" file="pelvis-metal.stl"/>
+    <mesh name="waist_yoke-cover" file="waist_yoke-cover.stl"/>
+    <mesh name="waist_yoke-metal" file="waist_yoke-metal.stl"/>
+    <material name="cover" rgba=".93 .94 .95 1"/>
+    <material name="metal" rgba=".55 .58 .62 1"/>
+    <material name="dark" rgba=".12 .13 .15 1"/>
+    <material name="rubber" rgba=".16 .16 .17 1"/>
+    <material name="visor" rgba=".05 .06 .08 1"/>
+    <material name="trim" rgba=".95 .45 .1 1"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".78 .8 .82" rgb2=".72 .74 .77" width="256" height="256"/><material name="floor" texture="grid" texrepeat="10 10"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 .4 -1"/><geom name="floor" class="floor" type="plane" size="8 8 .1" material="floor"/>
+    <body name="pelvis" pos="0 0 0">
+      <freejoint name="base"/>
+      <site name="imu" pos="0 0 .86"/>
+      <inertial pos="-6.97173e-09 -5.02059e-09 0.824382" mass="3.81649" fullinertia="0.0126925 0.0138766 0.00868816 9.98616e-11 -1.20575e-09 3.61818e-10"/>
+      <geom class="show" mesh="pelvis-metal" material="metal" pos="-0 -0 -0"/>
+      <geom class="show" mesh="pelvis-dark" material="dark" pos="-0 -0 -0"/>
+      <geom class="show" mesh="pelvis-cover" material="cover" pos="-0 -0 -0"/>
+      <geom class="body" type="box" pos="0 0 0.82" size="0.1 0.08 0.08" />
+      <body name="waist_yoke" pos="0 0 0.92">
+        <joint name="waist_turn" axis="0 0 1" range="-60 60" armature="0.0042" frictionloss="0.2" damping="0.05" />
+        <inertial pos="-0.000507987 0.0265153 0.0290057" mass="0.830316" fullinertia="0.00275728 0.0032819 0.00495138 -1.1184e-05 4.6376e-06 -0.000197763"/>
+        <geom class="show" mesh="waist_yoke-metal" material="metal" pos="-0 -0 -0.92"/>
+        <geom class="show" mesh="waist_yoke-cover" material="cover" pos="-0 -0 -0.92"/>
+        <body name="chest" pos="0 0 0.04">
+          <joint name="waist_bend" axis="1 0 0" range="-5 30" armature="0.5" frictionloss="8" damping="0.002" />
+          <inertial pos="-0.0020171 -0.00763714 0.190668" mass="10.202" fullinertia="0.0855855 0.121642 0.0720478 0.00103007 2.8127e-05 0.00424785"/>
+          <geom class="show" mesh="chest-metal" material="metal" pos="-0 -0 -0.96"/>
+          <geom class="show" mesh="chest-cover" material="cover" pos="-0 -0 -0.96"/>
+          <geom class="show" mesh="chest-dark" material="dark" pos="-0 -0 -0.96"/>
+          <geom class="show" mesh="chest-trim" material="trim" pos="-0 -0 -0.96"/>
+          <geom class="body" type="box" pos="0 0 0.18" size="0.135 0.1 0.14" />
+          <body name="neck_yoke" pos="0 0 0.352">
+            <joint name="neck_turn" axis="0 0 1" range="-70 70" armature="0.0007" frictionloss="0.08" damping="0.05" />
+            <inertial pos="-0.00121542 4.46604e-09 0.0311814" mass="0.22783" fullinertia="7.61908e-05 8.10038e-05 7.21307e-05 -9.04283e-13 5.50677e-07 2.83729e-11"/>
+            <geom class="show" mesh="neck_yoke-metal" material="metal" pos="-0 -0 -1.312"/>
+            <geom class="show" mesh="neck_yoke-dark" material="dark" pos="-0 -0 -1.312"/>
+            <body name="head_frame" pos="0.022 0 0.033">
+              <joint name="head_nod" axis="1 0 0" range="-20 25" armature="0.0007" frictionloss="0.08" damping="0.05" />
+              <inertial pos="-0.0217377 -0.0187806 0.076296" mass="0.413378" fullinertia="0.00200864 0.00151032 0.00204632 -1.94844e-06 2.90314e-06 4.04384e-05"/>
+              <geom class="show" mesh="head_frame-metal" material="metal" pos="-0.022 -0 -1.345"/>
+              <geom class="show" mesh="head_frame-cover" material="cover" pos="-0.022 -0 -1.345"/>
+              <geom class="show" mesh="head_frame-visor" material="visor" pos="-0.022 -0 -1.345"/>
+              <geom class="show" mesh="head_frame-dark" material="dark" pos="-0.022 -0 -1.345"/>
+              <geom class="body" type="capsule" fromto="-0.022 -0.01 0.055 -0.022 -0.01 0.095" size="0.07"/>
+            </body>
+          </body>
+          <body name="shoulder_yoke_l" pos="0.146 0 0.255">
+            <joint name="shoulder_pitch_l" axis="-1 0 0" range="-45 150" armature="0.02" frictionloss="0.4" damping="0.05" />
+            <inertial pos="0.0528423 -0.00087647 0.00154877" mass="0.839795" fullinertia="0.000626711 0.00126054 0.00103911 1.17015e-05 -1.28341e-05 -1.13983e-06"/>
+            <geom class="show" mesh="arm_l_shoulder_yoke-metal" material="metal" pos="-0.146 -0 -1.215"/>
+            <geom class="show" mesh="arm_l_shoulder_yoke-dark" material="dark" pos="-0.146 -0 -1.215"/>
+            <geom class="show" mesh="arm_l_shoulder_yoke-cover" material="cover" pos="-0.146 -0 -1.215"/>
+            <body name="shoulder_bracket_l" pos="0.068 -0.0225 0">
+              <joint name="shoulder_roll_l" axis="0 1 0" range="-90 -4" armature="0.0042" frictionloss="0.2" damping="0.05" />
+              <inertial pos="0.00209426 0.0221411 -0.0545139" mass="0.540716" fullinertia="0.000862259 0.000791213 0.000368818 -4.06469e-07 -6.33601e-05 6.10317e-06"/>
+              <geom class="show" mesh="arm_l_shoulder_bracket-metal" material="metal" pos="-0.214 0.0225 -1.215"/>
+              <geom class="show" mesh="arm_l_shoulder_bracket-dark" material="dark" pos="-0.214 0.0225 -1.215"/>
+              <geom class="show" mesh="arm_l_shoulder_bracket-cover" material="cover" pos="-0.214 0.0225 -1.215"/>
+              <body name="upper_arm_l" pos="0 0.0225 -0.105">
+                <joint name="arm_yaw_l" axis="0 0 1" range="-80 80" armature="0.001" frictionloss="0.15" damping="0.05" />
+                <inertial pos="0.000997732 -0.000122786 -0.112382" mass="0.954855" fullinertia="0.00459587 0.00433877 0.000695154 -1.17286e-07 4.06038e-05 1.83647e-05"/>
+                <geom class="show" mesh="arm_l_upper_arm-metal" material="metal" pos="-0.214 -0 -1.11"/>
+                <geom class="show" mesh="arm_l_upper_arm-cover" material="cover" pos="-0.214 -0 -1.11"/>
+                <geom class="show" mesh="arm_l_upper_arm-dark" material="dark" pos="-0.214 -0 -1.11"/>
+                <geom class="body" type="capsule" fromto="0 0 -0.01 0 0 -0.15" size="0.04"/>
+                <body name="forearm_l" pos="0.0225 0 -0.155">
+                  <joint name="elbow_l" axis="-1 0 0" range="0 115" armature="0.0042" frictionloss="0.2" damping="0.05" />
+                  <inertial pos="-0.021157 0.000170645 -0.091653" mass="0.837823" fullinertia="0.00228693 0.00240061 0.000601237 1.92301e-07 -5.14759e-06 -6.86572e-06"/>
+                  <geom class="show" mesh="arm_l_forearm-metal" material="metal" pos="-0.2365 -0 -0.955"/>
+                  <geom class="show" mesh="arm_l_forearm-cover" material="cover" pos="-0.2365 -0 -0.955"/>
+                  <geom class="show" mesh="arm_l_forearm-dark" material="dark" pos="-0.2365 -0 -0.955"/>
+                  <geom class="body" type="capsule" fromto="-0.0225 0 -0.025 -0.0225 0 -0.135" size="0.04"/>
+                  <body name="wrist_yoke_l" pos="-0.0225 0 -0.159">
+                    <joint name="wrist_twist_l" axis="0 0 1" range="-90 90" armature="0.0007" frictionloss="0.08" damping="0.05" />
+                    <inertial pos="-4.25357e-09 0.00119494 -0.0295171" mass="0.225674" fullinertia="7.81848e-05 7.33867e-05 7.16348e-05 5.17762e-12 1.67626e-11 6.20203e-07"/>
+                    <geom class="show" mesh="arm_l_wrist_yoke-metal" material="metal" pos="-0.214 -0 -0.796"/>
+                    <geom class="show" mesh="arm_l_wrist_yoke-dark" material="dark" pos="-0.214 -0 -0.796"/>
+                    <body name="palm_l" pos="0 -0.022 -0.031">
+                      <joint name="wrist_bend_l" axis="0 1 0" range="-50 50" armature="0.0007" frictionloss="0.08" damping="0.05" />
+                      <inertial pos="0.00223114 0.0213623 -0.0661385" mass="0.378738" fullinertia="0.000405978 0.000219577 0.000228183 -1.81044e-06 -5.01811e-07 -1.00474e-06"/>
+                      <geom class="show" mesh="arm_l_hand_palm-metal" material="metal" pos="-0.214 0.022 -0.765"/>
+                      <geom class="show" mesh="arm_l_hand_palm-cover" material="cover" pos="-0.214 0.022 -0.765"/>
+                      <geom class="pad" type="box" pos="0.0025 0.022 -0.0735" size="0.0135 0.045 0.0435" />
+                      <site name="grip_l" pos="0 0.022 -0.155"/>
+                      <body name="index_a_l" pos="0 -0.008 -0.119">
+                        <joint name="index_curl_l" axis="0 1 0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="-2.30197e-08 2.68188e-15 -0.0210712" mass="0.0120235" fullinertia="2.61084e-06 2.47779e-06 5.20381e-07 1.53477e-18 1.79794e-12 4.26326e-18"/>
+                        <geom class="show" mesh="arm_l_hand_index_a-cover" material="cover" pos="-0.214 0.03 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_index_a-metal" material="metal" pos="-0.214 0.03 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="0 0 -0.000569833 0 0 -0.0383424" size="0.0072"/>
+                        <body name="index_b_l" pos="0 0 -0.04">
+                          <joint name="index_mid_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="-2.09017e-08 -2.81334e-09 -0.0171813" mass="0.00639219" fullinertia="7.34308e-07 6.57493e-07 3.00083e-07 -9.92217e-14 -3.42445e-14 1.45779e-13"/>
+                          <geom class="show" mesh="arm_l_hand_index_b-cover" material="cover" pos="-0.214 0.03 -0.606"/>
+                          <geom class="show" mesh="arm_l_hand_index_b-metal" material="metal" pos="-0.214 0.03 -0.606"/>
+                          <geom class="pad" type="capsule" fromto="0 0 -0.000569833 0 0 -0.0243424" size="0.0072"/>
+                          <body name="index_c_l" pos="0 0 -0.026">
+                            <joint name="index_end_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="1.78334e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 -8.49213e-14 1.62887e-12 -2.84031e-14"/>
+                            <geom class="show" mesh="arm_l_hand_index_c-rubber" material="rubber" pos="-0.214 0.03 -0.58"/>
+                            <geom class="pad" type="capsule" fromto="0 0 -0.000671962 0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="middle_a_l" pos="0 0.012 -0.119">
+                        <joint name="middle_curl_l" axis="0 1 0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="-2.19796e-08 1.89085e-16 -0.0220625" mass="0.0125924" fullinertia="2.9141e-06 2.77821e-06 5.41812e-07 -2.20268e-19 1.87003e-12 -8.81073e-19"/>
+                        <geom class="show" mesh="arm_l_hand_middle_a-cover" material="cover" pos="-0.214 0.01 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_middle_a-metal" material="metal" pos="-0.214 0.01 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="0 1.73472e-18 -0.000569833 0 1.73472e-18 -0.0404302" size="0.0072"/>
+                        <body name="middle_b_l" pos="0 0 -0.042">
+                          <joint name="middle_mid_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="-2.14401e-08 -2.59055e-09 -0.018174" mass="0.00694192" fullinertia="8.46892e-07 7.67833e-07 3.20872e-07 -9.92227e-14 3.47735e-14 1.63628e-13"/>
+                          <geom class="show" mesh="arm_l_hand_middle_b-cover" material="cover" pos="-0.214 0.01 -0.604"/>
+                          <geom class="show" mesh="arm_l_hand_middle_b-metal" material="metal" pos="-0.214 0.01 -0.604"/>
+                          <geom class="pad" type="capsule" fromto="0 1.73472e-18 -0.000671962 0 1.73472e-18 -0.0263424" size="0.0072"/>
+                          <body name="middle_c_l" pos="0 0 -0.028">
+                            <joint name="middle_end_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="1.78334e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 -8.49206e-14 1.62886e-12 -2.84012e-14"/>
+                            <geom class="show" mesh="arm_l_hand_middle_c-rubber" material="rubber" pos="-0.214 0.01 -0.576"/>
+                            <geom class="pad" type="capsule" fromto="0 0 -0.000569833 0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="ring_a_l" pos="0 0.032 -0.119">
+                        <joint name="ring_curl_l" axis="0 1 0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="-2.30197e-08 -4.35416e-16 -0.0210712" mass="0.0120235" fullinertia="2.61084e-06 2.47779e-06 5.20381e-07 -1.7053e-19 1.79793e-12 -5.82645e-19"/>
+                        <geom class="show" mesh="arm_l_hand_ring_a-cover" material="cover" pos="-0.214 -0.01 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_ring_a-metal" material="metal" pos="-0.214 -0.01 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="0 -1.73472e-18 -0.000569833 0 -1.73472e-18 -0.0383424" size="0.0072"/>
+                        <body name="ring_b_l" pos="0 0 -0.04">
+                          <joint name="ring_mid_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="-2.09016e-08 -2.81335e-09 -0.0171813" mass="0.00639219" fullinertia="7.34308e-07 6.57493e-07 3.00083e-07 -9.92226e-14 -3.42342e-14 1.45775e-13"/>
+                          <geom class="show" mesh="arm_l_hand_ring_b-cover" material="cover" pos="-0.214 -0.01 -0.606"/>
+                          <geom class="show" mesh="arm_l_hand_ring_b-metal" material="metal" pos="-0.214 -0.01 -0.606"/>
+                          <geom class="pad" type="capsule" fromto="0 -1.73472e-18 -0.000569833 0 -1.73472e-18 -0.0243424" size="0.0072"/>
+                          <body name="ring_c_l" pos="0 0 -0.026">
+                            <joint name="ring_end_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="1.78334e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 -8.49207e-14 1.62885e-12 -2.84009e-14"/>
+                            <geom class="show" mesh="arm_l_hand_ring_c-rubber" material="rubber" pos="-0.214 -0.01 -0.58"/>
+                            <geom class="pad" type="capsule" fromto="0 0 -0.000671962 0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="little_a_l" pos="0 0.052 -0.119">
+                        <joint name="little_curl_l" axis="0 1 0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="-2.54261e-08 -3.22312e-15 -0.0190915" mass="0.0108855" fullinertia="2.07532e-06 1.94795e-06 4.7752e-07 -2.54374e-18 1.65452e-12 -7.13385e-18"/>
+                        <geom class="show" mesh="arm_l_hand_little_a-cover" material="cover" pos="-0.214 -0.03 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_little_a-metal" material="metal" pos="-0.214 -0.03 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="0 0 -0.000569833 0 0 -0.0343424" size="0.0072"/>
+                        <body name="little_b_l" pos="0 0 -0.036">
+                          <joint name="little_mid_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="-2.09016e-08 -2.81335e-09 -0.0171813" mass="0.00639219" fullinertia="7.34308e-07 6.57493e-07 3.00083e-07 -9.92235e-14 -3.42504e-14 1.45775e-13"/>
+                          <geom class="show" mesh="arm_l_hand_little_b-cover" material="cover" pos="-0.214 -0.03 -0.61"/>
+                          <geom class="show" mesh="arm_l_hand_little_b-metal" material="metal" pos="-0.214 -0.03 -0.61"/>
+                          <geom class="pad" type="capsule" fromto="0 0 -0.000671962 0 0 -0.0244302" size="0.0072"/>
+                          <body name="little_c_l" pos="0 0 -0.026">
+                            <joint name="little_end_l" axis="0 1 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="1.78333e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 -8.49212e-14 1.62884e-12 -2.84031e-14"/>
+                            <geom class="show" mesh="arm_l_hand_little_c-rubber" material="rubber" pos="-0.214 -0.03 -0.584"/>
+                            <geom class="pad" type="capsule" fromto="0 0 -0.000671962 0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="thumb_base_l" pos="-0.004 -0.029 -0.069">
+                        <joint name="thumb_swing_l" axis="0 0 -1" range="0 100" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="3.51744e-11 -0.0175003 -2.97184e-10" mass="0.00771614" fullinertia="1.32388e-06 3.70101e-07 1.37271e-06 -2.94e-14 1.71876e-14 1.94569e-14"/>
+                        <geom class="show" mesh="arm_l_hand_thumb_base-metal" material="metal" pos="-0.21 0.051 -0.696"/>
+                        <body name="thumb_a_l" pos="0 -0.032 0">
+                          <joint name="thumb_curl_l" axis="1 0 0" range="-30 22" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                          <inertial pos="-2.0793e-09 1.7226e-08 -0.0211019" mass="0.0086488" fullinertia="1.19077e-06 1.27836e-06 3.85164e-07 9.9226e-14 2.16266e-13 1.37743e-13"/>
+                          <geom class="show" mesh="arm_l_hand_thumb_a-cover" material="cover" pos="-0.21 0.083 -0.696"/>
+                          <geom class="show" mesh="arm_l_hand_thumb_a-metal" material="metal" pos="-0.21 0.083 -0.696"/>
+                          <geom class="pad" type="capsule" fromto="0 3.23187e-05 -0.000549607 0 3.23187e-05 -0.0324526" size="0.0072"/>
+                          <body name="thumb_b_l" pos="0 0 -0.034">
+                            <joint name="thumb_end_l" axis="1 0 0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="3.28623e-09 -1.78334e-08 -0.012169" mass="0.00396405" fullinertia="3.23655e-07 3.36056e-07 2.01854e-07 8.49148e-14 -2.83803e-14 -1.62887e-12"/>
+                            <geom class="show" mesh="arm_l_hand_thumb_b-rubber" material="rubber" pos="-0.21 0.083 -0.662"/>
+                            <geom class="pad" type="capsule" fromto="0 1.20397e-05 -0.000549607 0 1.20397e-05 -0.01645" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="shoulder_yoke_r" pos="-0.146 0 0.255">
+            <joint name="shoulder_pitch_r" axis="-1 -0 -0" range="-45 150" armature="0.02" frictionloss="0.4" damping="0.05" />
+            <inertial pos="-0.0528423 -0.00087647 0.00154877" mass="0.839795" fullinertia="0.000626711 0.00126054 0.00103911 -1.17015e-05 1.28341e-05 -1.13983e-06"/>
+            <geom class="show" mesh="arm_l_shoulder_yoke-metal-r" material="metal" pos="0.146 -0 -1.215"/>
+            <geom class="show" mesh="arm_l_shoulder_yoke-dark-r" material="dark" pos="0.146 -0 -1.215"/>
+            <geom class="show" mesh="arm_l_shoulder_yoke-cover-r" material="cover" pos="0.146 -0 -1.215"/>
+            <body name="shoulder_bracket_r" pos="-0.068 -0.0225 0">
+              <joint name="shoulder_roll_r" axis="0 -1 -0" range="-90 -4" armature="0.0042" frictionloss="0.2" damping="0.05" />
+              <inertial pos="-0.00209426 0.0221411 -0.0545139" mass="0.540716" fullinertia="0.000862259 0.000791213 0.000368818 4.06469e-07 6.33601e-05 6.10317e-06"/>
+              <geom class="show" mesh="arm_l_shoulder_bracket-metal-r" material="metal" pos="0.214 0.0225 -1.215"/>
+              <geom class="show" mesh="arm_l_shoulder_bracket-dark-r" material="dark" pos="0.214 0.0225 -1.215"/>
+              <geom class="show" mesh="arm_l_shoulder_bracket-cover-r" material="cover" pos="0.214 0.0225 -1.215"/>
+              <body name="upper_arm_r" pos="-0 0.0225 -0.105">
+                <joint name="arm_yaw_r" axis="0 -0 -1" range="-80 80" armature="0.001" frictionloss="0.15" damping="0.05" />
+                <inertial pos="-0.000997732 -0.000122786 -0.112382" mass="0.954855" fullinertia="0.00459587 0.00433877 0.000695154 1.17286e-07 -4.06038e-05 1.83647e-05"/>
+                <geom class="show" mesh="arm_l_upper_arm-metal-r" material="metal" pos="0.214 -0 -1.11"/>
+                <geom class="show" mesh="arm_l_upper_arm-cover-r" material="cover" pos="0.214 -0 -1.11"/>
+                <geom class="show" mesh="arm_l_upper_arm-dark-r" material="dark" pos="0.214 -0 -1.11"/>
+                <geom class="body" type="capsule" fromto="-0 0 -0.01 -0 0 -0.15" size="0.04"/>
+                <body name="forearm_r" pos="-0.0225 0 -0.155">
+                  <joint name="elbow_r" axis="-1 -0 -0" range="0 115" armature="0.0042" frictionloss="0.2" damping="0.05" />
+                  <inertial pos="0.021157 0.000170645 -0.091653" mass="0.837823" fullinertia="0.00228693 0.00240061 0.000601237 -1.92301e-07 5.14759e-06 -6.86572e-06"/>
+                  <geom class="show" mesh="arm_l_forearm-metal-r" material="metal" pos="0.2365 -0 -0.955"/>
+                  <geom class="show" mesh="arm_l_forearm-cover-r" material="cover" pos="0.2365 -0 -0.955"/>
+                  <geom class="show" mesh="arm_l_forearm-dark-r" material="dark" pos="0.2365 -0 -0.955"/>
+                  <geom class="body" type="capsule" fromto="0.0225 0 -0.025 0.0225 0 -0.135" size="0.04"/>
+                  <body name="wrist_yoke_r" pos="0.0225 0 -0.159">
+                    <joint name="wrist_twist_r" axis="0 -0 -1" range="-90 90" armature="0.0007" frictionloss="0.08" damping="0.05" />
+                    <inertial pos="4.25357e-09 0.00119494 -0.0295171" mass="0.225674" fullinertia="7.81848e-05 7.33867e-05 7.16348e-05 -5.17762e-12 -1.67626e-11 6.20203e-07"/>
+                    <geom class="show" mesh="arm_l_wrist_yoke-metal-r" material="metal" pos="0.214 -0 -0.796"/>
+                    <geom class="show" mesh="arm_l_wrist_yoke-dark-r" material="dark" pos="0.214 -0 -0.796"/>
+                    <body name="palm_r" pos="-0 -0.022 -0.031">
+                      <joint name="wrist_bend_r" axis="0 -1 -0" range="-50 50" armature="0.0007" frictionloss="0.08" damping="0.05" />
+                      <inertial pos="-0.00223114 0.0213623 -0.0661385" mass="0.378738" fullinertia="0.000405978 0.000219577 0.000228183 1.81044e-06 5.01811e-07 -1.00474e-06"/>
+                      <geom class="show" mesh="arm_l_hand_palm-metal-r" material="metal" pos="0.214 0.022 -0.765"/>
+                      <geom class="show" mesh="arm_l_hand_palm-cover-r" material="cover" pos="0.214 0.022 -0.765"/>
+                      <geom class="pad" type="box" pos="-0.0025 0.022 -0.0735" size="0.0135 0.045 0.0435" />
+                      <site name="grip_r" pos="-0 0.022 -0.155"/>
+                      <body name="index_a_r" pos="-0 -0.008 -0.119">
+                        <joint name="index_curl_r" axis="0 -1 -0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="2.30197e-08 2.68188e-15 -0.0210712" mass="0.0120235" fullinertia="2.61084e-06 2.47779e-06 5.20381e-07 -1.53477e-18 -1.79794e-12 4.26326e-18"/>
+                        <geom class="show" mesh="arm_l_hand_index_a-cover-r" material="cover" pos="0.214 0.03 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_index_a-metal-r" material="metal" pos="0.214 0.03 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="-0 0 -0.000569833 -0 0 -0.0383424" size="0.0072"/>
+                        <body name="index_b_r" pos="-0 0 -0.04">
+                          <joint name="index_mid_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="2.09017e-08 -2.81334e-09 -0.0171813" mass="0.00639219" fullinertia="7.34308e-07 6.57493e-07 3.00083e-07 9.92217e-14 3.42445e-14 1.45779e-13"/>
+                          <geom class="show" mesh="arm_l_hand_index_b-cover-r" material="cover" pos="0.214 0.03 -0.606"/>
+                          <geom class="show" mesh="arm_l_hand_index_b-metal-r" material="metal" pos="0.214 0.03 -0.606"/>
+                          <geom class="pad" type="capsule" fromto="-0 0 -0.000569833 -0 0 -0.0243424" size="0.0072"/>
+                          <body name="index_c_r" pos="-0 0 -0.026">
+                            <joint name="index_end_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="-1.78334e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 8.49213e-14 -1.62887e-12 -2.84031e-14"/>
+                            <geom class="show" mesh="arm_l_hand_index_c-rubber-r" material="rubber" pos="0.214 0.03 -0.58"/>
+                            <geom class="pad" type="capsule" fromto="-0 0 -0.000671962 -0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="middle_a_r" pos="-0 0.012 -0.119">
+                        <joint name="middle_curl_r" axis="0 -1 -0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="2.19796e-08 1.89085e-16 -0.0220625" mass="0.0125924" fullinertia="2.9141e-06 2.77821e-06 5.41812e-07 2.20268e-19 -1.87003e-12 -8.81073e-19"/>
+                        <geom class="show" mesh="arm_l_hand_middle_a-cover-r" material="cover" pos="0.214 0.01 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_middle_a-metal-r" material="metal" pos="0.214 0.01 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="-0 1.73472e-18 -0.000569833 -0 1.73472e-18 -0.0404302" size="0.0072"/>
+                        <body name="middle_b_r" pos="-0 0 -0.042">
+                          <joint name="middle_mid_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="2.14401e-08 -2.59055e-09 -0.018174" mass="0.00694192" fullinertia="8.46892e-07 7.67833e-07 3.20872e-07 9.92227e-14 -3.47735e-14 1.63628e-13"/>
+                          <geom class="show" mesh="arm_l_hand_middle_b-cover-r" material="cover" pos="0.214 0.01 -0.604"/>
+                          <geom class="show" mesh="arm_l_hand_middle_b-metal-r" material="metal" pos="0.214 0.01 -0.604"/>
+                          <geom class="pad" type="capsule" fromto="-0 1.73472e-18 -0.000671962 -0 1.73472e-18 -0.0263424" size="0.0072"/>
+                          <body name="middle_c_r" pos="-0 0 -0.028">
+                            <joint name="middle_end_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="-1.78334e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 8.49206e-14 -1.62886e-12 -2.84012e-14"/>
+                            <geom class="show" mesh="arm_l_hand_middle_c-rubber-r" material="rubber" pos="0.214 0.01 -0.576"/>
+                            <geom class="pad" type="capsule" fromto="-0 0 -0.000569833 -0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="ring_a_r" pos="-0 0.032 -0.119">
+                        <joint name="ring_curl_r" axis="0 -1 -0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="2.30197e-08 -4.35416e-16 -0.0210712" mass="0.0120235" fullinertia="2.61084e-06 2.47779e-06 5.20381e-07 1.7053e-19 -1.79793e-12 -5.82645e-19"/>
+                        <geom class="show" mesh="arm_l_hand_ring_a-cover-r" material="cover" pos="0.214 -0.01 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_ring_a-metal-r" material="metal" pos="0.214 -0.01 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="-0 -1.73472e-18 -0.000569833 -0 -1.73472e-18 -0.0383424" size="0.0072"/>
+                        <body name="ring_b_r" pos="-0 0 -0.04">
+                          <joint name="ring_mid_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="2.09016e-08 -2.81335e-09 -0.0171813" mass="0.00639219" fullinertia="7.34308e-07 6.57493e-07 3.00083e-07 9.92226e-14 3.42342e-14 1.45775e-13"/>
+                          <geom class="show" mesh="arm_l_hand_ring_b-cover-r" material="cover" pos="0.214 -0.01 -0.606"/>
+                          <geom class="show" mesh="arm_l_hand_ring_b-metal-r" material="metal" pos="0.214 -0.01 -0.606"/>
+                          <geom class="pad" type="capsule" fromto="-0 -1.73472e-18 -0.000569833 -0 -1.73472e-18 -0.0243424" size="0.0072"/>
+                          <body name="ring_c_r" pos="-0 0 -0.026">
+                            <joint name="ring_end_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="-1.78334e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 8.49207e-14 -1.62885e-12 -2.84009e-14"/>
+                            <geom class="show" mesh="arm_l_hand_ring_c-rubber-r" material="rubber" pos="0.214 -0.01 -0.58"/>
+                            <geom class="pad" type="capsule" fromto="-0 0 -0.000671962 -0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="little_a_r" pos="-0 0.052 -0.119">
+                        <joint name="little_curl_r" axis="0 -1 -0" range="0 85" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="2.54261e-08 -3.22312e-15 -0.0190915" mass="0.0108855" fullinertia="2.07532e-06 1.94795e-06 4.7752e-07 2.54374e-18 -1.65452e-12 -7.13385e-18"/>
+                        <geom class="show" mesh="arm_l_hand_little_a-cover-r" material="cover" pos="0.214 -0.03 -0.646"/>
+                        <geom class="show" mesh="arm_l_hand_little_a-metal-r" material="metal" pos="0.214 -0.03 -0.646"/>
+                        <geom class="pad" type="capsule" fromto="-0 0 -0.000569833 -0 0 -0.0343424" size="0.0072"/>
+                        <body name="little_b_r" pos="-0 0 -0.036">
+                          <joint name="little_mid_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                          <inertial pos="2.09016e-08 -2.81335e-09 -0.0171813" mass="0.00639219" fullinertia="7.34308e-07 6.57493e-07 3.00083e-07 9.92235e-14 3.42504e-14 1.45775e-13"/>
+                          <geom class="show" mesh="arm_l_hand_little_b-cover-r" material="cover" pos="0.214 -0.03 -0.61"/>
+                          <geom class="show" mesh="arm_l_hand_little_b-metal-r" material="metal" pos="0.214 -0.03 -0.61"/>
+                          <geom class="pad" type="capsule" fromto="-0 0 -0.000671962 -0 0 -0.0244302" size="0.0072"/>
+                          <body name="little_c_r" pos="-0 0 -0.026">
+                            <joint name="little_end_r" axis="0 -1 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="-1.78333e-08 3.28621e-09 -0.012169" mass="0.00396405" fullinertia="3.36056e-07 3.23655e-07 2.01854e-07 8.49212e-14 -1.62884e-12 -2.84031e-14"/>
+                            <geom class="show" mesh="arm_l_hand_little_c-rubber-r" material="rubber" pos="0.214 -0.03 -0.584"/>
+                            <geom class="pad" type="capsule" fromto="-0 0 -0.000671962 -0 0 -0.0163278" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="thumb_base_r" pos="0.004 -0.029 -0.069">
+                        <joint name="thumb_swing_r" axis="0 -0 1" range="0 100" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                        <inertial pos="-3.51744e-11 -0.0175003 -2.97184e-10" mass="0.00771614" fullinertia="1.32388e-06 3.70101e-07 1.37271e-06 2.94e-14 -1.71876e-14 1.94569e-14"/>
+                        <geom class="show" mesh="arm_l_hand_thumb_base-metal-r" material="metal" pos="0.21 0.051 -0.696"/>
+                        <body name="thumb_a_r" pos="-0 -0.032 0">
+                          <joint name="thumb_curl_r" axis="1 -0 -0" range="-30 22" armature="0.0002" frictionloss="0.02" damping="0.002" />
+                          <inertial pos="2.0793e-09 1.7226e-08 -0.0211019" mass="0.0086488" fullinertia="1.19077e-06 1.27836e-06 3.85164e-07 -9.9226e-14 -2.16266e-13 1.37743e-13"/>
+                          <geom class="show" mesh="arm_l_hand_thumb_a-cover-r" material="cover" pos="0.21 0.083 -0.696"/>
+                          <geom class="show" mesh="arm_l_hand_thumb_a-metal-r" material="metal" pos="0.21 0.083 -0.696"/>
+                          <geom class="pad" type="capsule" fromto="-0 3.23187e-05 -0.000549607 -0 3.23187e-05 -0.0324526" size="0.0072"/>
+                          <body name="thumb_b_r" pos="-0 0 -0.034">
+                            <joint name="thumb_end_r" axis="1 -0 -0" range="-10 85" armature="5e-05" frictionloss="0.002" damping="0.002" />
+                            <inertial pos="-3.28623e-09 -1.78334e-08 -0.012169" mass="0.00396405" fullinertia="3.23655e-07 3.36056e-07 2.01854e-07 -8.49148e-14 2.83803e-14 -1.62887e-12"/>
+                            <geom class="show" mesh="arm_l_hand_thumb_b-rubber-r" material="rubber" pos="0.21 0.083 -0.662"/>
+                            <geom class="pad" type="capsule" fromto="-0 1.20397e-05 -0.000549607 -0 1.20397e-05 -0.01645" size="0.0072"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hip_yoke_l" pos="0.062 0 0.8">
+        <joint name="hip_pitch_l" axis="-1 0 0" range="-30 95" armature="0.02" frictionloss="0.4" damping="0.05" />
+        <inertial pos="0.0544371 -0.00226456 0.00241329" mass="1.30998" fullinertia="0.00165327 0.00244874 0.00166754 3.94389e-06 -2.61941e-05 -7.15921e-06"/>
+        <geom class="show" mesh="leg_l_hip_yoke-metal" material="metal" pos="-0.062 -0 -0.8"/>
+        <geom class="show" mesh="leg_l_hip_yoke-dark" material="dark" pos="-0.062 -0 -0.8"/>
+        <geom class="show" mesh="leg_l_hip_yoke-cover" material="cover" pos="-0.062 -0 -0.8"/>
+        <body name="hip_bracket_l" pos="0.056 -0.0295 0">
+          <joint name="hip_roll_l" axis="0 1 0" range="-40 4" armature="0.02" frictionloss="0.4" damping="0.05" />
+          <inertial pos="0.00147325 0.0287564 -0.0582008" mass="0.877428" fullinertia="0.00193549 0.00166853 0.0010782 -7.28691e-07 -6.10326e-05 2.79734e-05"/>
+          <geom class="show" mesh="leg_l_hip_bracket-metal" material="metal" pos="-0.118 0.0295 -0.8"/>
+          <geom class="show" mesh="leg_l_hip_bracket-dark" material="dark" pos="-0.118 0.0295 -0.8"/>
+          <geom class="show" mesh="leg_l_hip_bracket-cover" material="cover" pos="-0.118 0.0295 -0.8"/>
+          <body name="thigh_l" pos="0 0.0295 -0.112">
+            <joint name="hip_yaw_l" axis="0 0 1" range="-35 35" armature="0.0042" frictionloss="0.2" damping="0.05" />
+            <inertial pos="0.00165569 -0.000684655 -0.186525" mass="1.91172" fullinertia="0.0188132 0.0179114 0.0022571 -2.16805e-06 0.00019458 8.54568e-05"/>
+            <geom class="show" mesh="leg_l_thigh-metal" material="metal" pos="-0.118 -0 -0.688"/>
+            <geom class="show" mesh="leg_l_thigh-cover" material="cover" pos="-0.118 -0 -0.688"/>
+            <geom class="show" mesh="leg_l_thigh-dark" material="dark" pos="-0.118 -0 -0.688"/>
+            <geom class="body" type="capsule" fromto="0 0 -0.048 0 0 -0.228" size="0.052"/>
+            <body name="shin_l" pos="0.0295 0 -0.248">
+              <joint name="knee_l" axis="1 0 0" range="0 100" armature="0.02" frictionloss="0.4" damping="0.05" />
+              <inertial pos="-0.0296564 0.00208098 -0.147269" mass="2.20566" fullinertia="0.0166317 0.0169432 0.00294482 -7.15208e-07 0.000294623 0.000215617"/>
+              <geom class="show" mesh="leg_l_shin_out-metal" material="metal" pos="-0.1475 -0 -0.44"/>
+              <geom class="show" mesh="leg_l_shin_out-cover" material="cover" pos="-0.1475 -0 -0.44"/>
+              <geom class="show" mesh="leg_l_shin_out-dark" material="dark" pos="-0.1475 -0 -0.44"/>
+              <geom class="body" type="capsule" fromto="-0.0295 0 -0.06 -0.0295 0 -0.28" size="0.046"/>
+              <body name="ankle_cross_l" pos="-0.0295 0 -0.35">
+                <joint name="ankle_pitch_l" axis="1 0 0" range="-28 28" armature="0.0084" frictionloss="0.2" damping="0.002" />
+                <inertial pos="1.249e-16 -4.80034e-08 -6.93889e-17" mass="0.346282" fullinertia="9.56281e-05 9.63563e-05 0.000161188 7.94567e-15 7.94535e-15 1.52102e-19"/>
+                <geom class="show" mesh="leg_l_ankle_cross-metal" material="metal" pos="-0.118 -0 -0.09"/>
+                <body name="foot_l" pos="0 0 0">
+                  <joint name="ankle_roll_l" axis="0 1 0" range="-12 12" armature="0.0017355371900826444" frictionloss="0.09000000000000001" damping="0.002" />
+                  <inertial pos="0.000682893 0.00388257 -0.0386626" mass="0.94321" fullinertia="0.00698627 0.00531234 0.00274965 -3.29255e-05 -0.000164783 -0.00141548"/>
+                  <geom class="show" mesh="leg_l_foot-metal" material="metal" pos="-0.118 -0 -0.09"/>
+                  <geom class="show" mesh="leg_l_foot-rubber" material="rubber" pos="-0.118 -0 -0.09"/>
+                  <geom class="show" mesh="leg_l_foot-cover" material="cover" pos="-0.118 -0 -0.09"/>
+                  <geom class="show" mesh="leg_l_foot-dark" material="dark" pos="-0.118 -0 -0.09"/>
+                  <geom class="sole" type="box" pos="3.46007e-05 -0.01 -0.08" size="0.045965 0.09 0.01" />
+                  <site name="sole_l" pos="0 -0.012 -0.09"/>
+                  <body name="toe_l" pos="0 -0.104 -0.075">
+                    <joint name="toe_bend_l" axis="1 0 0" range="-30 0" armature="0.0002" stiffness="6" damping="0.05"/>
+                    <inertial pos="1.05154e-08 -0.0232086 -0.00414769" mass="0.118731" fullinertia="3.31034e-05 7.12157e-05 9.46235e-05 -3.74543e-11 -6.63142e-11 -1.3408e-06"/>
+                    <geom class="show" mesh="leg_l_toe-rubber" material="rubber" pos="-0.118 0.104 -0.015"/>
+                    <geom class="sole" type="box" pos="0 -0.0329854 -0.005" size="0.043 0.0249854 0.01" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hip_yoke_r" pos="-0.062 0 0.8">
+        <joint name="hip_pitch_r" axis="-1 -0 -0" range="-30 95" armature="0.02" frictionloss="0.4" damping="0.05" />
+        <inertial pos="-0.0544371 -0.00226456 0.00241329" mass="1.30998" fullinertia="0.00165327 0.00244874 0.00166754 -3.94389e-06 2.61941e-05 -7.15921e-06"/>
+        <geom class="show" mesh="leg_l_hip_yoke-metal-r" material="metal" pos="0.062 -0 -0.8"/>
+        <geom class="show" mesh="leg_l_hip_yoke-dark-r" material="dark" pos="0.062 -0 -0.8"/>
+        <geom class="show" mesh="leg_l_hip_yoke-cover-r" material="cover" pos="0.062 -0 -0.8"/>
+        <body name="hip_bracket_r" pos="-0.056 -0.0295 0">
+          <joint name="hip_roll_r" axis="0 -1 -0" range="-40 4" armature="0.02" frictionloss="0.4" damping="0.05" />
+          <inertial pos="-0.00147325 0.0287564 -0.0582008" mass="0.877428" fullinertia="0.00193549 0.00166853 0.0010782 7.28691e-07 6.10326e-05 2.79734e-05"/>
+          <geom class="show" mesh="leg_l_hip_bracket-metal-r" material="metal" pos="0.118 0.0295 -0.8"/>
+          <geom class="show" mesh="leg_l_hip_bracket-dark-r" material="dark" pos="0.118 0.0295 -0.8"/>
+          <geom class="show" mesh="leg_l_hip_bracket-cover-r" material="cover" pos="0.118 0.0295 -0.8"/>
+          <body name="thigh_r" pos="-0 0.0295 -0.112">
+            <joint name="hip_yaw_r" axis="0 -0 -1" range="-35 35" armature="0.0042" frictionloss="0.2" damping="0.05" />
+            <inertial pos="-0.00165569 -0.000684655 -0.186525" mass="1.91172" fullinertia="0.0188132 0.0179114 0.0022571 2.16805e-06 -0.00019458 8.54568e-05"/>
+            <geom class="show" mesh="leg_l_thigh-metal-r" material="metal" pos="0.118 -0 -0.688"/>
+            <geom class="show" mesh="leg_l_thigh-cover-r" material="cover" pos="0.118 -0 -0.688"/>
+            <geom class="show" mesh="leg_l_thigh-dark-r" material="dark" pos="0.118 -0 -0.688"/>
+            <geom class="body" type="capsule" fromto="-0 0 -0.048 -0 0 -0.228" size="0.052"/>
+            <body name="shin_r" pos="-0.0295 0 -0.248">
+              <joint name="knee_r" axis="1 -0 -0" range="0 100" armature="0.02" frictionloss="0.4" damping="0.05" />
+              <inertial pos="0.0296564 0.00208098 -0.147269" mass="2.20566" fullinertia="0.0166317 0.0169432 0.00294482 7.15208e-07 -0.000294623 0.000215617"/>
+              <geom class="show" mesh="leg_l_shin_out-metal-r" material="metal" pos="0.1475 -0 -0.44"/>
+              <geom class="show" mesh="leg_l_shin_out-cover-r" material="cover" pos="0.1475 -0 -0.44"/>
+              <geom class="show" mesh="leg_l_shin_out-dark-r" material="dark" pos="0.1475 -0 -0.44"/>
+              <geom class="body" type="capsule" fromto="0.0295 0 -0.06 0.0295 0 -0.28" size="0.046"/>
+              <body name="ankle_cross_r" pos="0.0295 0 -0.35">
+                <joint name="ankle_pitch_r" axis="1 -0 -0" range="-28 28" armature="0.0084" frictionloss="0.2" damping="0.002" />
+                <inertial pos="-1.249e-16 -4.80034e-08 -6.93889e-17" mass="0.346282" fullinertia="9.56281e-05 9.63563e-05 0.000161188 -7.94567e-15 -7.94535e-15 1.52102e-19"/>
+                <geom class="show" mesh="leg_l_ankle_cross-metal-r" material="metal" pos="0.118 -0 -0.09"/>
+                <body name="foot_r" pos="-0 0 0">
+                  <joint name="ankle_roll_r" axis="0 -1 -0" range="-12 12" armature="0.0017355371900826444" frictionloss="0.09000000000000001" damping="0.002" />
+                  <inertial pos="-0.000682893 0.00388257 -0.0386626" mass="0.94321" fullinertia="0.00698627 0.00531234 0.00274965 3.29255e-05 0.000164783 -0.00141548"/>
+                  <geom class="show" mesh="leg_l_foot-metal-r" material="metal" pos="0.118 -0 -0.09"/>
+                  <geom class="show" mesh="leg_l_foot-rubber-r" material="rubber" pos="0.118 -0 -0.09"/>
+                  <geom class="show" mesh="leg_l_foot-cover-r" material="cover" pos="0.118 -0 -0.09"/>
+                  <geom class="show" mesh="leg_l_foot-dark-r" material="dark" pos="0.118 -0 -0.09"/>
+                  <geom class="sole" type="box" pos="-3.46007e-05 -0.01 -0.08" size="0.045965 0.09 0.01" />
+                  <site name="sole_r" pos="-0 -0.012 -0.09"/>
+                  <body name="toe_r" pos="-0 -0.104 -0.075">
+                    <joint name="toe_bend_r" axis="1 -0 -0" range="-30 0" armature="0.0002" stiffness="6" damping="0.05"/>
+                    <inertial pos="-1.05154e-08 -0.0232086 -0.00414769" mass="0.118731" fullinertia="3.31034e-05 7.12157e-05 9.46235e-05 3.74543e-11 6.63142e-11 -1.3408e-06"/>
+                    <geom class="show" mesh="leg_l_toe-rubber-r" material="rubber" pos="0.118 0.104 -0.015"/>
+                    <geom class="sole" type="box" pos="-0 -0.0329854 -0.005" size="0.043 0.0249854 0.01" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="bench_a" pos="0 -1.42 0" euler="0 0 0">
+      <geom class="thing" type="box" pos="0 0 0.7350" size=".50 .25 .015" rgba=".74 .6 .42 1"/>
+      <geom class="thing" type="box" pos="-0.47 -0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="-0.47 0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0.47 -0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0.47 0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+    </body>
+    <body name="bench_b" pos="1.75 -0.35 0" euler="0 0 90">
+      <geom class="thing" type="box" pos="0 0 0.7350" size=".50 .25 .015" rgba=".74 .6 .42 1"/>
+      <geom class="thing" type="box" pos="-0.47 -0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="-0.47 0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0.47 -0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0.47 0.22 0.3600" size=".02 .02 0.3600" rgba=".3 .32 .35 1"/>
+    </body>
+    <body name="shelf" pos="-1.7 -0.6 0" euler="0 0 -90">
+      <geom class="thing" type="box" pos="-0.5 -0.2 .7" size=".015 .015 .7" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="-0.5 0.2 .7" size=".015 .015 .7" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0.5 -0.2 .7" size=".015 .015 .7" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0.5 0.2 .7" size=".015 .015 .7" rgba=".3 .32 .35 1"/>
+      <geom class="thing" type="box" pos="0 0 0.15" size=".5 .2 .01" rgba=".66 .68 .7 1"/>
+      <geom class="thing" type="box" pos="0 0 0.55" size=".5 .2 .01" rgba=".66 .68 .7 1"/>
+      <geom class="thing" type="box" pos="0 0 1.0" size=".5 .2 .01" rgba=".66 .68 .7 1"/>
+      <geom class="thing" type="box" pos="0 0 1.39" size=".5 .2 .01" rgba=".66 .68 .7 1"/>
+    </body>
+    <body name="tote" pos="0 -1.33 0.7500">
+      <freejoint name="tote"/>
+      <geom class="thing" type="box" pos="0 0 0.002" size="0.2 0.15 0.002" mass="0.44681" rgba=".16 .42 .75 1"/>
+      <geom class="thing" type="box" pos="0.198 0 0.085" size="0.002 0.15 0.085" mass="0.18989" rgba=".16 .42 .75 1"/>
+      <geom class="thing" type="box" pos="-0.198 0 0.085" size="0.002 0.15 0.085" mass="0.18989" rgba=".16 .42 .75 1"/>
+      <geom class="thing" type="box" pos="0 0.148 0.085" size="0.2 0.002 0.085" mass="0.25319" rgba=".16 .42 .75 1"/>
+      <geom class="thing" type="box" pos="0 -0.148 0.085" size="0.2 0.002 0.085" mass="0.25319" rgba=".16 .42 .75 1"/>
+      <geom class="thing" type="box" pos="0.225 0 0.167" size="0.025 0.06 0.003" mass="0.03351" rgba=".16 .42 .75 1"/>
+      <geom class="thing" type="box" pos="-0.225 0 0.167" size="0.025 0.06 0.003" mass="0.03351" rgba=".16 .42 .75 1"/>
+      <geom class="thing" name="load0" type="box" pos="-0.128 -0.066 0.0290" size=".060 .052 .025" mass="0.10000" rgba=".95 .62 .15 1"/>
+      <geom class="thing" name="load1" type="box" pos="-0.128 0.066 0.0290" size=".060 .052 .025" mass="0.10000" rgba=".95 .62 .15 1"/>
+      <geom class="thing" name="load2" type="box" pos="0 -0.066 0.0290" size=".060 .052 .025" mass="0.10000" rgba=".95 .62 .15 1"/>
+      <geom class="thing" name="load3" type="box" pos="0 0.066 0.0290" size=".060 .052 .025" mass="0.10000" rgba=".95 .62 .15 1"/>
+      <geom class="thing" name="load4" type="box" pos="0.128 -0.066 0.0290" size=".060 .052 .025" mass="0.10000" rgba=".95 .62 .15 1"/>
+      <geom class="thing" name="load5" type="box" pos="0.128 0.066 0.0290" size=".060 .052 .025" mass="0.10000" rgba=".95 .62 .15 1"/>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="index_mid_l" joint2="index_curl_l" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="index_end_l" joint2="index_curl_l" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="middle_mid_l" joint2="middle_curl_l" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="middle_end_l" joint2="middle_curl_l" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="ring_mid_l" joint2="ring_curl_l" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="ring_end_l" joint2="ring_curl_l" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="little_mid_l" joint2="little_curl_l" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="little_end_l" joint2="little_curl_l" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="thumb_end_l" joint2="thumb_curl_l" polycoef="-0 0.8 0 0 0" solref="0.004 1"/>
+    <joint joint1="index_mid_r" joint2="index_curl_r" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="index_end_r" joint2="index_curl_r" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="middle_mid_r" joint2="middle_curl_r" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="middle_end_r" joint2="middle_curl_r" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="ring_mid_r" joint2="ring_curl_r" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="ring_end_r" joint2="ring_curl_r" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="little_mid_r" joint2="little_curl_r" polycoef="-0.125664 0.9 0 0 0" solref="0.004 1"/>
+    <joint joint1="little_end_r" joint2="little_curl_r" polycoef="-0.0767945 0.55 0 0 0" solref="0.004 1"/>
+    <joint joint1="thumb_end_r" joint2="thumb_curl_r" polycoef="-0 0.8 0 0 0" solref="0.004 1"/>
+  </equality>
+  <contact>
+    <exclude body1="thigh_l" body2="shin_l"/>
+    <exclude body1="foot_l" body2="toe_l"/>
+    <exclude body1="upper_arm_l" body2="forearm_l"/>
+    <exclude body1="forearm_l" body2="palm_l"/>
+    <exclude body1="thigh_r" body2="shin_r"/>
+    <exclude body1="foot_r" body2="toe_r"/>
+    <exclude body1="upper_arm_r" body2="forearm_r"/>
+    <exclude body1="forearm_r" body2="palm_r"/>
+    <exclude body1="pelvis" body2="thigh_l"/>
+    <exclude body1="chest" body2="upper_arm_l"/>
+    <exclude body1="pelvis" body2="thigh_r"/>
+    <exclude body1="chest" body2="upper_arm_r"/>
+    <exclude body1="pelvis" body2="chest"/><exclude body1="chest" body2="head_frame"/>
+  </contact>
+  <tendon>
+    <fixed name="calf_a_l"><joint joint="ankle_pitch_l" coef="1"/><joint joint="ankle_roll_l" coef="-0.454545"/></fixed>
+    <fixed name="calf_b_l"><joint joint="ankle_pitch_l" coef="1"/><joint joint="ankle_roll_l" coef="0.454545"/></fixed>
+    <fixed name="calf_a_r"><joint joint="ankle_pitch_r" coef="1"/><joint joint="ankle_roll_r" coef="-0.454545"/></fixed>
+    <fixed name="calf_b_r"><joint joint="ankle_pitch_r" coef="1"/><joint joint="ankle_roll_r" coef="0.454545"/></fixed>
+  </tendon>
+  <actuator>
+    <motor name="waist_turn" joint="waist_turn" ctrlrange="-17 17" user="17 6 42.9"/>
+    <position name="waist_bend" joint="waist_bend" kp="4000" kv="200" forcerange="-42 42" ctrlrange="-0.087 0.524"/>
+    <motor name="neck_turn" joint="neck_turn" ctrlrange="-5.5 5.5" user="5.5 1.6 50.3"/>
+    <motor name="head_nod" joint="head_nod" ctrlrange="-5.5 5.5" user="5.5 1.6 50.3"/>
+    <motor name="shoulder_pitch_l" joint="shoulder_pitch_l" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="shoulder_roll_l" joint="shoulder_roll_l" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="arm_yaw_l" joint="arm_yaw_l" ctrlrange="-14 14" user="14 5 33"/>
+    <motor name="elbow_l" joint="elbow_l" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="wrist_twist_l" joint="wrist_twist_l" ctrlrange="-5.5 5.5" user="5.5 1.6 50.3"/>
+    <motor name="wrist_bend_l" joint="wrist_bend_l" ctrlrange="-5.5 5.5" user="5.5 1.6 50.3"/>
+    <motor name="index_curl_l" joint="index_curl_l" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="middle_curl_l" joint="middle_curl_l" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="ring_curl_l" joint="ring_curl_l" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="little_curl_l" joint="little_curl_l" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="thumb_swing_l" joint="thumb_swing_l" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="thumb_curl_l" joint="thumb_curl_l" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="shoulder_pitch_r" joint="shoulder_pitch_r" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="shoulder_roll_r" joint="shoulder_roll_r" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="arm_yaw_r" joint="arm_yaw_r" ctrlrange="-14 14" user="14 5 33"/>
+    <motor name="elbow_r" joint="elbow_r" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="wrist_twist_r" joint="wrist_twist_r" ctrlrange="-5.5 5.5" user="5.5 1.6 50.3"/>
+    <motor name="wrist_bend_r" joint="wrist_bend_r" ctrlrange="-5.5 5.5" user="5.5 1.6 50.3"/>
+    <motor name="index_curl_r" joint="index_curl_r" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="middle_curl_r" joint="middle_curl_r" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="ring_curl_r" joint="ring_curl_r" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="little_curl_r" joint="little_curl_r" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="thumb_swing_r" joint="thumb_swing_r" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="thumb_curl_r" joint="thumb_curl_r" ctrlrange="-0.33 0.33" user="0.33 0.11 11.5"/>
+    <motor name="hip_pitch_l" joint="hip_pitch_l" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="hip_roll_l" joint="hip_roll_l" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="hip_yaw_l" joint="hip_yaw_l" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="knee_l" joint="knee_l" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="hip_pitch_r" joint="hip_pitch_r" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="hip_roll_r" joint="hip_roll_r" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="hip_yaw_r" joint="hip_yaw_r" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="knee_r" joint="knee_r" ctrlrange="-60 60" user="60 20 20.4"/>
+    <motor name="calf_a_l" tendon="calf_a_l" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="calf_b_l" tendon="calf_b_l" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="calf_a_r" tendon="calf_a_r" ctrlrange="-17 17" user="17 6 42.9"/>
+    <motor name="calf_b_r" tendon="calf_b_r" ctrlrange="-17 17" user="17 6 42.9"/>
+  </actuator>
+</mujoco>

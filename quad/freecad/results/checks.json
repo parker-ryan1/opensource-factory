@@ -1,0 +1,75 @@
+{
+ "printed parts": {
+  "ok": true,
+  "result": "each is one closed solid"
+ },
+ "overlaps": {
+  "ok": true,
+  "result": "406 pairs of parts tried, none overlap"
+ },
+ "screw lines": {
+  "ok": true,
+  "result": "16 motor, 8 shell, 4 arm, 4 pod, 4 stack, 2 camera, 2 mast, 4 tray, 4 computer and 2 eye screws, all clear"
+ },
+ "propellers": {
+  "ok": true,
+  "result": "nearest thing is 13.9 mm away (propeller_1 and eye_mount)"
+ },
+ "arm tube grip": {
+  "ok": true,
+  "result": "32 mm in the body, 31 mm in the motor pod"
+ },
+ "FPV camera view (note, not a limit)": {
+  "ok": true,
+  "result": "clear to a 70 degree cone, then it sees propeller"
+ },
+ "AI camera view": {
+  "ok": true,
+  "result": "nothing of the quad is in its picture, looking 15 degrees down"
+ },
+ "take-off weight": {
+  "ok": true,
+  "result": "1236 g"
+ },
+ "balance point": {
+  "ok": true,
+  "result": "-0.6 mm forward, -0.5 mm left, 20.2 mm above the arms (aim: within 5 mm of the middle)"
+ },
+ "inertia_kg_m2": [
+  0.00496,
+  0.00535,
+  0.00902
+ ],
+ "lift": {
+  "ok": true,
+  "result": "about 770 g a motor within the battery's 45 A gives 2.5 times the weight (calculated, not a bench test)"
+ },
+ "plastic round the inserts": {
+  "ok": true,
+  "result": "shell 2.1 mm, arm 4.0 mm, stack 2.0 mm, camera 2.5 mm, mast 2.0 mm (aim: 1.6 mm or more)"
+ },
+ "motor screws": {
+  "ok": true,
+  "result": "a driver reaches all four from below, plate is 5.0 mm, so an M3x8 goes 3.0 mm into the motor and an M3x10 goes 5.0 mm (measure the thread depth first)"
+ },
+ "battery and strap": {
+  "ok": true,
+  "result": "a 19 x 2 mm strap loop clears everything; the battery is 9.5 mm from the next part (gps_mast)"
+ },
+ "printer": {
+  "ok": true,
+  "result": "longest side of any printed part is 130 mm (bed 256 mm)"
+ },
+ "motor pod, motor at full peak thrust": {
+  "ok": true,
+  "result": "highest stress 2.8 and 3.4 MPa on the coarse and fine mesh, of about 40 (nylon-carbon across the layers, estimate), 11.7 times margin, moves 0.04 mm"
+ },
+ "motor pod, hard landing, 60 N up and 20 N sideways on one leg": {
+  "ok": true,
+  "result": "highest stress 11.7 and 11.9 MPa on the coarse and fine mesh, of about 40 (nylon-carbon across the layers, estimate), 3.4 times margin, moves 0.17 mm"
+ },
+ "body shells, arm root at full peak thrust, cut and held through the middle": {
+  "ok": true,
+  "result": "highest stress 4.4 and 4.1 MPa on the coarse and fine mesh, of about 25 (PETG-carbon across the layers, estimate), 5.6 times margin, moves 0.14 mm"
+ }
+}

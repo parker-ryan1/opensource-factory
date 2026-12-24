@@ -1,0 +1,96 @@
+{
+ "part": "upper_arm",
+ "held_and_loaded": "Held at 4 M3 yaw motor screws, loaded over the elbow motor cup.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 18361,
+  "nodes": 33933,
+  "mesh_volume_error_pct": -0.3247220832241382,
+  "seconds": 48.85060739517212,
+  "cases": {
+   "arm straight out, forearm + 2 kg at 2 x weight": {
+    "peak_MPa": 60.11788131655007,
+    "peak_at": [
+     223.2,
+     -13.0,
+     1110.0
+    ],
+    "factor": 8.366894990052275,
+    "away_MPa": 31.146423739601314,
+    "away_at": [
+     224.0,
+     16.4,
+     1099.5
+    ],
+    "away_factor": 16.149526642458714,
+    "moves_mm": 0.322190401461057,
+    "reaction_error_N": 0.00013216589496778397
+   },
+   "elbow and yaw motors at peak, 2 x weight": {
+    "peak_MPa": 102.10945066380634,
+    "peak_at": [
+     223.2,
+     -13.0,
+     1110.0
+    ],
+    "factor": 4.926086632824214,
+    "away_MPa": 66.70548086211733,
+    "away_at": [
+     224.0,
+     -16.9,
+     1099.6
+    ],
+    "away_factor": 7.540609759484673,
+    "moves_mm": 0.3277068310475691,
+    "reaction_error_N": 9.249410511813494e-05
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 66509,
+  "nodes": 113623,
+  "mesh_volume_error_pct": -0.13685663939427828,
+  "seconds": 617.4215888977051,
+  "cases": {
+   "arm straight out, forearm + 2 kg at 2 x weight": {
+    "peak_MPa": 53.428105061662066,
+    "peak_at": [
+     222.2,
+     -14.1,
+     1109.4
+    ],
+    "factor": 9.414520680070558,
+    "away_MPa": 37.41654451838117,
+    "away_at": [
+     225.7,
+     16.2,
+     997.6
+    ],
+    "away_factor": 13.443251013008357,
+    "moves_mm": 0.32418100014921875,
+    "reaction_error_N": 0.00026506000001891294
+   },
+   "elbow and yaw motors at peak, 2 x weight": {
+    "peak_MPa": 92.5240677966009,
+    "peak_at": [
+     222.1,
+     -14.2,
+     1110.0
+    ],
+    "factor": 5.43642332182977,
+    "away_MPa": 69.80937560743972,
+    "away_at": [
+     224.0,
+     16.5,
+     1099.6
+    ],
+    "away_factor": 7.205335896836102,
+    "moves_mm": 0.33012782776259564,
+    "reaction_error_N": 0.0002402799999456917
+   }
+  }
+ }
+}

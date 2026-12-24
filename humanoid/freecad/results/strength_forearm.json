@@ -1,0 +1,60 @@
+{
+ "part": "forearm",
+ "held_and_loaded": "Held at 6 elbow motor screws, loaded at the 4 wrist motor screws. The side plate is left out.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 15792,
+  "nodes": 29026,
+  "mesh_volume_error_pct": 0.20613030686869038,
+  "seconds": 41.56894040107727,
+  "cases": {
+   "forearm straight out, hand + 2 kg at 2 x weight, twist motor at peak": {
+    "peak_MPa": 48.39674166780239,
+    "peak_at": [
+     199.3,
+     -14.9,
+     840.0
+    ],
+    "factor": 10.393261667337374,
+    "away_MPa": 24.490422538949854,
+    "away_at": [
+     243.5,
+     -4.6,
+     942.8
+    ],
+    "away_factor": 20.53864114430949,
+    "moves_mm": 0.16719738706093099,
+    "reaction_error_N": 0.00025420000003650856
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 64589,
+  "nodes": 107715,
+  "mesh_volume_error_pct": 0.07677414762055079,
+  "seconds": 178.14005422592163,
+  "cases": {
+   "forearm straight out, hand + 2 kg at 2 x weight, twist motor at peak": {
+    "peak_MPa": 57.284643249096874,
+    "peak_at": [
+     236.5,
+     -8.7,
+     942.0
+    ],
+    "factor": 8.78071279614594,
+    "away_MPa": 25.233851495628784,
+    "away_at": [
+     243.0,
+     -4.2,
+     943.2
+    ],
+    "away_factor": 19.933540469917318,
+    "moves_mm": 0.16745342002520575,
+    "reaction_error_N": 0.00013640000003078967
+   }
+  }
+ }
+}

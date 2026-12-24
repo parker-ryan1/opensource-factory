@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Humanoid physics playback</title>
+<meta name="claude:search" content="3D playback of a humanoid helper robot recorded in a physics simulation. It walks to a bench, lifts a tote, carries it to a second bench and recovers from shoves. Play, pause, scrub, slow down, orbit the camera and hide the covers to see the motors. Dark petrol workshop look; a robot motion viewer or replay.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f3a42;--deep:#0a2a30;--key:#1b525c;--ink:#f3f8f7;--soft:#b9d0d1;--hot:#ff8126}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(24px,3.4vw,38px)}
+h2{font-size:26px;margin-bottom:14px}
+
+/* pan-y: a sideways drag turns the view, an up or down swipe still scrolls the page */
+#stage{position:relative;height:min(74vh,760px);min-height:420px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#17505a}
+#stage:active{cursor:grabbing}
+#stage:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#stage canvas{display:block;position:absolute;inset:0}
+#top{position:absolute;inset:18px 20px auto;pointer-events:none;text-shadow:0 1px 10px #0a2a3099}
+#now{font-size:18px;margin-top:6px;min-height:1.6em}
+#wait{position:absolute;inset:auto 20px 20px;max-width:340px;pointer-events:none}
+#load{height:6px;border-radius:3px;background:#0a2a30;overflow:hidden;margin-top:8px}
+#load i{display:block;height:100%;width:0;background:var(--hot)}
+#zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:#0a2a30cc}
+#hint{position:absolute;right:122px;bottom:25px;font-size:14px;color:var(--ink);text-shadow:0 1px 6px #0a2a30;pointer-events:none}
+[hidden]{display:none!important}
+
+#bar{background:var(--deep);padding:10px max(16px,3vw) 16px}
+#line{display:flex;gap:14px;align-items:center}
+#track{position:relative;flex:1}
+#marks{position:absolute;inset:0 8px;pointer-events:none}
+#marks i{position:absolute;top:31px;width:2px;height:7px;background:var(--soft);opacity:.7}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+#clock{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+#row{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+#row div{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--key);border:0;border-radius:8px;min-height:44px;padding:0 15px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#256673}
+button[aria-pressed=true]{background:var(--hot);color:#1c0d02}
+#row .opt[aria-pressed=true]{background:var(--soft);color:#0a2a30}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#play{min-width:84px}
+
+main{padding:34px max(16px,5vw) 52px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;max-width:1320px;margin:auto}
+main:not(:has(*)){display:none}
+.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin:0 0 13px}
+.t b{text-align:right;font-variant-numeric:tabular-nums}
+.t i{grid-column:1/-1;height:10px;background:var(--key);border-radius:5px;overflow:hidden}
+.t i::before{content:"";display:block;height:100%;width:var(--w);background:var(--hot)}
+li{margin-bottom:9px}ul{padding-left:19px;margin:0}p{max-width:68ch;margin:0 0 12px}
+
+@media(max-width:820px){
+  main{grid-template-columns:minmax(0,1fr)}
+  #hint{display:none}
+}
+@media(max-width:560px){
+  #stage{height:62vh}
+  #now{font-size:16px}
+  #line{flex-wrap:wrap;gap:0 14px;justify-content:space-between}
+  #track{order:-1;flex:1 0 100%}
+  #row div{width:100%}
+  #row button{flex:1 1 auto;padding:0 10px}
+}
+</style></head><body>
+<section id="stage" tabindex="0" aria-label="3D view of the robot. Drag or use the arrow keys to look around, plus and minus to zoom.">
+  <div id="top"><h1>Humanoid physics playback</h1><div id="now" aria-live="polite"></div></div>
+  <div id="wait"><span id="msg">Loading the robot</span><div id="load"><i></i></div></div>
+  <div id="hint">Drag to look around, Ctrl + scroll to zoom</div>
+  <div id="zoom"><button id="out" aria-label="Zoom out">&minus;</button><button id="in" aria-label="Zoom in">+</button></div>
+</section>
+<section id="bar">
+  <div id="line"><button id="play">Pause</button><div id="track"><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Time"><div id="marks"></div></div><span id="clock"></span></div>
+  <div id="row"><div id="runs"></div><div><button id="slow" class="opt" aria-pressed="false">Slow motion</button><button id="covers" class="opt" aria-pressed="false">Hide covers</button><button id="follow" class="opt" aria-pressed="true">Follow robot</button></div></div>
+</section>
+<main><section><h2>33 of 35 tests passed</h2><div class="t"><span>Tote deliveries with sensor noise</span><b>10 of 10</b><i style="--w:100%"></i></div><div class="t"><span>Harder deliveries: slippery floor, other weights</span><b>3 of 4</b><i style="--w:75%"></i></div><div class="t"><span>Shoves while standing, up to 140 N</span><b>11 of 12</b><i style="--w:92%"></i></div><div class="t"><span>Walks, including slippery floors and extra weight</span><b>9 of 9</b><i style="--w:100%"></i></div><p>It couldn't lift a 5 kg tote, and a 140 N shove backwards knocks it over.</p></section><section><h2>What this is</h2><p>Every movement comes from a physics simulation in MuJoCo, using the robot's real shapes and weights. Nothing is animated by hand. Each recording shows one run.</p><ul><li>Nothing has been built. This is a design and a simulation.</li><li>The robot is told its own position. A real one would have to work it out from its sensors.</li><li>The arm, wrist and hip motors would need rests or cooling between deliveries.</li><li>The design has known safety faults to fix first, and someone qualified should check it before anyone builds it.</li></ul></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+// Every data file the page loads, relative to this page. Made by humanoid/sim/make_view.py.
+const FILES = { info: 'info.json', robot: 'robot.bin', run: key => key + '.bin' };
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), on = id => $(id).getAttribute('aria-pressed') === 'true';
+
+// colour, roughness, metalness
+const LOOK = {
+  cover: [0xe9edee, .42, 0], metal: [0xa3adb4, .34, .85], dark: [0x2a3035, .5, .3],
+  rubber: [0x1d1f21, .85, 0], visor: [0x05080b, .08, .3], trim: [0xff7a1a, .45, 0]
+};
+const SKY = 0x1f626d, FLOOR = 0x1c5a65;
+
+let R, scene, cam, run = null, t = 0, playing = true, speed = 1, pickNo = 0, dirty = true, arrow;
+const covers = [], shapes = {};
+const eye = { az: -.72, el: .22, d: 3.1, x: 0, y: 0, z: .8 };
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const colour = hex => new THREE.Color(hex).convertSRGBToLinear();
+
+/* ---------- loading ---------- */
+function progress(text, part) {
+  $('wait').hidden = text === null;
+  if (text === null) return;
+  $('msg').textContent = text;
+  $('load').hidden = part === undefined;
+  $('load').firstChild.style.width = 100 * Math.min(1, part || 0) + '%';
+}
+async function get(url, tell) {
+  const res = await fetch(url);
+  if (!res.ok) throw Error(url + ' ' + res.status);
+  const reader = res.body.getReader(), chunks = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); n += value.length;
+    if (tell) tell(n);
+  }
+  const all = new Uint8Array(n);
+  let at = 0;
+  for (const c of chunks) { all.set(c, at); at += c.length; }
+  return all.buffer;
+}
+const bad = e => { console.error(e); progress('The 3D view could not load. Reload the page to try again. (' + e.message + ')'); };
+
+/* ---------- scene ---------- */
+function studio() { // soft panels for the metal and visor to reflect
+  const s = new THREE.Scene(), box = new THREE.BoxGeometry(1, 1, 1);
+  const put = (c, k, p, z) => {
+    const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: colour(c).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...p); m.scale.set(...z); s.add(m);
+  };
+  put(0x3b7d88, .55, [0, 0, 0], [20, 20, 20]);
+  put(0x1d5660, .5, [0, 0, -9], [19, 19, .1]);
+  put(0xfff4e6, 7, [-3, 3, 9], [8, 5, .1]);
+  put(0xffffff, 4, [-9, -2, 3], [.1, 7, 6]);
+  put(0xbfeaff, 3, [9, 1, 3], [.1, 4, 8]);
+  const maker = new THREE.PMREMGenerator(R), map = maker.fromScene(s, .03).texture;
+  maker.dispose();
+  return map;
+}
+function setScene() {
+  R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputEncoding = THREE.sRGBEncoding;
+  R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.toneMappingExposure = 1;
+  R.shadowMap.enabled = true;
+  R.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.prepend(R.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(SKY); // r128 draws background and fog after colour conversion, so these stay as they are
+  scene.fog = new THREE.Fog(SKY, 5, 12);
+  scene.environment = studio();
+  cam = new THREE.PerspectiveCamera(34, 1, .05, 40);
+  cam.up.set(0, 0, 1);
+
+  const sun = new THREE.DirectionalLight(0xfff0dc, 1.9);
+  sun.position.set(-2.2, -3.4, 4.8);
+  sun.target.position.set(.3, -.6, 0);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -3.2, right: 3.2, bottom: -3.2, top: 3.2, near: .5, far: 12 });
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .01; sun.shadow.radius = 2.5;
+  scene.add(sun, sun.target);
+  const rim = new THREE.DirectionalLight(0x8fdcff, .9);
+  rim.position.set(3, 3, 2.2);
+  scene.add(rim);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: colour(FLOOR), roughness: .95, envMapIntensity: .5 }));
+  floor.receiveShadow = true;
+  const grid = new THREE.GridHelper(20, 40, colour(0x3d8a96), colour(0x2f7581));
+  grid.rotation.x = Math.PI / 2; grid.position.z = .001;
+  arrow = new THREE.Group(); // points along +x, tip at the origin
+  const hot = new THREE.MeshBasicMaterial({ color: colour(0xff8126), transparent: true });
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(.055, .14, 24), hot), rod = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .34, 16), hot);
+  tip.rotation.z = rod.rotation.z = -Math.PI / 2; tip.position.x = -.07; rod.position.x = -.31;
+  arrow.add(tip, rod); arrow.mat = hot; arrow.visible = false;
+  scene.add(floor, grid, arrow);
+}
+
+/* ---------- robot ---------- */
+function shape(info, buf, file, mirror) { // the right-hand limbs reuse the left-hand shapes, mirrored in x
+  const id = file + (mirror ? '!' : '');
+  if (shapes[id]) return shapes[id];
+  const m = info.meshes[file], P = new Int16Array(buf, m.p, m.n * 3), N = new Int8Array(buf, m.q, m.n * 3);
+  let I = new (m.w === 2 ? Uint16Array : Uint32Array)(buf, m.i, m.k);
+  const p = new Float32Array(m.n * 3), n = new Float32Array(m.n * 3);
+  for (let i = 0; i < p.length; i++) {
+    const s = mirror && i % 3 === 0 ? -1 : 1;
+    p[i] = P[i] * 1e-4 * s; n[i] = N[i] / 127 * s;
+  }
+  if (mirror) { // mirroring turns every triangle inside out, so swap two corners back
+    I = I.slice();
+    for (let i = 0; i < I.length; i += 3) { const a = I[i]; I[i] = I[i + 1]; I[i + 1] = a; }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  g.setIndex(new THREE.BufferAttribute(I, 1));
+  return shapes[id] = g;
+}
+function build(r, info, buf, mats) {
+  r.root = new THREE.Group(); r.move = [];
+  const add = (o, g, m, p) => {
+    const q = new THREE.Mesh(g, m);
+    q.position.fromArray(p); q.castShadow = q.receiveShadow = true;
+    o.add(q); return q;
+  };
+  for (const b of r.bodies) {
+    const o = new THREE.Group();
+    for (const [file, mirror, mat, p] of b.mesh) {
+      const q = add(o, shape(info, buf, file, mirror), mats[mat], p);
+      // finger shells are the finger's structure, so the hands stay whole; the camera bar hangs from the head cover, so it goes too
+      if ((['cover', 'trim', 'visor'].includes(mat) && !file.includes('_hand_')) || file === 'head_frame-dark.stl') covers.push(q);
+    }
+    for (const [p, s, c] of b.box)
+      add(o, new THREE.BoxGeometry(s[0] * 2, s[1] * 2, s[2] * 2), new THREE.MeshStandardMaterial({ color: new THREE.Color(...c).convertSRGBToLinear(), roughness: .6 }), p);
+    if (b.still) { const s = b.still; o.position.set(s[0], s[1], s[2]); o.quaternion.set(s[4], s[5], s[6], s[3]); }
+    else r.move.push(o);
+    if (b.name === 'pelvis') r.hip = o;
+    if (b.name === 'chest') r.chest = o;
+    r.root.add(o);
+  }
+}
+
+/* ---------- playback ---------- */
+const length = r => (r.frames - 1) / r.hz;
+const qa = new THREE.Quaternion, qb = new THREE.Quaternion, middle = new THREE.Vector3;
+function pose() {
+  const r = run, D = r.data, n = r.move.length, now = Math.min(t, length(r));
+  const f = now * r.hz, i = Math.min(Math.floor(f), r.frames - 1), j = Math.min(i + 1, r.frames - 1), k = f - i;
+  for (let b = 0; b < n; b++) {
+    const a = (i * n + b) * 7, c = (j * n + b) * 7, o = r.move[b];
+    o.position.set(D[a] + (D[c] - D[a]) * k, D[a + 1] + (D[c + 1] - D[a + 1]) * k, D[a + 2] + (D[c + 2] - D[a + 2]) * k).multiplyScalar(1 / 5000);
+    qa.set(D[a + 4], D[a + 5], D[a + 6], D[a + 3]).normalize();
+    qb.set(D[c + 4], D[c + 5], D[c + 6], D[c + 3]).normalize();
+    o.quaternion.copy(qa.slerp(qb, k));
+  }
+  arrow.visible = false;
+  if (r.shove) { // the force acts for 0.1 s; the arrow fades out after it so the eye can catch it
+    const [at, x, y] = r.shove, since = now - at;
+    if (since >= 0 && since < .7) {
+      const h = Math.hypot(x, y);
+      r.chest.updateMatrixWorld();
+      middle.set(0, 0, .2).applyMatrix4(r.chest.matrixWorld);
+      arrow.position.set(middle.x - x / h * .2, middle.y - y / h * .2, middle.z);
+      arrow.rotation.z = Math.atan2(y, x);
+      arrow.mat.opacity = since < .1 ? 1 : 1 - (since - .1) / .6;
+      arrow.visible = true;
+    }
+  }
+  $('seek').value = now;
+  $('clock').textContent = now.toFixed(1) + ' / ' + length(r).toFixed(1) + ' s';
+  let w = r.note || '';
+  for (const [a, text] of r.say) if (a <= now) w = text;
+  w = w && w[0].toUpperCase() + w.slice(1);
+  if ($('now').textContent !== w) $('now').textContent = w;
+  dirty = true;
+}
+function aim(dt) {
+  if (on('follow') && run) {
+    const p = run.hip.position, k = 1 - Math.exp(-dt * 3), dx = p.x - eye.x, dy = p.y - eye.y;
+    if (Math.abs(dx) + Math.abs(dy) > 1e-4) { eye.x += dx * k; eye.y += dy * k; dirty = true; }
+  }
+  const c = Math.cos(eye.el);
+  cam.position.set(eye.x + eye.d * c * Math.cos(eye.az), eye.y + eye.d * c * Math.sin(eye.az), Math.max(.08, eye.z + eye.d * Math.sin(eye.el)));
+  cam.lookAt(eye.x, eye.y, eye.z);
+}
+function centre() { eye.x = run.hip.position.x; eye.y = run.hip.position.y; dirty = true; }
+function hide() { const h = on('covers'); for (const c of covers) c.visible = !h; dirty = true; }
+function setPlaying(v) { playing = v; $('play').textContent = v ? 'Pause' : 'Play'; }
+
+/* ---------- start ---------- */
+async function boot() {
+  setScene();
+  const size = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    R.setSize(w, h);
+    cam.aspect = w / h; cam.fov = w < h ? 40 : 34;
+    cam.updateProjectionMatrix(); dirty = true;
+  };
+  new ResizeObserver(size).observe(stage);
+  size(); aim(0); R.render(scene, cam);
+
+  const info = JSON.parse(new TextDecoder().decode(await get(FILES.info)));
+  const mb = n => (n / 1e6).toFixed(1);
+  const buf = await get(FILES.robot, n => progress('Loading the robot, ' + mb(n) + ' of ' + mb(info.size) + ' MB', n / info.size));
+  const mats = {};
+  for (const k in LOOK) { const [c, rough, metal] = LOOK[k]; mats[k] = new THREE.MeshStandardMaterial({ color: colour(c), roughness: rough, metalness: metal }); }
+
+  const pick = async r => {
+    const no = ++pickNo, bytes = r.frames * r.bodies.filter(b => !b.still).length * 14;
+    for (const b of $('runs').children) b.setAttribute('aria-pressed', b.dataset.k === r.key);
+    if (!r.data) {
+      if (run) progress('Loading this run', 0);
+      r.loading = r.loading || get(FILES.run(r.key), n => { if (no === pickNo) progress('Loading this run, ' + mb(n) + ' of ' + mb(bytes) + ' MB', n / bytes); });
+      try { r.data = new Int16Array(await r.loading); } finally { r.loading = null; }
+    }
+    if (no !== pickNo) return;
+    if (!r.root) build(r, info, buf, mats);
+    if (run) scene.remove(run.root);
+    run = r; t = 0; scene.add(r.root);
+    hide(); progress(null);
+    $('seek').max = length(r);
+    $('marks').replaceChildren(...r.say.map(([a]) => { const i = document.createElement('i'); i.style.left = 100 * a / length(r) + '%'; return i; }));
+    pose(); centre();
+  };
+  for (const r of info.runs) {
+    const b = document.createElement('button');
+    b.textContent = r.title; b.dataset.k = r.key; b.setAttribute('aria-pressed', false);
+    b.onclick = () => pick(r).catch(bad);
+    $('runs').append(b);
+  }
+  await pick(info.runs[0]);
+
+  let last = performance.now();
+  const loop = now => {
+    const dt = clamp((now - last) / 1000, 0, .1);
+    last = now;
+    if (run && playing) { t += dt * speed; if (t > length(run) + 1.5) t = 0; pose(); }
+    aim(dt);
+    if (dirty) { dirty = false; R.render(scene, cam); }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* ---------- controls ---------- */
+const flip = (id, then) => $(id).onclick = () => { $(id).setAttribute('aria-pressed', !on(id)); if (then) then(); };
+flip('slow', () => speed = on('slow') ? .25 : 1);
+flip('covers', hide);
+flip('follow');
+$('play').onclick = () => { if (!playing && run && t >= length(run)) t = 0; setPlaying(!playing); };
+$('seek').oninput = e => { t = +e.target.value; if (run) { pose(); if (on('follow')) centre(); } };
+
+const zoom = k => { eye.d = clamp(eye.d * k, .8, 8); dirty = true; };
+const turn = (x, y) => { eye.az -= x; eye.el = clamp(eye.el + y, -.15, 1.45); dirty = true; };
+$('in').onclick = () => zoom(.8);
+$('out').onclick = () => zoom(1.25);
+stage.onkeydown = e => {
+  if (e.target !== stage) return;
+  const act = { ArrowLeft: () => turn(-.12, 0), ArrowRight: () => turn(.12, 0), ArrowUp: () => turn(0, .08), ArrowDown: () => turn(0, -.08), '+': () => zoom(.88), '=': () => zoom(.88), '-': () => zoom(1.14), ' ': () => $('play').click() }[e.key];
+  if (act && !e.ctrlKey && !e.metaKey) { e.preventDefault(); act(); }
+};
+const fingers = new Map;
+let gap = 0;
+stage.onpointerdown = e => {
+  if (e.target.closest('button')) return;
+  stage.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, [e.clientX, e.clientY]); gap = 0;
+};
+stage.onpointerup = stage.onpointercancel = e => { fingers.delete(e.pointerId); gap = 0; };
+stage.onpointermove = e => {
+  const a = fingers.get(e.pointerId);
+  if (!a) return;
+  if (fingers.size === 1) turn((e.clientX - a[0]) * .006, (e.clientY - a[1]) * .005);
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (fingers.size === 2) {
+    const [u, v] = [...fingers.values()], d = Math.hypot(u[0] - v[0], u[1] - v[1]);
+    if (gap && d) zoom(gap / d);
+    gap = d;
+  }
+};
+// two fingers are a pinch, never a page scroll
+stage.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+// a plain wheel scrolls the page; with Ctrl, or a trackpad pinch, it zooms
+stage.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(clamp(e.deltaY, -60, 60) * .004)); } }, { passive: false });
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
+if (window.THREE) boot().catch(bad);
+else progress('The 3D library did not load. Reload the page to try again.');
+}</script></body></html>

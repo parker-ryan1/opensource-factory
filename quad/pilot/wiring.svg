@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 590" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#1c2a22"><title>Wiring for the camera quad and its AI pilot</title><rect width="1520" height="590" fill="#fff"/>
+<rect x="14" y="14" width="1088" height="562" rx="8" fill="#f2f5f2"/><text x="30" y="42" font-weight="700">On the drone</text><rect x="1262" y="14" width="246" height="562" rx="8" fill="#f2f5f2"/><text x="1280" y="42" font-weight="700">On the ground</text>
+<path d="M125.0 154L125.0 230" fill="none" stroke="#b3261e" stroke-width="4"/>
+<text x="137.0" y="188.0" font-size="14">Main power</text>
+<text x="137.0" y="207.0" font-size="14">12 AWG</text>
+<path d="M220 107.0L420 107.0" fill="none" stroke="#b3261e" stroke-width="4"/>
+<text x="320.0" y="97.0" font-size="14" text-anchor="middle">Battery power, 3 A fuse</text>
+<path d="M650 95.0L850 95.0" fill="none" stroke="#b3261e" stroke-width="4"/>
+<text x="750.0" y="66.0" font-size="14" text-anchor="middle">5 V to pin 2</text>
+<text x="750.0" y="85.0" font-size="14" text-anchor="middle">ground to pin 6</text>
+<path d="M125.0 324L125.0 430" fill="none" stroke="#b3261e" stroke-width="4"/>
+<text x="137.0" y="382.0" font-size="14">3 wires to each</text>
+<path d="M220 277.0L420 277.0" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+<text x="320.0" y="248.0" font-size="14" text-anchor="middle">Battery +, ground,</text>
+<text x="320.0" y="267.0" font-size="14" text-anchor="middle">current, S1 to S4</text>
+<path d="M965.0 154L965.0 230" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+<text x="977.0" y="197.0" font-size="14">Ribbon cable</text>
+<path d="M1080 107.0L1280 107.0" fill="none" stroke="#2456a6" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="1180.0" y="97.0" font-size="14" text-anchor="middle">Wi-Fi</text>
+<path d="M1385.0 130L1385.0 230" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+<text x="1397.0" y="185.0" font-size="14">Ethernet</text>
+<path d="M1080 485.0L1280 485.0" fill="none" stroke="#2456a6" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="1180.0" y="475.0" font-size="14" text-anchor="middle">Own radio link</text>
+<path d="M650 250H690V142H850" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+<path d="M650 300H690V375H850" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+<path d="M650 340H670V485H850" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+<text x="700" y="195" font-size="14">Tx7 to pin 10</text>
+<text x="700" y="214" font-size="14">Rx7 to pin 8</text>
+<text x="700" y="233" font-size="14">and ground</text>
+<text x="700" y="332" font-size="14">5 V, ground, Tx2,</text>
+<text x="700" y="351" font-size="14">Rx2, CL1, DA1</text>
+<text x="700" y="442" font-size="14">5 V, ground,</text>
+<text x="700" y="461" font-size="14">Tx6, Rx6</text>
+<rect x="30" y="60" width="190" height="94" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="44" y="89" font-weight="700">Battery</text><text x="44" y="113" font-size="15">6S lithium-ion</text><text x="44" y="137" font-size="15">4200 mAh, XT60</text>
+<rect x="30" y="230" width="190" height="94" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="44" y="259" font-weight="700">Speed controller</text><text x="44" y="283" font-size="15">4-in-1, 45 A</text><text x="44" y="307" font-size="15">1000 uF capacitor</text>
+<rect x="30" y="430" width="190" height="94" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="44" y="459" font-weight="700">4 motors</text><text x="44" y="483" font-size="15">Check the order with</text><text x="44" y="507" font-size="15">the propellers off</text>
+<rect x="420" y="230" width="230" height="142" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="434" y="259" font-weight="700">Flight controller</text><text x="434" y="283" font-size="15">Matek H743-SLIM V4</text><text x="434" y="307" font-size="15">ArduPilot Copter 4.7</text><text x="434" y="331" font-size="15">Keeps it stable, fence,</text><text x="434" y="355" font-size="15">coming home, landing</text>
+<rect x="420" y="60" width="230" height="70" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="434" y="89" font-weight="700">5 V supply</text><text x="434" y="113" font-size="15">3 A, input 30 V or more</text>
+<rect x="850" y="60" width="230" height="94" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="864" y="89" font-weight="700">Raspberry Pi Zero 2 W</text><text x="864" y="113" font-size="15">Passes messages and</text><text x="864" y="137" font-size="15">pictures, decides nothing</text>
+<rect x="850" y="230" width="230" height="70" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="864" y="259" font-weight="700">AI camera</text><text x="864" y="283" font-size="15">Camera Module 3</text>
+<rect x="850" y="340" width="230" height="70" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="864" y="369" font-weight="700">GPS and compass</text><text x="864" y="393" font-size="15">On the mast</text>
+<rect x="850" y="450" width="230" height="70" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="864" y="479" font-weight="700">Radio receiver</text><text x="864" y="503" font-size="15">ExpressLRS, 868/915 MHz</text>
+<rect x="1280" y="60" width="210" height="70" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="1294" y="89" font-weight="700">Wi-Fi access point</text><text x="1294" y="113" font-size="15">2.4 GHz, WPA2 or WPA3</text>
+<rect x="1280" y="230" width="210" height="118" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="1294" y="259" font-weight="700">AMD Halo</text><text x="1294" y="283" font-size="15">Vision model</text><text x="1294" y="307" font-size="15">Safety rules</text><text x="1294" y="331" font-size="15">Control panel</text>
+<rect x="1280" y="450" width="210" height="94" rx="6" fill="#fff" stroke="#1c2a22" stroke-width="2"/><text x="1294" y="479" font-weight="700">Pilot's radio</text><text x="1294" y="503" font-size="15">Switch: Loiter / AI / Home</text><text x="1294" y="527" font-size="15">Always wins over the AI</text>
+<g font-size="14"><path d="M300 545h44" stroke="#b3261e" stroke-width="4"/><text x="352" y="550">Power</text><path d="M430 545h44" stroke="#0b6b3a" stroke-width="3"/><text x="482" y="550">Signal cable</text><path d="M600 545h44" stroke="#2456a6" stroke-width="3" stroke-dasharray="9 7"/><text x="652" y="550">Radio</text></g></svg>

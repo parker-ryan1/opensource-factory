@@ -1,0 +1,96 @@
+{
+ "part": "thigh at its screws",
+ "held_and_loaded": "Held within 4.5 mm of the 4 yaw motor screws, loaded over the knee motor cup.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 26476,
+  "nodes": 50270,
+  "mesh_volume_error_pct": -0.56954294791145,
+  "seconds": 66.51296758651733,
+  "cases": {
+   "one leg, 2 x weight, knee motor at peak": {
+    "peak_MPa": 72.838955503142,
+    "peak_at": [
+     126.4,
+     13.2,
+     688.0
+    ],
+    "factor": 6.905645427305756,
+    "away_MPa": 66.83434826873977,
+    "away_at": [
+     130.9,
+     24.2,
+     493.3
+    ],
+    "away_factor": 7.526070247254385,
+    "moves_mm": 0.7373429443630691,
+    "reaction_error_N": 0.0005860000002257948
+   },
+   "one leg, 2 x weight, knee, roll and yaw motors at peak": {
+    "peak_MPa": 123.3244620842921,
+    "peak_at": [
+     105.1,
+     24.2,
+     493.3
+    ],
+    "factor": 4.078671753347687,
+    "away_MPa": 123.3244620842921,
+    "away_at": [
+     105.1,
+     24.2,
+     493.3
+    ],
+    "away_factor": 4.078671753347687,
+    "moves_mm": 1.3878490427211796,
+    "reaction_error_N": 0.0009678999991820092
+   }
+  }
+ },
+ "fine": {
+  "h": 3.3320000000000003,
+  "elements": 65327,
+  "nodes": 119215,
+  "mesh_volume_error_pct": -0.15575136191743333,
+  "seconds": 246.4069848060608,
+  "cases": {
+   "one leg, 2 x weight, knee motor at peak": {
+    "peak_MPa": 87.98350810657642,
+    "peak_at": [
+     128.4,
+     11.2,
+     688.0
+    ],
+    "factor": 5.716980498103175,
+    "away_MPa": 67.87382962408412,
+    "away_at": [
+     131.7,
+     23.6,
+     493.5
+    ],
+    "away_factor": 7.4108091850104945,
+    "moves_mm": 0.7489854012290295,
+    "reaction_error_N": 0.0006623900003432937
+   },
+   "one leg, 2 x weight, knee, roll and yaw motors at peak": {
+    "peak_MPa": 210.38799319257743,
+    "peak_at": [
+     126.1,
+     -14.4,
+     688.0
+    ],
+    "factor": 2.3908208466040257,
+    "away_MPa": 131.74811224321206,
+    "away_at": [
+     104.3,
+     23.6,
+     493.5
+    ],
+    "away_factor": 3.8178915161337774,
+    "moves_mm": 1.4225974536200499,
+    "reaction_error_N": 0.000735800000825293
+   }
+  }
+ }
+}

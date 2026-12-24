@@ -1,0 +1,5 @@
+# Only for the Matek H743-SLIM V4. Receiver on Tx6/Rx6, speed controller by DShot300. Load with the propellers OFF, then check the motor order
+BRD_ALT_CONFIG,1
+SERIAL7_PROTOCOL,23
+SERIAL7_OPTIONS,0
+MOT_PWM_TYPE,5

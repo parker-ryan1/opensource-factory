@@ -1,0 +1,60 @@
+{
+ "part": "knee (shin_side outer)",
+ "held_and_loaded": "Held at 6 knee motor screws, loaded at the ankle bolt hole. The inner plate and spacer are left out.",
+ "material": "7075-T6",
+ "yield_MPa": 503.0,
+ "coarse": {
+  "h": 5.25,
+  "elements": 19782,
+  "nodes": 36320,
+  "mesh_volume_error_pct": 0.2146817691674574,
+  "seconds": 31.964826345443726,
+  "cases": {
+   "one leg, 2 x weight, knee motor at peak, one plate alone": {
+    "peak_MPa": 104.82607600926403,
+    "peak_at": [
+     145.5,
+     7.1,
+     424.7
+    ],
+    "factor": 4.7984243916136595,
+    "away_MPa": 31.195639133329728,
+    "away_at": [
+     145.5,
+     19.9,
+     440.0
+    ],
+    "away_factor": 16.124048552112846,
+    "moves_mm": 0.31717493079871556,
+    "reaction_error_N": 0.00039730000003146415
+   }
+  }
+ },
+ "fine": {
+  "h": 2.975,
+  "elements": 81048,
+  "nodes": 134834,
+  "mesh_volume_error_pct": 0.08720012962408763,
+  "seconds": 166.77281594276428,
+  "cases": {
+   "one leg, 2 x weight, knee motor at peak, one plate alone": {
+    "peak_MPa": 83.71622449523808,
+    "peak_at": [
+     145.5,
+     18.4,
+     441.6
+    ],
+    "factor": 6.008393271827631,
+    "away_MPa": 22.344166388049658,
+    "away_at": [
+     145.5,
+     15.5,
+     434.5
+    ],
+    "away_factor": 22.511468598310284,
+    "moves_mm": 0.31070071192053944,
+    "reaction_error_N": 0.00012786999980107794
+   }
+  }
+ }
+}

@@ -33,3 +33,7 @@ unloader/rack.json
 inspect/station.json
 inspect/crop.json
 labels_*.png
+humanoid/out/
+*.FCBak
+quad/pilot/drone.key
+quad/pilot/photos/

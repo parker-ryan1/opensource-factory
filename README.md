@@ -24,7 +24,9 @@ Designs, code and simulations for small-shop automation: a robot arm, a sorting 
 | Box packing cell | Folds a small box, moves it to be filled, closes the lid and sticks a label on. Code, simulation, wiring and parts list | [Guide](packer/README.md) |
 | Robot hands | Quick-change coupling and nine hand types | [Guide](hands/HANDS.md) |
 | Factory simulation | Printers, belts, people and three robot cells building a camera quad | [Overview](factory/FACTORY.md) |
-| Camera quad | Printed parts used as the factory's example product. No flight software | `quad/` |
+| Humanoid helper | A 1.5 m walking robot that lifts and carries totes. 3D design, physics simulation with its control program, and parts list | [Guide](humanoid/README.md) |
+| Camera quad | Printed parts used as the factory's example product, with a FreeCAD model you can resize | [FreeCAD guide](quad/freecad/README.md) |
+| AI pilot for the camera quad | An AI on a ground computer looks through the camera and picks the moves. ArduPilot flies, and the pilot's radio always wins. Tested in simulation only | [Guide](quad/pilot/README.md) |
 
 CAD is in `cad/` (SolidCraft), `step/` and `stl/`.
 

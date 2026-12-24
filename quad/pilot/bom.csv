@@ -1,0 +1,24 @@
+Part,Quantity,What to look for,Notes
+Flight controller,1,"Matek H743-SLIM V4, or another ArduPilot board with 30.5 mm holes and 7 serial ports",Runs ArduPilot Copter 4.7. Beware of copies: buy from a known seller
+Speed controller,1,"4-in-1, 45 A, 30.5 mm holes, 6S, DShot, with a current sensor",Match its cable to the flight controller by pin name. Pin orders differ
+Capacitor,1,"1000 uF, 35 V, low ESR",Soldered across the battery pads
+Motors,4,"2807 size, about 48 g, 19 x 19 mm holes",Already in the quad's design. Measure before printing
+Propellers,4,7 inch,"Two of each direction, plus spares"
+Battery,1,"6S 4200 mAh lithium-ion pack with 45 A cells, XT60",About 450 g
+Battery charger,1,Balance charger with a 6S lithium-ion mode,"Charge outdoors or on a surface that can't burn, and stay with it"
+GPS with compass,1,u-blox M10 with a compass,Goes on the mast
+Radio receiver,1,"ExpressLRS, 868 or 915 MHz to suit your country",Not 2.4 GHz: the Wi-Fi uses that band
+Radio controller,1,"ExpressLRS on the same band, with a 3-position switch",This is what overrides the AI
+Remote ID module,1,A broadcast module that is approved where you live,Check your local rules
+FPV camera and video transmitter,1,5.8 GHz set,"For the pilot's own view, separate from the AI"
+Raspberry Pi Zero 2 W,1,With a 32 GB card,The drone's link to the Halo. It makes no decisions
+Raspberry Pi Camera Module 3,1,Standard lens,What the AI sees
+Pi Zero camera cable,1,"150 mm, 22-way to 15-way",The Pi Zero's connector is smaller than the camera's
+5 V supply for the Raspberry Pi,1,"3 A step-down board, input rated 30 V or more",Separate from the flight controller's 5 V
+Fuse and holder,1,3 A,In the wire that feeds the Pi's 5 V supply
+Wi-Fi access point,1,"2.4 GHz, with an Ethernet port and WPA2 or WPA3",Next to the Halo and joined to it by cable
+Ground computer,1,AMD Ryzen AI Halo or another Ryzen AI Max+ 395 machine,Runs the vision model and the control panel
+Smoke stopper or current-limited supply,1,For 6S,For the first power-up
+Screws and nuts,1 set,"4 M3x10 with nuts (tray), 4 M2.5x5 (Pi), 4 M2x6 (camera), 2 M2x6 countersunk (camera holder)",On top of the frame's own screws
+Computer tray,1,"Print in plain PETG, no carbon",Carbon-filled plastic blocks Wi-Fi
+Camera holder,1,Print in PETG,Files are in quad/freecad/stl

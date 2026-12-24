@@ -1,0 +1,32 @@
+{
+ "bar bending at mid length, MPa": {
+  "hand": 30.0,
+  "finite_element": 30.004363192071573,
+  "difference_pct": 0.01454397357190107,
+  "pass": true
+ },
+ "bar end deflection, mm": {
+  "hand": 0.562331938633194,
+  "finite_element": 0.5568493960396038,
+  "difference_pct": -0.9749655349322706,
+  "pass": true
+ },
+ "bar twist, mid-face shear, MPa": {
+  "hand": 48.07692307692308,
+  "finite_element": 48.19704353726935,
+  "difference_pct": 0.2498505575202481,
+  "pass": true
+ },
+ "thigh edge stress from bending, MPa": {
+  "hand": 16.298291193038732,
+  "finite_element": 16.534081250000007,
+  "difference_pct": 1.4467164328367366,
+  "pass": true
+ },
+ "thigh mean stress along it, MPa": {
+  "hand": 1.0245536768227252,
+  "finite_element": 1.057729770317447,
+  "difference_pct": 3.238102038499857,
+  "pass": true
+ }
+}
