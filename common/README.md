@@ -23,3 +23,7 @@
 - Pins are in each machine's `firmware/machine.h`. Pins 34 to 39 have no pull-ups.
 
 Nothing here is a certified safety system.
+
+## Compiling for the real chip
+
+`sh common/firmware/compile_esp32.sh` compiles the arm, belt, shelf robot and all seven machines with the real ESP32 tools (arduino-cli, `esp32:esp32` core 4.0.0; the shelf robot also needs Pololu's `VL53L1X` library). All ten compile. None has been loaded onto a board yet.

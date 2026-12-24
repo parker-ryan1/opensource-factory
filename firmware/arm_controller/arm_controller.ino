@@ -11,6 +11,7 @@
 #include <Wire.h>
 #include <Preferences.h>
 #include <math.h>
+struct Pt;                    // the Arduino tools list every function up here, so they need this name early
 
 // ---------------- pins ----------------
 const int PIN_SDA = 21, PIN_SCL = 22;

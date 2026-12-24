@@ -52,7 +52,8 @@ void setup(){
   Serial.begin(115200); Wire.begin(21,22); Wire.setClock(400000); core.rule=RULE; lock=xSemaphoreCreateMutex();
   tick=timerBegin(1000000); timerAttachInterrupt(tick,pulse); timerAlarm(tick,1000000/TICK,true,0);
   esp_task_wdt_config_t wd={.timeout_ms=200,.idle_core_mask=0,.trigger_panic=true}; esp_task_wdt_reconfigure(&wd); xTaskCreatePinnedToCore(control,"control",8192,NULL,10,NULL,1); Serial.println(MACHINE " ready"); }
-void loop(){ static char b[100]; static uint8_t n=0; while(Serial.available()){ char c=Serial.read(); if(c=='\n'||c=='\r'){ b[n]=0;
+void loop(){                       // the Arduino tools misread "static" on this line, so it starts on the next
+  static char b[100]; static uint8_t n=0; while(Serial.available()){ char c=Serial.read(); if(c=='\n'||c=='\r'){ b[n]=0;
 #ifdef PIN_HX_DATA
     if(!strcmp(b,"WEIGH")){ long w; if(weigh(w)) Serial.printf("OK %ld\n",w); else Serial.println("ERR scale does not answer"); n=0; continue; }
 #endif

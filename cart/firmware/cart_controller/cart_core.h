@@ -11,7 +11,7 @@
 namespace cart {
 const float PITCH=.700f, TRACK=.318f, WHEEL=.100f, SENS_X=.110f, CPR=4480.f;        // metres; encoder counts per wheel turn. Measure TRACK and WHEEL on yours
 const float M_CNT=3.14159265f*WHEEL/CPR, DT=.005f, LIFT_MM=20.f, LIFT_V=8.f;
-const float V_GO=.40f, V_LOAD=.30f, V_DOCK=.15f, V_MAN=.40f, W_MAX=1.5f, ACC=.5f, DEC=.6f, W_TURN=1.2f, WACC=3.f;
+const float V_GO=.40f, V_LOAD=.30f, V_DOCK=.15f, V_MAN=.40f, W_MAX=1.5f, ACC=.5f, DECEL=.6f, W_TURN=1.2f, WACC=3.f;
 const float NEAR_STOP=.20f, NEAR_DOCK=.18f, BATT_LOW=12.0f, BATT_OFF=11.2f; const uint32_t DEADMAN=400, SENSOR_OLD=300; const int NMAX=8;
 struct In { int32_t encL=0,encR=0; float line[8]={0}; float tof[3]={4,4,4}; uint32_t tofAt=0; bool bumpF=false,bumpR=false,power=true,liftHome=true; float batt=13.2f; uint32_t ms=0; };   // line: 0 light .. 1 dark, [0] is the left end. power: E-stop released
 struct Out { float pwmL=0,pwmR=0; float liftV=0; };                                       // pwm -1..1; liftV in mm/s, up positive
@@ -81,7 +81,7 @@ struct Core {
     if(repark){ repark=false; beginLift(false); return; } beginRoll(); }
   float obstacleLimit(bool dock){                                                      // speed that still stops short of whatever the sensors see
     if(in.ms-in.tofAt>SENSOR_OLD||in.tof[1]<0||(!dock&&(in.tof[0]<0||in.tof[2]<0))) return -1;
-    float d=in.tof[1]; if(!dock){ d=std_min(d,in.tof[0]); d=std_min(d,in.tof[2]); } float s=dock?NEAR_DOCK:NEAR_STOP; return d<=s?0:sqrtf(2*DEC*.7f*(d-s))+.02f; }
+    float d=in.tof[1]; if(!dock){ d=std_min(d,in.tof[0]); d=std_min(d,in.tof[2]); } float s=dock?NEAR_DOCK:NEAR_STOP; return d<=s?0:sqrtf(2*DECEL*.7f*(d-s))+.02f; }
   static float std_min(float a,float b){ return a<b?a:b; }
   void run(){
     if(leg==NONE){ vG=wG=0; if(fabsf(v)<.005f&&fabsf(w)<.01f&&fabsf(mL)<.01f&&fabsf(mR)<.01f){ if(in.ms-settle>250) next(); } else settle=in.ms; return; }
@@ -104,7 +104,7 @@ struct Core {
     float left=crossAt<0?PITCH-go:crossAt+SENS_X+.0095f-odo; bool dock=target&&go>.05f;                       // crossing is seen at its near edge: half the tape further is its middle
     float cap=dock?V_DOCK:carrying?V_LOAD:V_GO, o=obstacleLimit(dock||target); if(o<0){ fault("distance sensor not answering"); return; }
     if(o<=0){ waiting=true; clearAt=in.ms; } else if(waiting&&in.ms-clearAt>1000) waiting=false; if(waiting){ vG=wG=0; say("waiting: something is in the way"); if(fabsf(v)<.01f) lostAt=odo; return; } if(note[0]=='w') say(carrying?"carrying":"driving");
-    float s=sqrtf(2*DEC*.6f*(left>0?left:0)); cap=std_min(cap,o); vG=std_min(cap,s<.04f?.04f:s); float e=(n>0&&n<7)?linePos:0; wG=lim((e*6.f)*(.12f+v)/SENS_X*.9f,1.0f);
+    float s=sqrtf(2*DECEL*.6f*(left>0?left:0)); cap=std_min(cap,o); vG=std_min(cap,s<.04f?.04f:s); float e=(n>0&&n<7)?linePos:0; wG=lim((e*6.f)*(.12f+v)/SENS_X*.9f,1.0f);
     if(left<=.001f){ static const int dx[4]={1,0,-1,0},dy[4]={0,1,0,-1}; x+=dx[h]; y+=dy[h]; leg=NONE; settle=in.ms; vG=v=0; wG=0; } }
   // ---- every 5 ms
   void step(const In &i){
@@ -119,7 +119,7 @@ struct Core {
       if(in.bumpF){ if(vG>0) vG=0; if(v>0) v=0; wG=0; } if(in.bumpR){ if(vG<0) vG=0; if(v<0) v=0; wG=0; } }
     else run();
     if(mode==FAULT||mode==IDLE) { out.pwmL=out.pwmR=0; return; }
-    v=toward(v,vG,(fabsf(vG)<fabsf(v)?DEC:ACC)*DT*1.5f); w=toward(w,wG,WACC*DT*(leg==ROLL?4.f:1.f));
+    v=toward(v,vG,(fabsf(vG)<fabsf(v)?DECEL:ACC)*DT*1.5f); w=toward(w,wG,WACC*DT*(leg==ROLL?4.f:1.f));
     wheel(v-w*TRACK/2,mL,iL,out.pwmL,stuckL); if(mode!=FAULT) wheel(v+w*TRACK/2,mR,iR,out.pwmR,stuckR); if(mode==FAULT) out.pwmL=out.pwmR=0; }
   void wheel(float g,float m,float &I,float &pwm,uint32_t &stuck){
     if(fabsf(g)<.002f&&fabsf(m)<.01f){ I=0; pwm=0; stuck=0; return; }
